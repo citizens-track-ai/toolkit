@@ -26,8 +26,6 @@ Each module can be used to explore an issue in general, or you can focus discuss
 | **AI, Language and Diversity** | Focusing on the impacts of AI on cultural heritage, regional languages, indigenous knowledge, and diversity. | <span style="background: #FFF7E6; color: #D46B08; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Coming Jan 2027</span> |
 | **AI in Education** | Supporting student, teacher, and parent conversations about AI in schools, colleges, and universities. | <span style="background: #F5F5F5; color: #595959; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Planned / TBC</span> |
 
-Each module progresses through three lifecycle stages: **Draft** (open for review) &rarr; **Pilot** (field tested in diverse communities) &rarr; **Reviewed** (peer-reviewed and tried-and-tested).
-
 You can also browse our [Voice to Impact Opportunities](/handbook/follow-up/#target-opportunities) to see which active multilateral consultations your assembly can feed into.
 
 > [!IMPORTANT]

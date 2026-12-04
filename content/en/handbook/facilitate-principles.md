@@ -37,7 +37,7 @@ Understanding technical mechanisms is helpful for designing solutions, but democ
 
 ## Principle 2: Everyone Brings Vital Insights & Lived Experience
 
-No one comes to an assembly as an empty vessel. Whether as parents navigating educational software, factory workers facing algorithmic monitoring, patient advocates dealing with healthcare triage, or artists protecting their craft—**participants bring essential knowledge about how systems function in the real world.**
+No one comes to an assembly as an empty vessel. Whether as parents navigating educational software, factory workers facing algorithmic monitoring, patient advocates dealing with healthcare triage, or artists protecting their craft — **participants bring essential knowledge about how systems function in the real world.**
 
 Assemblies must structure discussions so that lived experience is valued just as highly as expert technical input.
 
@@ -49,15 +49,15 @@ Artificial intelligence may present novel technological dilemmas, but the founda
 
 - **Universal Human Rights:** The *Universal Declaration of Human Rights* established inalienable rights to human dignity, bodily autonomy, liberty, equality, freedom of thought, peaceful assembly, fair labour, health, housing, and education. These rights apply unconditionally in the age of algorithms.
 - **Rule of Law:** While national and international laws must be updated to address AI harms, legal accountability, civil liability, and democratic oversight cannot be bypassed under the guise of "technological inevitability."
-- **Our Finite Planet:** We all share one finite Earth. AI models rely on vast physical infrastructures—water for cooling, rare earth minerals, and enormous electrical grids. Discussions about AI are inextricably linked to climate justice and ecological limits.
+- **Our Finite Planet:** We all share one finite Earth. AI models rely on a wide physical infrastructures from water for cooling, electrical grids for power, and rare earth minerals for computer chips. Discussions about AI are inextricably linked to climate justice and ecological limits.
 
 ---
 
 ## Principle 4: Aiming for Common Ground, Not Forced Consensus
 
-Civic assemblies should not force participants into artificial compromises. Different communities have genuinely distinct interests and worldviews.
+Community assemblies should not force participants into artificial compromises. Different communities have genuinely distinct interests and worldviews.
 
-Our objective is to discover **meaningful common ground**—identifying shared principles, areas of broad agreement, and clearly documenting differing perspectives with clarity and mutual respect.
+Our objective is to discover **meaningful common ground** by identifying shared principles, areas of broad agreement, and clearly documenting differing perspectives with clarity and mutual respect.
 
 ---
 
@@ -75,19 +75,7 @@ Toolkit materials are engineered to be deployed in diverse physical and digital 
     <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Printed physical cards for active sorting, ranking, diamond-9 exercises, and table deliberation.</p>
   </div>
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">3. Information Booklets</h4>
+    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">3. Information Resources</h4>
     <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Structured briefing booklets for participant reading, quiet reflection, or take-home reference.</p>
   </div>
 </div>
-
----
-
-## Content Architecture & Authoring Standards
-
-To maintain academic rigor and global accessibility, every piece of toolkit content follows strict content design criteria:
-
-- **Clear Information Typing:** Content separates verified *Statements*, plain-English *Explanations*, cited *Statistics*, and actionable *Take-aways*.
-- **Perspectives & Mental Models:** Rather than presenting tech as static, content showcases diverse viewpoints and aids participants in building conceptual mental models (technical, economic, and social).
-- **Mandatory Citations:** Every factual statement or statistic must include a traceable, authoritative source citation.
-- **Review & Validation Workflow:** Content items display peer-review metadata, including named reviewer approval, review dates, and review notes.
-- **Adaptation Annotations:** Content items include contextual notes guiding international facilitators on how to localise concepts without losing their core deliberative intent.

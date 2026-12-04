@@ -24,7 +24,7 @@ The toolkit offers three complementary ways to structure your session:
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
     <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">1. 'Out of the Box'</h3>
     <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Each module comes with a timed agenda, presentation slides, facilitator prompts, and printable worksheets. Simply review the briefing guide and deliver the session as designed in any available language.
+      Each module comes with a timed agenda, presentation slides, facilitator prompts, and worksheets you can print, reproduce with pen and paper, or use as a guide for your discussions. Simply review the briefing guide and deliver the session as designed in any available language.
     </p>
   </div>
 
@@ -71,13 +71,13 @@ The toolkit offers three complementary ways to structure your session:
 
 ## Question 2: How Will You Deliver Your Assembly?
 
-The toolkit is designed to be format-flexible across three delivery environments:
+The toolkit is designed to be flexible so you can run your assembly in a range of different ways:
 
 <div class="guidance-grid-3">
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
     <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">1. Offline &amp; Paper-Based</h3>
     <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Ideal for in-person community centres. Uses printed physical worksheets, two-sided deliberation cards, flip-charts, and sticky notes.
+      Ideal for in-person community centres. Print or write-out flip-chart canvases, worksheets and prompt cards. Use sticky notes for capturing responses. 
     </p>
     <p style="margin: 0; font-size: 0.88rem; color: var(--ct-color-ebony-clay); font-weight: 600;">
       ✓ High accessibility, low tech anxiety.
@@ -87,7 +87,7 @@ The toolkit is designed to be format-flexible across three delivery environments
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
     <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">2. With Screens &amp; Devices</h3>
     <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      In-person assembly incorporating central presentation slides on a screen, paired with live mobile polling (e.g. Slido or Mentimeter) for voting.
+      In-person assembly incorporating central presentation slides on a screen, optionally paired with live mobile polling (e.g. Slido or Mentimeter) for capturing voting or feedback.
     </p>
     <p style="margin: 0; font-size: 0.88rem; color: var(--ct-color-ebony-clay); font-weight: 600;">
       ⚠ Ensure free venue Wi-Fi and paper backups for those without smartphones.
@@ -109,7 +109,7 @@ The toolkit is designed to be format-flexible across three delivery environments
 
 ## Question 3: How Will You Capture Feedback?
 
-Capturing discussions accurately is vital for both local action and sharing with the PAVE Data Commons:
+Capturing discussions accurately is vital for both local action and sharing with the Citizens Track on AI:
 
 <div class="guidance-table-wrapper" style="overflow-x: auto; margin: 1.5rem 0 2rem;">
   <table class="guidance-table" style="width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6;">
@@ -126,7 +126,7 @@ Capturing discussions accurately is vital for both local action and sharing with
           1. Post-its &amp; Designated Notetakers
         </td>
         <td style="padding: 1rem; vertical-align: top;">
-          Participants write ideas on cards/post-it notes. Table notetakers record verbatim quotes, debate dynamics, and agreement points.
+          Participants write ideas on cards/post-it notes. Table notetakers record quotes, debate dynamics, and points of agreement or difference.
         </td>
         <td style="padding: 1rem; vertical-align: top; color: var(--color-slate, #4a5565);">
           Having more than one notetaker prevents personal reporting bias from filtering participants’ authentic words.

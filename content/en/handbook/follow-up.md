@@ -21,20 +21,23 @@ An assembly concludes with deliberation, but its community impact is only beginn
 
 Work through this checklist within 14 days of completing your assembly:
 
-- [ ] **Digitise Notes & Cards:** Transcribe small-group sticky notes, worksheet responses, and notetaker write-ups into a central document.
-- [ ] **Collate Priority Actions:** Summarise the top 3–5 recommendations or community actions agreed upon by participants.
-- [ ] **Send Participant Follow-up:** Email or mail attendees a short summary thanking them and confirming next steps.
-- [ ] **Upload Assembly Report:** Submit your findings to the [PAVE Data Commons](https://assemblis.org) to ensure your community features on the global engagement map.
+- [ ] **Write up and reflect:** Transcribe small-group sticky notes, worksheet responses, and notetaker write-ups into a central document. 
+- [ ] **Collate Priority Actions:** Summarise the top recommendations or community actions agreed upon by participants.
+- [ ] **Send Participant Follow-up:** Share a short summary with attendees thanking them and confirming next steps.
+- [ ] **Upload Assembly Report:** Submit your findings to the [Citizens' Track on AI via Assemblis](https://assemblis.org) to ensure your community features on the global engagement map.
+
+You may also want to consider other ways to share the outcomes of your assembly, including: 
+
 - [ ] **Engage Local Decision-Makers:** Send copies of your assembly declaration or recommendations to local councillors, community leaders, or regional representatives.
-- [ ] **Submit to Target Consultations:** Transmit your recommendations to active multilateral consultation processes outlined below.
+- [ ] **Submit to Target Consultations:** If you identified an open consultation relevant to your discussion, make a submission to this. 
 
 ---
 
-## Contributing to the PAVE Data Commons
+## Contributing to Assemblis and the PAVE Data Commons
 
 **PAVE** stands for **Public AI Voice and Engagement**. It is an international, open-access repository documenting participatory AI deliberations worldwide.
 
-When your assembly outcomes are recorded in the PAVE Data Commons:
+When your assembly outcomes are recorded in the Citizens' Track on AI section of Assemblis they are automatically shared with the PAVE Data Commons:
 
 <div class="guidance-grid-3">
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
@@ -105,7 +108,7 @@ Deliberation can focus on four distinct scales of impact:
           What regulations, public investments, safety standards, and accountability mechanisms should our national government establish?
         </td>
         <td style="padding: 1rem; vertical-align: top; color: var(--color-slate, #4a5565);">
-          Policy briefs to ministries, open letters to elected parliamentarians, formal evidence submissions to inquiries.
+          Sharing deliberation messages with ministries, open letters to elected parliamentarians, formal evidence submissions to inquiries.
         </td>
       </tr>
       <tr>
@@ -143,41 +146,3 @@ Assembly discussions typically address three interconnected domains:
 - *Public interest guidelines for high-stakes domains:* Clear boundaries for AI adoption in healthcare diagnosis, criminal justice sentencing, welfare allocation, and primary education.
 - *Democratic decision-making:* Establishing rules for how AI tools can (and cannot) be used in political campaigns, public consultations, and civic debates.
 
----
-
-## Target Voice to Impact Opportunities
-
-The Citizens’ Track on AI connects community assembly outputs directly to active international policymaking windows:
-
-<div class="guidance-challenges-stack" style="display: flex; flex-direction: column; gap: 1.25rem; margin: 1.5rem 0 2rem;">
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border-inline-start: 4px solid var(--ct-color-cerulean, #40A9FF); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem;">
-    <h3 style="margin: 0 0 0.4rem; color: var(--ct-color-fjord, #00447C); font-size: 1.15rem;">1. UN Global Dialogue on AI Governance (UNGD)</h3>
-    <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      The United Nations Global Dialogue on AI Governance convenes governments, civil society, and tech leaders to establish common global benchmarks. 
-    </p>
-    <ul style="margin: 0 0 0.75rem; padding-inline-start: 1.2rem; font-size: 0.9rem; color: var(--ct-color-ebony-clay); line-height: 1.5;">
-      <li><strong>Core Questions:</strong> What should the UN Global Dialogue prioritize? Which AI issues demand non-negotiable legal red lines, and which should be adaptive voluntary standards?</li>
-      <li><strong>CTAI Synthesis:</strong> The Citizens’ Track team synthesizes community assembly outputs into an official civil society submission for UN delegates.</li>
-    </ul>
-  </div>
-
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border-inline-start: 4px solid var(--ct-color-goldenrod, #FFC440); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem;">
-    <h3 style="margin: 0 0 0.4rem; color: var(--ct-color-fjord, #00447C); font-size: 1.15rem;">2. Make.org Global Public Consultation</h3>
-    <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Make.org runs global citizen consultations across multiple countries. Assemblies can directly address its four core civic themes:
-    </p>
-    <ol style="margin: 0; padding-inline-start: 1.2rem; font-size: 0.9rem; color: var(--ct-color-ebony-clay); line-height: 1.55;">
-      <li><em>Work &amp; Youth:</em> How should our societies prepare for AI's disruption of work and livelihoods?</li>
-      <li><em>Education:</em> How should we rethink learning to benefit from AI without becoming dependent or eroding independent thinking?</li>
-      <li><em>Creativity &amp; Culture:</em> How can we protect human creativity, consent, and fair remuneration in the age of generative models?</li>
-      <li><em>Power &amp; Safeguards:</em> What minimal international safeguards are needed to counter market concentration and extreme algorithmic risks?</li>
-    </ol>
-  </div>
-
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border-inline-start: 4px solid var(--ct-color-reef-teal, #00D8B4); border-radius: 0 10px 10px 0; padding: 1.25rem 1.5rem;">
-    <h3 style="margin: 0 0 0.4rem; color: var(--ct-color-fjord, #00447C); font-size: 1.15rem;">3. Geneva AI Summit &amp; WSIS Consultations</h3>
-    <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      The annual World Summit on the Information Society (WSIS) and Geneva AI Summit bring together international standards bodies (ITU, UNESCO, ILO). Assembly outcomes highlighting labor displacement, accessibility, and human rights provide essential grassroots evidence to counter corporate lobbying.
-    </p>
-  </div>
-</div>
