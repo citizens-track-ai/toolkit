@@ -12,6 +12,22 @@ duration:
   min: 25
   max: 45
 files: []
+purpose: |-
+  **The content for this session is based on:**
+
+  - Explaining the history of AI 
+  - Introducing different eras of AI development, and using this to highlight different kinds of AI
+  - Highlighting how AI development has not been a linear path: and that its future development and adoption is the product of choices made at different levels
+  - Making connections between AI and data governance
+  - Briefly introducing topics such as open source AI, local models and agentic AI
+
+  **The optional hands-on activities**:
+
+  * Allow participants with no experience of AI tools to get some hands-on exposure to AI tools (particularly to generative AI)
+  * Allow users with basic exposure to AI to explore different AI tools; 
+  * Support critical discussion of the pros and cons of AI use.
+preparation: |-
+  To facilitate discussions based on this activity, consider reading the Wikipedia page on [History of Artificial Intelligence](https://en.wikipedia.org/wiki/History_of_artificial_intelligence) and trialing the hands-on activities yourself to develop a deeper understanding of the history of AI, and to be able to support participants to use the different hands-on learning tools.
 agenda:
   - section: 1
     title: Quiz & introduction
@@ -42,22 +58,6 @@ agenda:
       - history-of-ai-branches-and-timeline
 ---
 
-## Purpose
-
-**The content for this session is based on:**
-
-- Explaining the history of AI 
-- Introducing different eras of AI development, and using this to highlight different kinds of AI
-- Highlighting how AI development has not been a linear path: and that its future development and adoption is the product of choices made at different levels
-- Making connections between AI and data governance
-- Briefly introducing topics such as open source AI, local models and agentic AI
-
-**The optional hands-on activities**:
-
-* Allow participants with no experience of AI tools to get some hands-on exposure to AI tools (particularly to generative AI)
-* Allow users with basic exposure to AI to explore different AI tools; 
-* Support critical discussion of the pros and cons of AI use.
-
 ## Prerequisites
 
 This activity is made up of three optional elements:
@@ -65,10 +65,6 @@ This activity is made up of three optional elements:
 * **Presentation/quiz** — can be delivered with or without a screen/projector
 * **Live demo** — internet access & AI tools/licenses required; can be delivered with or without a screen/projector.
 * **Hands-on activities** — requires internet access and devices (we recommend at least one device for every 4 - 5 participants)
-
-## Preparation
-
-To facilitate discussions based on this activity, consider reading the Wikipedia page on [History of Artificial Intelligence](https://en.wikipedia.org/wiki/History_of_artificial_intelligence) and trialing the hands-on activities yourself to develop a deeper understanding of the history of AI, and to be able to support participants to use the different hands-on learning tools. 
 
 ## Process & Steps
 

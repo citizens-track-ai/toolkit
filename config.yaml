@@ -3,6 +3,8 @@ title: "Citizens' Track on AI Toolkit"
 
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: false
+ignoreFiles:
+  - '\.md-backup$'
 
 markup:
   goldmark:

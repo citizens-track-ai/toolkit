@@ -5,7 +5,7 @@
     <span class="collection-badge" style="background: rgba(0, 68, 124, 0.1); color: var(--ct-color-fjord); border: 1px solid rgba(0, 68, 124, 0.2);">Index</span>
     <h1 class="page-title">All Content Items</h1>
     <p style="font-size: 1.1rem; color: var(--color-slate); margin: 0;">
-      Standalone and collection-associated learning elements, quizzes, statistics, and community perspectives.
+      Modular learning materials available as slides, two-sided cards, printable worksheets, and canvases.
     </p>
   </div>
   <div style="display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem;">
@@ -17,32 +17,15 @@
 </div>
 
 {{ $allItems := where .Site.RegularPages "Section" "content" }}
-{{ $allCollections := where .Site.RegularPages "Section" "content-collections" }}
 
 <div class="items-grid">
   {{ range $allItems }}
     {{ $itemSlug := .File.TranslationBaseName }}
-    {{ $linkedCollections := slice }}
-    {{ with .Params.collections }}
-      {{ range . }}
-        {{ $targetSlug := . }}
-        {{ range $allCollections }}
-          {{ if eq .File.TranslationBaseName $targetSlug }}
-            {{ $linkedCollections = $linkedCollections | append . }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
-    {{ range $allCollections }}
-      {{ $coll := . }}
-      {{ with .Params.items }}
-        {{ if in . $itemSlug }}
-          {{ if not (in $linkedCollections $coll) }}
-            {{ $linkedCollections = $linkedCollections | append $coll }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-    {{ end }}
+    {{ $hasFormats := isset .Params "formats" }}
+    {{ $allowSlides := cond $hasFormats (in .Params.formats "slides") true }}
+    {{ $allowCards := cond $hasFormats (in .Params.formats "cards") true }}
+    {{ $allowWorksheets := cond $hasFormats (in .Params.formats "worksheets") true }}
+    {{ $allowCanvas := cond $hasFormats (in .Params.formats "canvas") false }}
 
     <div class="content-item-card">
       <div>
@@ -50,21 +33,13 @@
           <h2 class="item-card-title">
             <a href="{{ .RelPermalink }}">{{ .Title }}</a>
           </h2>
-          <label style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--color-slate); cursor: pointer; background: #f8fafc; border: 1px solid var(--color-border); padding: 0.2rem 0.45rem; border-radius: 4px;" title="Select this deck to combine in Reveal.js presentation">
-            <input type="checkbox" class="list-deck-checkbox" data-slug="{{ $itemSlug }}" style="accent-color: var(--color-primary);">
-            <span>Select</span>
-          </label>
+          {{ if $allowSlides }}
+            <label style="display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--color-slate); cursor: pointer; background: #f8fafc; border: 1px solid var(--color-border); padding: 0.2rem 0.45rem; border-radius: 4px;" title="Select this deck to combine in Reveal.js presentation">
+              <input type="checkbox" class="list-deck-checkbox" data-slug="{{ $itemSlug }}" style="accent-color: var(--color-primary);">
+              <span>Select</span>
+            </label>
+          {{ end }}
         </div>
-
-        {{ with $linkedCollections }}
-          <div style="margin-bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.25rem;">
-            {{ range . }}
-              <a href="{{ .RelPermalink }}" style="font-size: 0.725rem; font-weight: 600; background: var(--color-surface-subtle); color: var(--color-slate); border: 1px solid var(--color-border); padding: 0.15rem 0.45rem; border-radius: 4px; text-decoration: none;">
-                📁 {{ .Title }}
-              </a>
-            {{ end }}
-          </div>
-        {{ end }}
 
         {{ with .Params.facilitator_overview }}
           <p class="item-card-overview">{{ . }}</p>
@@ -80,10 +55,20 @@
         {{ else }}
           <span></span>
         {{ end }}
-        <div style="display: flex; gap: 0.5rem; align-items: center;">
-          <a href="{{ .RelPermalink }}#cards" class="view-item-link" title="Open as 2-Sided Cards">🎴 Cards</a>
-          <a href="{{ "present/" | relLangURL }}?decks={{ $itemSlug }}" class="view-item-link" title="Present this deck in Reveal.js" target="_blank" rel="noopener">📽️ Slides</a>
-          <a href="{{ .RelPermalink }}" class="view-item-link" style="font-weight: 700;">Page &rarr;</a>
+        <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+          {{ if $allowCards }}
+            <a href="{{ .RelPermalink }}#cards" class="view-item-link" title="Open as 2-Sided Cards">🎴 Cards</a>
+          {{ end }}
+          {{ if $allowSlides }}
+            <a href="{{ "present/" | relLangURL }}?decks={{ $itemSlug }}" class="view-item-link" title="Present this deck in Reveal.js" target="_blank" rel="noopener">📽️ Slides</a>
+          {{ end }}
+          {{ if $allowWorksheets }}
+            <a href="{{ .RelPermalink }}" class="view-item-link" title="Open printable worksheet / handout view">📄 Worksheet</a>
+          {{ end }}
+          {{ if $allowCanvas }}
+            <a href="{{ .RelPermalink }}" class="view-item-link" title="Open canvas view">🖼️ Canvas</a>
+          {{ end }}
+          <a href="{{ .RelPermalink }}" class="view-item-link" style="font-weight: 700;">Open &rarr;</a>
         </div>
       </div>
     </div>

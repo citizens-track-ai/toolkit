@@ -1,0 +1,304 @@
+{{- $page := . -}}
+{{- $localesData := site.Data.locales -}}
+{{- $currentLang := site.Language.Lang -}}
+{{- $currentMeta := index $localesData $currentLang -}}
+{{- $baseLang := cond (ne $currentMeta nil) (index $currentMeta "base_lang" | default "en") "en" -}}
+
+{{- $durMin := 0 -}}
+{{- $durMax := 0 -}}
+{{- with $page.Params.duration -}}
+  {{- with .min -}}{{- $durMin = int . -}}{{- end -}}
+  {{- with .max -}}{{- $durMax = int . -}}{{- else -}}{{- $durMax = $durMin -}}{{- end -}}
+{{- end -}}
+{{- if and (eq $durMin 0) (eq $durMax 0) -}}
+  {{- $durMin = 15 -}}
+  {{- $durMax = 30 -}}
+{{- end -}}
+
+{{- $licenseName := "" -}}
+{{- with $page.Params.license -}}
+  {{- $licenseName = .name | default "" -}}
+{{- end -}}
+
+{{- $creatorsOut := slice -}}
+{{- with $page.Params.creators -}}
+  {{- if reflect.IsMap . -}}
+    {{- range $name, $url := . -}}
+      {{- $creatorsOut = $creatorsOut | append (dict "name" (printf "%v" $name) "url" (printf "%v" (or $url "")) "role" "") -}}
+    {{- end -}}
+  {{- else if reflect.IsSlice . -}}
+    {{- range . -}}
+      {{- if reflect.IsMap . -}}
+        {{- $creatorsOut = $creatorsOut | append (dict "name" (printf "%v" (or (index . "name") "")) "url" (printf "%v" (or (index . "url") "")) "role" (printf "%v" (or (index . "role") ""))) -}}
+      {{- else -}}
+        {{- $creatorsOut = $creatorsOut | append (dict "name" (printf "%v" .) "url" "" "role" "") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $creatorsOut = $creatorsOut | append (dict "name" (printf "%v" .) "url" "" "role" "") -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $purposeHtml := "" -}}
+{{- with $page.Params.purpose -}}
+  {{- if gt (len (strings.TrimSpace .)) 0 -}}
+    {{- $purposeHtml = printf "%s" ($page.RenderString (dict "display" "block") .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $prepHtml := "" -}}
+{{- with $page.Params.preparation -}}
+  {{- if gt (len (strings.TrimSpace .)) 0 -}}
+    {{- $prepHtml = printf "%s" ($page.RenderString (dict "display" "block") .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $notesHtml := "" -}}
+{{- with $page.Params.notes -}}
+  {{- if gt (len (strings.TrimSpace .)) 0 -}}
+    {{- $notesHtml = printf "%s" ($page.RenderString (dict "display" "block") .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $filesOut := slice -}}
+{{- with $page.Params.files -}}
+  {{- range . -}}
+    {{- $fTarget := .file | default .url | default "" -}}
+    {{- $fExt := path.Ext $fTarget | lower -}}
+    {{- $cleanExt := strings.TrimPrefix "." $fExt -}}
+    {{- $fileUrl := "" -}}
+    {{- $isDownload := false -}}
+    {{- if .file -}}
+      {{- $fileUrl = .file | relURL -}}
+      {{- $isDownload = true -}}
+    {{- else if .url -}}
+      {{- $fileUrl = .url -}}
+    {{- end -}}
+    {{- $filesOut = $filesOut | append (dict
+      "title" (.title | default $fTarget)
+      "description" (.description | default "")
+      "url" $fileUrl
+      "ext" ($cleanExt | upper)
+      "is_download" $isDownload
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $rawAgenda := $page.Params.agenda -}}
+{{- $hasAgenda := and $rawAgenda (gt (len $rawAgenda) 0) -}}
+{{- $agendaSectionsOut := slice -}}
+
+{{- if $hasAgenda -}}
+  {{- $normEntries := slice -}}
+  {{- $secNums := slice -}}
+  {{- range $aIdx, $raw := $rawAgenda -}}
+    {{- $secNum := add $aIdx 1 -}}
+    {{- $rawSec := index $raw "section" -}}
+    {{- if and (ne $rawSec nil) (ne (printf "%v" $rawSec) "") -}}
+      {{- $parsedSec := int $rawSec -}}
+      {{- if gt $parsedSec 0 -}}{{- $secNum = $parsedSec -}}{{- end -}}
+    {{- end -}}
+
+    {{- $minT := 0 -}}
+    {{- with (index $raw "min_time") -}}
+      {{- if ne (printf "%v" .) "" -}}
+        {{- $minT = int . -}}
+        {{- if lt $minT 0 -}}{{- $minT = 0 -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $maxT := $minT -}}
+    {{- with (index $raw "max_time") -}}
+      {{- if ne (printf "%v" .) "" -}}
+        {{- $maxT = int . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if lt $maxT $minT -}}{{- $maxT = $minT -}}{{- end -}}
+
+    {{- $rawCItems := index $raw "content_items" -}}
+    {{- $cSlugs := slice -}}
+    {{- if reflect.IsSlice $rawCItems -}}
+      {{- range $rawCItems -}}
+        {{- $cs := strings.TrimSpace (printf "%v" .) -}}
+        {{- if $cs -}}{{- $cSlugs = $cSlugs | append $cs -}}{{- end -}}
+      {{- end -}}
+    {{- else if and (ne $rawCItems nil) (ne (printf "%v" $rawCItems) "") -}}
+      {{- $cs := strings.TrimSpace (printf "%v" $rawCItems) -}}
+      {{- if $cs -}}{{- $cSlugs = $cSlugs | append $cs -}}{{- end -}}
+    {{- end -}}
+
+    {{- $resolvedCItems := slice -}}
+    {{- range $cSlug := $cSlugs -}}
+      {{- $cPage := $page.Site.GetPage (printf "content/%s" $cSlug) -}}
+      {{- if not $cPage -}}
+        {{- if ne $baseLang $currentLang -}}
+          {{- range hugo.Sites -}}
+            {{- if and (not $cPage) (eq .Language.Lang $baseLang) -}}
+              {{- $cPage = .GetPage (printf "content/%s" $cSlug) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if not $cPage -}}
+          {{- range hugo.Sites -}}
+            {{- if and (not $cPage) (eq .Language.Lang "en") -}}
+              {{- $cPage = .GetPage (printf "content/%s" $cSlug) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if not $cPage -}}
+        {{- $resolvedCItems = $resolvedCItems | append (dict "slug" $cSlug "missing" true) -}}
+      {{- else -}}
+        {{- $cHasFormats := isset $cPage.Params "formats" -}}
+        {{- $hasSlides := cond $cHasFormats (in $cPage.Params.formats "slides") true -}}
+        {{- $hasCards := cond $cHasFormats (in $cPage.Params.formats "cards") true -}}
+        {{- $hasWorksheets := cond $cHasFormats (in $cPage.Params.formats "worksheets") true -}}
+        {{- $hasCanvas := cond $cHasFormats (in $cPage.Params.formats "canvas") false -}}
+        {{- $isBreakdownEligible := or $hasSlides $hasCanvas -}}
+
+        {{- $overviewHtml := "" -}}
+        {{- with $cPage.Params.facilitator_overview -}}
+          {{- if gt (len (strings.TrimSpace .)) 0 -}}
+            {{- $overviewHtml = printf "%s" ($cPage.RenderString (dict "display" "block") .) -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- $elementsOut := slice -}}
+        {{- with $cPage.Params.elements -}}
+          {{- range . -}}
+            {{- $el := . -}}
+            {{- $elTitle := strings.TrimSpace (or $el.title "") -}}
+            {{- $elContentRaw := strings.TrimSpace (or $el.content $el.text "") -}}
+            {{- $elRevealRaw := strings.TrimSpace (or $el.reveal "") -}}
+            {{- $elSourceRaw := strings.TrimSpace (or $el.source $el.citation "") -}}
+            {{- $elNotesRaw := strings.TrimSpace (or $el.facilitator_notes $el.notes "") -}}
+            {{- $elImgRaw := strings.TrimSpace (or $el.image "") -}}
+            {{- $elImgUrl := cond (ne $elImgRaw "") ($elImgRaw | relURL) "" -}}
+            {{- $elAlt := or $el.image_alt $el.alt "" -}}
+            {{- $elAttr := or $el.image_attribution "" -}}
+
+            {{- $elementsOut = $elementsOut | append (dict
+              "title" $elTitle
+              "content_html" (cond (ne $elContentRaw "") (printf "%s" ($cPage.RenderString (dict "display" "block") $elContentRaw)) "")
+              "reveal_html" (cond (ne $elRevealRaw "") (printf "%s" ($cPage.RenderString (dict "display" "block") $elRevealRaw)) "")
+              "image" $elImgUrl
+              "image_alt" $elAlt
+              "image_attribution" $elAttr
+              "source_html" (cond (ne $elSourceRaw "") (printf "%s" ($cPage.RenderString (dict "display" "block") $elSourceRaw)) "")
+              "facilitator_notes_html" (cond (ne $elNotesRaw "") (printf "%s" ($cPage.RenderString (dict "display" "block") $elNotesRaw)) "")
+            ) -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- $resolvedCItems = $resolvedCItems | append (dict
+          "slug" $cSlug
+          "missing" false
+          "title" $cPage.Title
+          "permalink" $cPage.RelPermalink
+          "has_slides" $hasSlides
+          "has_cards" $hasCards
+          "has_worksheets" $hasWorksheets
+          "has_canvas" $hasCanvas
+          "is_breakdown_eligible" $isBreakdownEligible
+          "facilitator_overview_html" $overviewHtml
+          "elements" $elementsOut
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $rawDesc := index $raw "description" | default "" -}}
+    {{- $entryDescHtml := cond (ne (strings.TrimSpace $rawDesc) "") (printf "%s" ($page.RenderString (dict "display" "block") $rawDesc)) "" -}}
+    {{- $rawEntryNotes := strings.TrimSpace (or (index $raw "facilitator_notes") (index $raw "facilitators_notes") "") -}}
+    {{- $entryNotesHtml := cond (ne $rawEntryNotes "") (printf "%s" ($page.RenderString (dict "display" "block") $rawEntryNotes)) "" -}}
+
+    {{- $normEntries = $normEntries | append (dict
+      "section" $secNum
+      "title" (index $raw "title" | default "")
+      "description_html" $entryDescHtml
+      "facilitator_notes_html" $entryNotesHtml
+      "min_time" $minT
+      "max_time" $maxT
+      "content_items" $resolvedCItems
+    ) -}}
+    {{- if not (in $secNums $secNum) -}}
+      {{- $secNums = $secNums | append $secNum -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- range (sort $secNums) -}}
+    {{- $sNum := . -}}
+    {{- $sEntries := slice -}}
+    {{- $optIdx := 0 -}}
+    {{- range $normEntries -}}
+      {{- if eq .section $sNum -}}
+        {{- $sEntries = $sEntries | append (merge . (dict "index" $optIdx)) -}}
+        {{- $optIdx = add $optIdx 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (len $sEntries) 0 -}}
+      {{- $agendaSectionsOut = $agendaSectionsOut | append (dict
+        "number" $sNum
+        "is_choice" (gt (len $sEntries) 1)
+        "entries" $sEntries
+      ) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $slug := "" -}}
+{{- with $page.File -}}
+  {{- $slug = .TranslationBaseName -}}
+{{- end -}}
+
+{{- $i18nOut := dict
+  "agenda_doc_badge" (i18n "module_agenda_doc_badge" | default "Facilitator's Agenda")
+  "min_singular" (i18n "agenda_min_singular" | default "min")
+  "min_plural" (i18n "agenda_min_plural" | default "mins")
+  "step" (i18n "module_subchoice_step" | default "Step")
+  "option" (i18n "agenda_option" | default "Option")
+  "col_time" (i18n "pa_col_time" | default "Time")
+  "col_activity" (i18n "pa_col_activity" | default "Activity name")
+  "col_activity_desc" (i18n "pa_col_activity_desc" | default "Activity & description")
+  "col_content" (i18n "pa_col_content" | default "Content")
+  "col_notes" (i18n "pa_col_notes" | default "Facilitator notes")
+  "total_row" (i18n "pa_total_row" | default "Total Session")
+  "slide_label" (i18n "pa_slide_label" | default "Slide")
+  "see_breakdown_above" (i18n "pa_see_breakdown_above" | default "See slide/resource breakdown under Step")
+  "choices_label" (i18n "pa_choices_label" | default "Agenda Options")
+  "range_label" (i18n "pa_range_label" | default "Range")
+  "permalink_copied" (i18n "pa_permalink_copied" | default "Permalink copied!")
+  "reveal_heading" (i18n "reveal_heading" | default "Extra Information")
+  "source" (i18n "source" | default "Source")
+  "credit" (i18n "credit" | default "Credit")
+  "slides" (i18n "agenda_slides" | default "Slides")
+  "canvas" (i18n "agenda_canvas" | default "Canvas")
+  "cards" (i18n "agenda_cards" | default "Cards")
+  "worksheet" (i18n "agenda_worksheet" | default "Worksheet")
+  "purpose" (i18n "activity_purpose" | default "Purpose")
+  "preparation" (i18n "activity_preparation" | default "Preparation")
+  "facilitator_overview" (i18n "facilitator_overview" | default "Facilitator Overview")
+  "adaptation_guidance" (i18n "adaptation_guidance" | default "Adaptation & Localisation Guidance")
+  "files_resources" "Files & Attached Resources"
+  "resources_label" (i18n "pa_resources_label" | default "Resources")
+-}}
+
+{{- $payload := dict
+  "activity" (dict
+    "title" $page.Title
+    "permalink" $page.RelPermalink
+    "slug" $slug
+    "duration_min" $durMin
+    "duration_max" $durMax
+    "license_name" $licenseName
+    "creators" $creatorsOut
+    "purpose_html" $purposeHtml
+    "preparation_html" $prepHtml
+    "body_html" (printf "%s" $page.Content)
+    "notes_html" $notesHtml
+    "files" $filesOut
+    "has_agenda" $hasAgenda
+    "agenda_sections" $agendaSectionsOut
+  )
+  "i18n" $i18nOut
+-}}
+<script type="application/json" id="activity-print-agenda-data">{{ $payload | jsonify | safeJS }}</script>

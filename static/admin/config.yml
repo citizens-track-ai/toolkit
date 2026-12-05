@@ -149,28 +149,236 @@ collections:
         widget: richtext
         required: false
         i18n: true
-        hint: "Short description and introductory prose. Use the editor shortcode button to embed Activities, Content Items, or Collections."
+        hint: "Short description and introductory prose for the Welcome stage."
+
+      - name: welcome_activities
+        label: "1. Welcome — Linked Activities"
+        label_singular: Activity Step
+        widget: list
+        required: false
+        i18n: true
+        hint: "Add activities in sequence. Use 'Sequential Activity' for a required activity always included in the agenda, or 'Choice Between Activities' when facilitators choose one option."
+        types:
+          - name: activity
+            label: Sequential Activity
+            summary: 'Activity: {{activity}}'
+            fields:
+              - name: activity
+                label: Activity
+                widget: relation
+                collection: activities
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Optional Note
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional facilitator note or framing for this activity."
+          - name: choice
+            label: Choice Between Activities
+            summary: 'Choice: {{activities}}'
+            fields:
+              - name: label
+                label: Choice Heading (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "E.g. 'Choose an icebreaker'"
+              - name: activities
+                label: Activities to Choose Between
+                widget: relation
+                collection: activities
+                multiple: true
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Choice Guidance (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional guidance to help facilitators decide which option to pick."
 
       - name: learning
         label: "2. Learning Section"
         widget: richtext
         required: false
         i18n: true
-        hint: "Short description and learning prose. Embed educational Content Items or Collections."
+        hint: "Short description and learning prose for the Learning stage."
+
+      - name: learning_activities
+        label: "2. Learning — Linked Activities"
+        label_singular: Activity Step
+        widget: list
+        required: false
+        i18n: true
+        hint: "Add activities in sequence. Use 'Sequential Activity' for a required activity always included in the agenda, or 'Choice Between Activities' when facilitators choose one option."
+        types:
+          - name: activity
+            label: Sequential Activity
+            summary: 'Activity: {{activity}}'
+            fields:
+              - name: activity
+                label: Activity
+                widget: relation
+                collection: activities
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Optional Note
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional facilitator note or framing for this activity."
+          - name: choice
+            label: Choice Between Activities
+            summary: 'Choice: {{activities}}'
+            fields:
+              - name: label
+                label: Choice Heading (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "E.g. 'Choose a learning exercise'"
+              - name: activities
+                label: Activities to Choose Between
+                widget: relation
+                collection: activities
+                multiple: true
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Choice Guidance (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional guidance to help facilitators decide which option to pick."
 
       - name: discussion
         label: "3. Discussion Section"
         widget: richtext
         required: false
         i18n: true
-        hint: "Short description and discussion guidance. Embed discussion exercises or Activities."
+        hint: "Short description and discussion guidance for the Discussion stage."
+
+      - name: discussion_activities
+        label: "3. Discussion — Linked Activities"
+        label_singular: Activity Step
+        widget: list
+        required: false
+        i18n: true
+        hint: "Add activities in sequence. Use 'Sequential Activity' for a required activity always included in the agenda, or 'Choice Between Activities' when facilitators choose one option."
+        types:
+          - name: activity
+            label: Sequential Activity
+            summary: 'Activity: {{activity}}'
+            fields:
+              - name: activity
+                label: Activity
+                widget: relation
+                collection: activities
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Optional Note
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional facilitator note or framing for this activity."
+          - name: choice
+            label: Choice Between Activities
+            summary: 'Choice: {{activities}}'
+            fields:
+              - name: label
+                label: Choice Heading (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "E.g. 'Choose a discussion format'"
+              - name: activities
+                label: Activities to Choose Between
+                widget: relation
+                collection: activities
+                multiple: true
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Choice Guidance (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional guidance to help facilitators decide which option to pick."
 
       - name: action
         label: "4. Action Section"
         widget: richtext
         required: false
         i18n: true
-        hint: "Short description and participatory action guidance. Embed action/next-step Activities."
+        hint: "Short description and participatory action guidance for the Action stage."
+
+      - name: action_activities
+        label: "4. Action — Linked Activities"
+        label_singular: Activity Step
+        widget: list
+        required: false
+        i18n: true
+        hint: "Add activities in sequence. Use 'Sequential Activity' for a required activity always included in the agenda, or 'Choice Between Activities' when facilitators choose one option."
+        types:
+          - name: activity
+            label: Sequential Activity
+            summary: 'Activity: {{activity}}'
+            fields:
+              - name: activity
+                label: Activity
+                widget: relation
+                collection: activities
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Optional Note
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional facilitator note or framing for this activity."
+          - name: choice
+            label: Choice Between Activities
+            summary: 'Choice: {{activities}}'
+            fields:
+              - name: label
+                label: Choice Heading (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "E.g. 'Choose an action activity'"
+              - name: activities
+                label: Activities to Choose Between
+                widget: relation
+                collection: activities
+                multiple: true
+                value_field: "{{slug}}"
+                display_fields: ["title"]
+                search_fields: ["title"]
+                i18n: duplicate
+              - name: note
+                label: Choice Guidance (Optional)
+                widget: string
+                required: false
+                i18n: true
+                hint: "Optional guidance to help facilitators decide which option to pick."
 
       - { name: body, label: "Additional Facilitator Notes (Optional)", widget: richtext, required: false, i18n: true }
 
@@ -243,6 +451,20 @@ collections:
           - { name: url, label: External URL (optional direct link), widget: string, required: false, i18n: duplicate }
           - { name: description, label: Description / Usage Notes, widget: string, required: false, i18n: true }
 
+      - name: purpose
+        label: Purpose
+        widget: richtext
+        required: false
+        i18n: true
+        hint: "Describe the main purpose and learning goals of this activity."
+
+      - name: preparation
+        label: Preparation
+        widget: richtext
+        required: false
+        i18n: true
+        hint: "Prerequisites, room setup, materials, and steps the facilitator needs to take in advance."
+
       - name: agenda
         label: Timed Agenda
         label_singular: Agenda Entry
@@ -262,6 +484,7 @@ collections:
             hint: "Ordered step number (1, 2, 3…). Entries sharing the same section number are shown as alternatives."
           - { name: title, label: Title, widget: string, i18n: true }
           - { name: description, label: Description, widget: richtext, required: false, i18n: true, hint: "Brief facilitation notes or steps for this agenda entry." }
+          - { name: facilitator_notes, label: Facilitator Notes, widget: richtext, required: false, i18n: true, hint: "Optional additional facilitator guidance for this step. Displayed in a toggleable box on the page and in the facilitator notes column when printed." }
           - { name: min_time, label: Min Time (minutes), widget: number, value_type: int, min: 0, default: 5, i18n: duplicate }
           - { name: max_time, label: Max Time (minutes), widget: number, value_type: int, min: 0, default: 10, i18n: duplicate }
           - name: content_items
@@ -277,54 +500,11 @@ collections:
             search_fields: ["title", "facilitator_overview"]
 
       - name: body
-        label: Activity Body & Guidance
+        label: "Additional Guidance & Adaptation Notes (Optional)"
         widget: richtext
         required: false
         i18n: true
-        default: |
-          ## Purpose
-
-          [Describe the main purpose and learning goals of this activity.]
-
-          ## Prerequisites
-
-          [List any prerequisites, participant requirements, or room setup needed.]
-
-          ## Preparation
-
-          [Steps the facilitator needs to take in advance.]
-
-          ## Process & Steps
-
-          [Step-by-step instructions for running the activity.]
-
-          ## Localisation & Adaptation Notes
-
-          [Guidance on adapting this activity for different audiences, experience levels, or jurisdictions.]
-
-  - name: content_collections
-    label: Content Collections
-    label_singular: Content Collection
-    folder: content/{{locale}}/content-collections
-    summary: '{{title}} [{{locales}}]'
-    i18n: true
-    create: true
-    fields:
-      - { name: title, label: Title, widget: string, i18n: true }
-      - { name: draft, label: Draft, widget: boolean, default: true, i18n: duplicate }
-      - { name: description, label: Description, widget: text, required: false, i18n: true }
-      - name: items
-        label: Content Items
-        label_singular: Content Item
-        widget: relation
-        collection: content_items
-        multiple: true
-        required: false
-        i18n: duplicate
-        value_field: "{{slug}}"
-        display_fields: ["title"]
-        search_fields: ["title", "facilitator_overview"]
-      - { name: body, label: Body, widget: richtext, required: false, i18n: true }
+        hint: "Optional additional guidance, localisation and adaptation notes."
 
   - name: content_items
     label: Content
@@ -336,18 +516,19 @@ collections:
     fields:
       - { name: title, label: Title, widget: string, i18n: true }
       - { name: draft, label: Draft, widget: boolean, default: true, i18n: duplicate }
-
-      - name: collections
-        label: Collections
-        label_singular: Collection
-        widget: relation
-        collection: content_collections
+      - name: formats
+        label: Available Formats
+        widget: select
         multiple: true
         required: false
         i18n: duplicate
-        value_field: "{{slug}}"
-        display_fields: ["title"]
-        search_fields: ["title", "description"]
+        default: ["slides", "cards", "worksheets"]
+        hint: "Choose which formats this content item is available in."
+        options:
+          - { label: "Slides", value: "slides" }
+          - { label: "Cards", value: "cards" }
+          - { label: "Worksheets / Handouts", value: "worksheets" }
+          - { label: "Canvas", value: "canvas" }
 
       - name: facilitator_overview
         label: Facilitator Overview
@@ -361,66 +542,16 @@ collections:
         widget: list
         required: false
         i18n: true
-        types:
-          - name: quiz_question
-            label: Quiz Question
-            summary: "Quiz: {{question}}"
-            fields:
-              - { name: question, label: Question, widget: richtext, i18n: true }
-              - { name: answer, label: Answer, widget: richtext, i18n: true }
-              - { name: explanation, label: Explanation, widget: richtext, required: false, i18n: true }
-              - { name: image, label: Optional Image, widget: image, required: false, i18n: duplicate }
-              - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
-              - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, creator, or source attribution for the image." }
-              - { name: citation, label: Citation Line, widget: string, required: false, i18n: true }
-              - { name: notes, label: Notes (Speaker & Facilitator Notes), widget: text, required: false, i18n: true, hint: "Optional notes for facilitators on the page view, and speaker notes in slide deck." }
-
-          - name: statistic
-            label: Statistic
-            summary: "Statistic: {{figure}} — {{description}}"
-            fields:
-              - { name: figure, label: Figure / Key Data Point, widget: string, i18n: true }
-              - { name: description, label: Description / Label, widget: string, i18n: true }
-              - { name: explanation, label: Explanation / Context, widget: richtext, required: false, i18n: true }
-              - { name: image, label: Optional Image, widget: image, required: false, i18n: duplicate }
-              - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
-              - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, creator, or source attribution for the image." }
-              - { name: citation, label: Citation Line, widget: string, required: false, i18n: true }
-              - { name: notes, label: Notes (Speaker & Facilitator Notes), widget: text, required: false, i18n: true, hint: "Optional notes for facilitators on the page view, and speaker notes in slide deck." }
-
-          - name: information
-            label: Information
-            summary: "Information: {{text}}"
-            fields:
-              - { name: text, label: Information Text, widget: richtext, i18n: true }
-              - { name: image, label: Optional Image, widget: image, required: false, i18n: duplicate }
-              - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
-              - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, creator, or source attribution for the image." }
-              - { name: citation, label: Citation Line, widget: string, required: false, i18n: true }
-              - { name: notes, label: Notes (Speaker & Facilitator Notes), widget: text, required: false, i18n: true, hint: "Optional notes for facilitators on the page view, and speaker notes in slide deck." }
-
-          - name: perspective
-            label: Perspective
-            summary: "Perspective: {{attribution}} — {{quote}}"
-            fields:
-              - { name: quote, label: Quote / Perspective Statement, widget: richtext, i18n: true }
-              - { name: attribution, label: Attribution (Speaker / Role / Community), widget: string, i18n: true }
-              - { name: image, label: Optional Image / Photo, widget: image, required: false, i18n: duplicate }
-              - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
-              - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, photographer, or source attribution for the image." }
-              - { name: citation, label: Citation Line, widget: string, required: false, i18n: true }
-              - { name: notes, label: Notes (Speaker & Facilitator Notes), widget: text, required: false, i18n: true, hint: "Optional notes for facilitators on the page view, and speaker notes in slide deck." }
-
-          - name: takeaways
-            label: Take-aways
-            summary: "Take-aways: {{text}}"
-            fields:
-              - { name: text, label: Take-away Points, widget: richtext, i18n: true }
-              - { name: image, label: Optional Image, widget: image, required: false, i18n: duplicate }
-              - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
-              - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, creator, or source attribution for the image." }
-              - { name: citation, label: Citation Line, widget: string, required: false, i18n: true }
-              - { name: notes, label: Notes (Speaker & Facilitator Notes), widget: text, required: false, i18n: true, hint: "Optional notes for facilitators on the page view, and speaker notes in slide deck." }
+        summary: '{{title}}'
+        fields:
+          - { name: title, label: Title, widget: string, required: false, i18n: true, hint: "Slide header, card front headline, and bolded heading in handouts." }
+          - { name: content, label: Content, widget: richtext, required: false, i18n: true, hint: "Slide body, card front body (when Reveal is present) or card back (when no Reveal is given), and handout body text." }
+          - { name: reveal, label: Reveal, widget: richtext, required: false, i18n: true, hint: "Optional: back of a card, revealed on click in slides, or toggled on/off in handouts." }
+          - { name: image, label: Image, widget: image, required: false, i18n: duplicate }
+          - { name: image_alt, label: Image Alt Text, widget: string, required: false, i18n: true, hint: "Descriptive alt text for accessibility and screen readers." }
+          - { name: image_attribution, label: Image Attribution, widget: string, required: false, i18n: true, hint: "Artist, creator, or source attribution for the image." }
+          - { name: source, label: Source, widget: richtext, required: false, i18n: true, hint: "Short rich-text source or citation (links allowed). Added to the end of slide speaker notes and facilitator handouts." }
+          - { name: facilitator_notes, label: Facilitator Notes, widget: richtext, required: false, i18n: true, hint: "Used for slide speaker notes and shown as a side column in the facilitator agenda print view." }
 
       - name: adaptation_guidance
         label: Adaptation & Localisation Guidance

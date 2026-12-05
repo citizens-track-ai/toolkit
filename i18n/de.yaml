@@ -10,6 +10,10 @@ hide_notes:
   other: "Notizen ausblenden"
 show_notes:
   other: "Notizen anzeigen"
+show_reveal:
+  other: "Zusatzinfos anzeigen"
+hide_reveal:
+  other: "Zusatzinfos ausblenden"
 print_worksheet:
   other: "Arbeitsblatt drucken"
 print_facilitator:
@@ -58,30 +62,16 @@ facilitator_note:
   other: "Moderationshinweis"
 adaptation_guidance:
   other: "Anpassungs- und Lokalisierungshinweise"
-key_takeaways:
-  other: "Wichtigste Erkenntnisse"
-quiz_question:
-  other: "Quizfrage"
-quiz_questions:
-  other: "Quizfragen"
-quiz_answer:
-  other: "Antwort & Erklärung"
-statistic:
-  other: "Statistik"
-statistics:
-  other: "Statistiken"
-perspective:
-  other: "Perspektive"
-perspectives:
-  other: "Perspektiven"
-information:
-  other: "Information"
-source_citation:
-  other: "Quelle / Zitat"
+reveal_heading:
+  other: "Zusatzinformationen"
+source:
+  other: "Quelle"
+facilitator_notes:
+  other: "Moderationshinweise"
 credit:
   other: "Bildnachweis"
-flip_to_answer:
-  other: "Zur Antwort umdrehen →"
+flip_to_reveal:
+  other: "Zur Auflösung umdrehen →"
 flip_to_details:
   other: "Zu den Details umdrehen →"
 flip_to_front:
@@ -98,8 +88,6 @@ showing_fallback_deck:
   other: "⚠️ Anzeige auf Englisch (nicht übersetzt)"
 close_dialog:
   other: "Dialog schließen"
-collections:
-  other: "Sammlungen"
 content_items:
   other: "Inhaltselemente"
 activities:
@@ -108,8 +96,6 @@ modules:
   other: "Module"
 home:
   other: "Startseite"
-collection:
-  other: "Sammlung"
 content_item:
   other: "Inhaltselement"
 explore_content:
@@ -142,6 +128,10 @@ agenda_min_singular:
   other: "Min."
 agenda_min_plural:
   other: "Min."
+agenda_hour_singular:
+  other: "Std."
+agenda_hour_plural:
+  other: "Std."
 agenda_step:
   other: "Schritt"
 agenda_steps:
@@ -156,7 +146,149 @@ agenda_cards:
   other: "Karten"
 agenda_slides:
   other: "Folien"
+agenda_worksheet:
+  other: "Arbeitsblatt"
 agenda_for:
   other: "für"
 agenda_step_agenda:
   other: "-Schritte-Zeitplan"
+activity_purpose:
+  other: "Ziel"
+activity_preparation:
+  other: "Vorbereitung"
+module_choose_one_of:
+  other: "Auswahl — wählen Sie 1 von"
+module_choice_or:
+  other: "ODER"
+module_linked_activities:
+  other: "Verknüpfte Aktivitäten"
+module_open_activity:
+  other: "Aktivität & Anleitung öffnen →"
+module_builder_title:
+  other: "Sitzungsplaner & Moderationsmaterialien"
+module_builder_hint:
+  other: "Wählen Sie unten zwischen alternativen Aktivitäten und Aktivitätsvarianten, um Ihren Workshop anzupassen, und erstellen Sie dann Ihre Moderationsagenda, den vollständigen Foliensatz und druckbare Materialien."
+module_included_badge:
+  other: "Enthalten"
+module_selected_badge:
+  other: "Ausgewählt"
+module_subchoices_heading:
+  other: "Aktivitätsvarianten — Format wählen"
+module_subchoice_step:
+  other: "Schritt"
+module_est_total:
+  other: "Geschätzte Gesamtdauer"
+module_activities_count:
+  other: "Aktivitäten"
+module_activity_singular:
+  other: "Aktivität"
+module_generate_agenda:
+  other: "Vollständige Moderationsagenda"
+module_view_agenda:
+  other: "Moderationsagenda anzeigen"
+module_print_agenda:
+  other: "Drucken / Als PDF speichern"
+module_back_to_builder:
+  other: "← Zurück zur Modulauswahl"
+module_launch_slides:
+  other: "Gesamten Foliensatz starten"
+module_worksheets_cards:
+  other: "Arbeitsblätter & Karten"
+module_outputs_title:
+  other: "Sitzungsmaterialien erstellen"
+module_outputs_subtitle:
+  other: "Basierend auf den oben ausgewählten Aktivitäten und Varianten."
+module_selected_plan:
+  other: "Ihr ausgewählter Sitzungsplan"
+module_worksheets_heading:
+  other: "Druckbare Arbeitsblätter"
+module_cards_heading:
+  other: "Druckbare Kartensets"
+module_files_heading:
+  other: "Angehängte Aktivitätsdateien"
+module_open_worksheet:
+  other: "Öffnen"
+module_print_worksheet_short:
+  other: "Arbeitsblatt drucken"
+module_view_cards_short:
+  other: "Karten ansehen"
+module_print_cards_short:
+  other: "Karten drucken"
+module_no_slides:
+  other: "Keine Foliensätze in der aktuellen Auswahl."
+module_no_worksheets:
+  other: "Keine optionalen Arbeitsblätter in der aktuellen Auswahl."
+module_no_cards:
+  other: "Keine Kartensets in der aktuellen Auswahl."
+module_slide_mode_linear:
+  other: "Durchlaufend linear"
+module_slide_mode_2d:
+  other: "2D-Foliengitter"
+module_agenda_doc_badge:
+  other: "Moderationsagenda"
+module_agenda_timetable:
+  other: "Sitzungszeitplan"
+module_agenda_col_stage:
+  other: "Phase"
+module_agenda_col_activity:
+  other: "Aktivität & Varianten"
+module_agenda_col_duration:
+  other: "Gesch. Zeit"
+module_agenda_col_materials:
+  other: "Materialien"
+module_agenda_content_col:
+  other: "Inhalt"
+module_agenda_notes_col:
+  other: "Moderationshinweise & Quelle"
+module_agenda_see_above:
+  other: "Oben enthalten in Schritt"
+module_agenda_materials_checklist:
+  other: "Checkliste für Sitzungsmaterialien & Druck"
+agenda_canvas:
+  other: "Canvas"
+print_canvas:
+  other: "Canvas drucken"
+activity_view_page:
+  other: "Aktivitätsansicht"
+activity_print_agenda:
+  other: "Agenda drucken"
+pa_start_time:
+  other: "Startzeit"
+pa_reset_zero:
+  other: "00:00"
+pa_session_length:
+  other: "Sitzungsdauer"
+pa_reset_times:
+  other: "Zeiten zurücksetzen"
+pa_custom_times:
+  other: "Angepasst"
+pa_show_breakdown:
+  other: "Folien-/Ressourcen-Aufschlüsselung"
+pa_copy_permalink:
+  other: "Permalink kopieren"
+pa_permalink_copied:
+  other: "Permalink kopiert!"
+pa_print_pdf:
+  other: "Drucken / PDF speichern"
+pa_col_time:
+  other: "Zeit"
+pa_col_activity:
+  other: "Aktivitätsname"
+pa_col_content:
+  other: "Inhalt"
+pa_col_notes:
+  other: "Moderationshinweise"
+pa_total_row:
+  other: "Gesamtsitzung"
+pa_slide_label:
+  other: "Folie"
+pa_see_breakdown_above:
+  other: "Siehe Folien-/Ressourcen-Aufschlüsselung unter Schritt"
+pa_choices_label:
+  other: "Agenda-Optionen"
+pa_range_label:
+  other: "Bereich"
+pa_col_activity_desc:
+  other: "Aktivität & Beschreibung"
+pa_resources_label:
+  other: "Ressourcen"

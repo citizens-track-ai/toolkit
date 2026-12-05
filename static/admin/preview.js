@@ -27,27 +27,9 @@ if (typeof CMS !== 'undefined') {
     return val;
   }
 
-  function processShortcodesForPreview(text) {
-    if (!text) return '';
-    let str = String(text);
-    // Replace {{< activity "slug" >}} or {{< activity slug="slug" >}}
-    str = str.replace(/{{<\s*activity\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/g, (match, slug) => {
-      return `\n\n<div class="toolkit-embed-card activity-embed-card"><div class="embed-card-header"><div class="embed-badges"><span class="element-pill" style="background: #e0f2fe; color: #0369a1; font-weight:700;">Activity</span><span class="element-pill" style="background:#f1f5f9;">⏱️ 15-45m</span></div></div><h4 class="embed-card-title"><a href="/activities/${slug}">📌 Activity: ${slug}</a></h4><p class="embed-card-summary" style="font-size:0.85rem;color:#64748b;">(Embedded activity reference)</p><div class="embed-card-footer"><span class="action-btn-link">View Activity Instructions &rarr;</span></div></div>\n\n`;
-    });
-    // Replace {{< content-item "slug" >}} or {{< content_item "slug" >}}
-    str = str.replace(/{{<\s*content[-_]item\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/g, (match, slug) => {
-      return `\n\n<div class="toolkit-embed-card content-embed-card"><div class="embed-card-header"><div class="embed-badges"><span class="element-pill" style="background: #ccfbf1; color: #134e4a; font-weight:700;">Content Item</span></div><span style="font-size:0.75rem; color:#64748b; font-weight:600;">📄 Page • 🎴 Cards</span></div><h4 class="embed-card-title"><a href="/content/${slug}">📑 Content Item: ${slug}</a></h4><p class="embed-card-summary" style="font-size:0.85rem;color:#64748b;">(Embedded content item)</p><div class="embed-card-footer"><span class="action-btn-link primary">Open Item &rarr;</span></div></div>\n\n`;
-    });
-    // Replace {{< collection "slug" >}} or {{< content-collection "slug" >}}
-    str = str.replace(/{{<\s*(?:content[-_]collection|collection)\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/g, (match, slug) => {
-      return `\n\n<div class="toolkit-embed-card collection-embed-card"><div class="embed-card-header"><div class="embed-badges"><span class="element-pill" style="background: #fae8ff; color: #a21caf; font-weight:700;">Content Collection</span></div></div><h4 class="embed-card-title"><a href="/content-collections/${slug}">📚 Collection: ${slug}</a></h4><p class="embed-card-summary" style="font-size:0.85rem;color:#64748b;">(Embedded topic collection)</p><div class="embed-card-footer"><span class="action-btn-link" style="color: #a21caf;">Browse Collection &rarr;</span></div></div>\n\n`;
-    });
-    return str;
-  }
-
   function renderMarkdown(md) {
     if (md == null || md === '') return '';
-    let str = processShortcodesForPreview(String(md));
+    const str = String(md);
     try {
       if (typeof marked !== 'undefined') {
         const parsed = typeof marked.parse === 'function'
@@ -71,6 +53,12 @@ if (typeof CMS !== 'undefined') {
     const rawData = entry.get('data');
     const data = normalize(rawData) || {};
     const title = data.title || 'Untitled Content Item';
+    const formats = Array.isArray(data.formats) ? data.formats : ['slides', 'cards', 'worksheets'];
+    const allowSlides = formats.includes('slides');
+    const allowCards = formats.includes('cards');
+    const allowWorksheets = formats.includes('worksheets');
+    const allowCanvas = formats.includes('canvas');
+    const activeViewMode = (!allowCards && viewMode === 'cards') ? 'page' : viewMode;
     const overview = data.facilitator_overview || '';
     const elements = Array.isArray(data.elements) ? data.elements : [];
     const guidance = data.adaptation_guidance || '';
@@ -95,21 +83,23 @@ if (typeof CMS !== 'undefined') {
           <div class="view-tabs">
             <button 
               type="button" 
-              class="view-tab ${viewMode === 'page' ? 'active' : ''}" 
+              class="view-tab ${activeViewMode === 'page' ? 'active' : ''}" 
               onClick=${() => setViewMode('page')}
             >
               📄 Page View
             </button>
-            <button 
-              type="button" 
-              class="view-tab ${viewMode === 'cards' ? 'active' : ''}" 
-              onClick=${() => setViewMode('cards')}
-            >
-              🎴 Two-Sided Cards
-            </button>
+            ${allowCards && html`
+              <button 
+                type="button" 
+                class="view-tab ${activeViewMode === 'cards' ? 'active' : ''}" 
+                onClick=${() => setViewMode('cards')}
+              >
+                🎴 Two-Sided Cards
+              </button>
+            `}
           </div>
 
-          ${viewMode === 'cards' && html`
+          ${activeViewMode === 'cards' && html`
             <div class="view-actions">
               <button type="button" class="action-btn" onClick=${flipAllCards}>
                 ↺ Flip All Cards
@@ -119,10 +109,16 @@ if (typeof CMS !== 'undefined') {
         </div>
 
         <!-- (a) PAGE VIEW -->
-        ${viewMode === 'page' && html`
+        ${activeViewMode === 'page' && html`
           <div class="view-section active">
             <article class="page-header" style="margin-bottom: 1.5rem;">
-              <span class="collection-badge" style="background: var(--color-primary-light); color: var(--color-primary-dark);">Content Item Preview</span>
+              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                <span class="collection-badge" style="background: var(--color-primary-light); color: var(--color-primary-dark);">Content Item Preview</span>
+                ${allowSlides && html`<span class="element-pill" style="background: rgba(64, 169, 255, 0.14); color: var(--ct-color-fjord);">📽️ Slides</span>`}
+                ${allowCards && html`<span class="element-pill" style="background: rgba(0, 216, 180, 0.14); color: #006655;">🎴 Cards</span>`}
+                ${allowWorksheets && html`<span class="element-pill" style="background: #f1f5f9; color: var(--color-slate);">📄 Worksheet</span>`}
+                ${allowCanvas && html`<span class="element-pill" style="background: rgba(139, 92, 246, 0.14); color: #5b21b6;">🖼️ Canvas</span>`}
+              </div>
               <h1 class="page-title" style="margin-top: 0.5rem;">${title}</h1>
 
               ${overview && html`
@@ -134,74 +130,62 @@ if (typeof CMS !== 'undefined') {
             </article>
 
             <div class="elements-stream">
-              ${elements.map((el, idx) => html`
-                <div key=${idx} class="element-block element-${el.type}">
-                  <div class="element-block-header">
-                    <span class="element-pill ${el.type}">
-                      ${el.type === 'quiz_question' ? 'Quiz Question' :
-                        el.type === 'statistic' ? 'Statistic / Key Figure' :
-                        el.type === 'perspective' ? 'Perspective / Quote' :
-                        el.type === 'information' ? 'Information' :
-                        el.type === 'takeaways' ? 'Takeaways' : el.type}
-                    </span>
-                    <span style="font-size: 0.75rem; color: var(--color-muted); font-weight: 600;">Block #${idx + 1}</span>
-                  </div>
+              ${elements.map((el, idx) => {
+      const elTitle = (el.title || '').trim();
+      const elContent = (el.content || el.text || '').trim();
+      const elReveal = (el.reveal || '').trim();
+      const elSource = (el.source || el.citation || '').trim();
+      const elNotes = (el.facilitator_notes || el.notes || '').trim();
+      const hasNotesCol = Boolean(elNotes || elSource);
 
-                  <div class="element-block-content">
-                    ${el.type === 'quiz_question' && html`
-                      <div class="quiz-question" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.question) }} />
-                      <details class="quiz-answer-details">
-                        <summary>Answer & Explanation</summary>
-                        <div class="quiz-answer-body">
-                          <div style="font-weight: 600; margin-bottom: 0.5rem;" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.answer) }} />
-                          ${el.explanation && html`
-                            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #e9d5ff; font-size: 0.9rem;">
-                              <strong>Explanation:</strong>
-                              <div dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.explanation) }} />
-                            </div>
+      return html`
+                  <article key=${idx} class="element-block content-element-block ${allowCanvas ? 'is-canvas' : ''} ${hasNotesCol ? '' : 'no-facilitator-notes'}">
+                    <div class="content-element-main">
+                      ${elTitle && html`<h2 class="content-element-title">${elTitle}</h2>`}
+
+                      ${el.image && html`
+                        <figure class="element-image-figure">
+                          <img src=${el.image} alt=${el.image_alt || ''} class="element-image" />
+                          ${(el.image_alt || el.image_attribution) && html`
+                            <figcaption class="element-image-caption">
+                              ${el.image_alt && html`<span class="image-alt-text">${el.image_alt}</span>`}
+                              ${el.image_attribution && html`<span class="image-attribution-text">${el.image_alt ? ' — ' : ''}Credit: ${el.image_attribution}</span>`}
+                            </figcaption>
                           `}
+                        </figure>
+                      `}
+
+                      ${elContent && html`
+                        <div class="content-element-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elContent) }} />
+                      `}
+
+                      ${elReveal && html`
+                        <div class="element-reveal-block">
+                          <details class="element-reveal-details">
+                            <summary>Extra Information</summary>
+                            <div class="element-reveal-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elReveal) }} />
+                          </details>
                         </div>
-                      </details>
-                    `}
+                      `}
+                    </div>
 
-                    ${el.type === 'statistic' && html`
-                      <div class="stat-element-wrapper">
-                        <div class="stat-element-figure">${el.figure}</div>
-                        <div class="stat-element-body">
-                          <div class="stat-element-desc">${el.description}</div>
-                          ${el.explanation && html`
-                            <div class="stat-element-explanation" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.explanation) }} />
-                          `}
+                    <aside class="content-element-notes-col">
+                      ${elNotes && html`
+                        <div class="element-notes-box">
+                          <div class="element-notes-label">Facilitator Notes</div>
+                          <div class="element-notes-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elNotes) }} />
                         </div>
-                      </div>
-                    `}
-
-                    ${el.type === 'perspective' && html`
-                      <div class="perspective-quote-box">
-                        <blockquote class="perspective-quote-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.quote) }} />
-                        ${el.attribution && html`<div class="perspective-author">— ${el.attribution}</div>`}
-                      </div>
-                    `}
-
-                    ${el.type === 'information' && html`
-                      <div style="font-size: 1.05rem; line-height: 1.6;" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.text) }} />
-                    `}
-
-                    ${el.type === 'takeaways' && html`
-                      <div class="takeaways-box">
-                        <div style="font-weight: 700; color: #86198f; margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase;">
-                          Key Takeaways
+                      `}
+                      ${elSource && html`
+                        <div class="element-source-block">
+                          <div class="element-source-label">Source</div>
+                          <div class="element-source-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elSource) }} />
                         </div>
-                        <div dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.text) }} />
-                      </div>
-                    `}
-
-                    ${el.citation && html`
-                      <div class="citation-line">Source / Citation: ${el.citation}</div>
-                    `}
-                  </div>
-                </div>
-              `)}
+                      `}
+                    </aside>
+                  </article>
+                `;
+    })}
             </div>
 
             ${guidance && html`
@@ -217,7 +201,7 @@ if (typeof CMS !== 'undefined') {
         `}
 
         <!-- (c) TWO-SIDED CARDS VIEW -->
-        ${viewMode === 'cards' && html`
+        ${activeViewMode === 'cards' && html`
           <div class="view-section active">
             <div class="cards-intro-bar">
               <div class="cards-intro-text">
@@ -227,107 +211,89 @@ if (typeof CMS !== 'undefined') {
 
             <div class="cards-grid">
               ${elements.map((el, idx) => {
-                const isFlipped = !!flippedCards[idx];
-                return html`
+      const isFlipped = !!flippedCards[idx];
+      const elTitle = (el.title || '').trim();
+      const elContent = (el.content || el.text || '').trim();
+      const elReveal = (el.reveal || '').trim();
+      const hasReveal = Boolean(elReveal);
+      const fallbackTitle = !elTitle && !hasReveal && elContent
+        ? elContent.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).find(Boolean) || ''
+        : '';
+      const displayTitle = elTitle || fallbackTitle;
+      const isCanvasImageCard = Boolean(allowCanvas && el.image);
+
+      return html`
                   <div 
                     key=${idx} 
-                    class="card-3d-wrapper ${isFlipped ? 'is-flipped' : ''}" 
+                    class="card-3d-wrapper ${isCanvasImageCard ? 'card-canvas' : ''} ${isFlipped ? 'is-flipped' : ''}" 
                     onClick=${() => toggleCard(idx)}
                   >
                     <div class="card-3d-inner">
                       <!-- FRONT -->
-                      <div class="card-face card-face-front ${el.type === 'information' ? 'card-front-info' : ''}">
-                        <div class="card-face-header">
-                          ${el.type !== 'information' ? html`
-                            <span class="element-pill ${el.type}">
-                              ${el.type === 'quiz_question' ? 'Quiz Question' :
-                                el.type === 'statistic' ? 'Statistic' :
-                                el.type === 'perspective' ? 'Perspective' : 'Takeaways'}
-                            </span>
-                          ` : html`<span class="element-pill-spacer"></span>`}
-                          <span class="card-flip-prompt">Click to flip ↺</span>
-                        </div>
+                      <div class="card-face card-face-front ${isCanvasImageCard ? 'card-face-front-canvas' : (hasReveal ? '' : 'card-front-info')}">
+                        ${isCanvasImageCard ? html`
+                          <div class="card-canvas-front-wrap">
+                            <img src=${el.image} alt=${el.image_alt || displayTitle || 'Canvas visual'} class="card-canvas-front-image" />
+                            ${el.image_attribution && html`<div class="card-canvas-front-caption">Credit: ${el.image_attribution}</div>`}
+                          </div>
+                          <span class="card-canvas-flip-overlay">Click to flip ↺</span>
+                        ` : html`
+                          <div class="card-face-header">
+                            <span class="element-pill-spacer"></span>
+                            <span class="card-flip-prompt">Click to flip ↺</span>
+                          </div>
 
-                        <div class="card-face-body">
-                          ${el.type === 'quiz_question' && html`
-                            <div class="card-main-title" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.question) }} />
-                          `}
-                          ${el.type === 'statistic' && html`
-                            <div class="card-main-stat">${el.figure}</div>
-                            <div class="card-main-title">${el.description}</div>
-                          `}
-                          ${el.type === 'perspective' && html`
-                            <blockquote class="card-main-quote" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.quote) }} />
-                          `}
-                          ${el.type === 'information' && (() => {
-                            const cleanText = (el.text || '').replace(/\r\n/g, '\n');
-                            const lines = cleanText.split('\n').map(l => l.trim()).filter(Boolean);
-                            const firstLine = lines.length > 0 ? lines[0] : '';
-                            return html`
+                          <div class="card-face-body">
+                            ${hasReveal ? html`
+                              ${displayTitle && html`<div class="card-main-title">${displayTitle}</div>`}
+                              ${elContent && html`<div class="card-front-body-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elContent) }} />`}
+                              ${el.image && html`
+                                <div class="card-front-image-wrap">
+                                  <img src=${el.image} alt=${el.image_alt || 'Card visual'} class="card-front-image" />
+                                </div>
+                              `}
+                            ` : html`
                               <div class="card-info-front-content">
-                                <div class="card-front-title" dangerouslySetInnerHTML=${{ __html: renderMarkdown(firstLine) }} />
+                                ${displayTitle && html`<div class="card-front-title"><h3>${displayTitle}</h3></div>`}
                                 ${el.image && html`
                                   <div class="card-front-image-wrap">
-                                    <img src=${el.image} alt="Card visual" class="card-front-image" />
+                                    <img src=${el.image} alt=${el.image_alt || 'Card visual'} class="card-front-image" />
                                   </div>
                                 `}
                               </div>
-                            `;
-                          })()}
-                          ${el.type === 'takeaways' && html`
-                            <div class="card-main-title" style="color: var(--ct-color-deep-redwood);">Key Takeaways</div>
-                            <div style="font-size: 0.95rem; color: var(--color-slate);">Flip for summary points</div>
-                          `}
-                        </div>
+                            `}
+                          </div>
 
-                        <div class="card-face-footer">
-                          <span class="card-flip-btn">${el.type === 'quiz_question' ? 'Flip to Answer →' : 'Flip to Details →'}</span>
-                        </div>
+                          <div class="card-face-footer">
+                            <span class="card-flip-btn">${hasReveal ? 'Flip to Reveal →' : 'Flip to Details →'}</span>
+                          </div>
+                        `}
                       </div>
 
                       <!-- BACK -->
-                      <div class="card-face card-face-back">
+                      <div class="card-face card-face-back ${isCanvasImageCard ? 'card-face-back-canvas' : ''}">
                         <div class="card-face-header">
                           <span class="element-pill" style="background: rgba(0, 68, 124, 0.1); color: var(--ct-color-fjord); border: 1px solid rgba(0, 68, 124, 0.2);">
-                            ${el.type === 'quiz_question' ? 'Answer & Explanation' :
-                              el.type === 'statistic' ? 'Context & Insight' :
-                              el.type === 'perspective' ? 'Attribution' : 'Details'}
+                            ${isCanvasImageCard ? 'Canvas' : (hasReveal ? 'Extra Information' : 'Details')}
                           </span>
                           <span class="card-flip-prompt">Click to flip ↺</span>
                         </div>
 
                         <div class="card-face-body">
-                          ${el.type === 'quiz_question' && html`
-                            <div style="font-size: 1.05rem; font-weight: 600; color: #581c87; margin-bottom: 0.5rem;" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.answer) }} />
-                            ${el.explanation && html`
-                              <div style="font-size: 0.875rem; color: var(--color-slate); line-height: 1.5;" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.explanation) }} />
-                            `}
-                          `}
-                          ${el.type === 'statistic' && html`
-                            <div style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem;">${el.description}</div>
-                            ${el.explanation && html`
-                              <div style="font-size: 0.875rem; color: var(--color-slate);" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.explanation) }} />
-                            `}
-                          `}
-                          ${el.type === 'perspective' && html`
-                            ${el.attribution && html`
-                              <div style="font-size: 1.05rem; font-weight: 700; color: #047857; margin-bottom: 0.5rem;">
-                                — ${el.attribution}
+                          ${isCanvasImageCard ? html`
+                            ${displayTitle && html`<h3 class="card-back-title">${displayTitle}</h3>`}
+                            ${elContent && html`<div class="card-back-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elContent) }} />`}
+                            ${hasReveal && html`
+                              <div class="card-back-reveal">
+                                <div class="card-back-reveal-label">Extra Information</div>
+                                <div dangerouslySetInnerHTML=${{ __html: renderMarkdown(elReveal) }} />
                               </div>
                             `}
-                          `}
-                          ${el.type === 'information' && html`
-                            <div class="card-back-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.text) }} />
-                          `}
-                          ${el.type === 'takeaways' && html`
-                            <div class="card-back-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(el.text) }} />
-                          `}
-
-                          ${el.citation && html`
-                            <div class="citation-line" style="margin-top: 0.5rem; font-size: 0.7rem;">
-                              Source: ${el.citation}
-                            </div>
-                          `}
+                          ` : (hasReveal ? html`
+                            <div class="card-back-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elReveal) }} />
+                          ` : (elContent && html`
+                            <div class="card-back-text" dangerouslySetInnerHTML=${{ __html: renderMarkdown(elContent) }} />
+                          `))}
                         </div>
 
                         <div class="card-face-footer">
@@ -337,7 +303,7 @@ if (typeof CMS !== 'undefined') {
                     </div>
                   </div>
                 `;
-              })}
+    })}
             </div>
           </div>
         `}
@@ -374,6 +340,7 @@ if (typeof CMS !== 'undefined') {
         section,
         title: raw.title || 'Untitled Agenda Entry',
         description: raw.description || '',
+        facilitatorNotes: raw.facilitator_notes || raw.facilitators_notes || '',
         minTime,
         maxTime,
         contentItems
@@ -452,6 +419,8 @@ if (typeof CMS !== 'undefined') {
     const license = data.license || {};
     const creators = Array.isArray(data.creators) ? data.creators : [];
     const files = Array.isArray(data.files) ? data.files : [];
+    const purpose = data.purpose || '';
+    const preparation = data.preparation || '';
     const agendaModel = buildAgendaModel(data.agenda, selectedOptions);
     const body = data.body || '';
 
@@ -490,16 +459,16 @@ if (typeof CMS !== 'undefined') {
             <div style="font-size: 0.9rem; color: var(--color-slate); margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
               <strong style="color: var(--color-muted); font-size: 0.85rem;">Attribution:</strong>
               ${creators.map((c, idx) => {
-                const cName = typeof c === 'string' ? c : (c.name || 'Unknown');
-                const cUrl = typeof c === 'object' ? c.url : '';
-                const cRole = typeof c === 'object' ? c.role : '';
-                return html`
+      const cName = typeof c === 'string' ? c : (c.name || 'Unknown');
+      const cUrl = typeof c === 'object' ? c.url : '';
+      const cRole = typeof c === 'object' ? c.role : '';
+      return html`
                   <span key=${idx} class="element-pill" style="background: #f1f5f9; color: var(--color-dark); padding: 0.25rem 0.65rem; font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.35rem;">
                     ${cUrl ? html`<a href=${cUrl} target="_blank" rel="noopener" style="font-weight: 700; color: var(--color-primary);">${cName}</a>` : html`<strong style="color: var(--color-dark);">${cName}</strong>`}
                     ${cRole && html`<span style="color: var(--color-muted); font-size: 0.75rem;">(${cRole})</span>`}
                   </span>
                 `;
-              })}
+    })}
             </div>
           `}
         </article>
@@ -512,15 +481,15 @@ if (typeof CMS !== 'undefined') {
             <div class="element-block-content">
               <div style="display: flex; flex-direction: column; gap: 0.75rem;">
                 ${files.map((f, idx) => {
-                  const target = f.file || f.url || '';
-                  const cleanPath = target.split('?')[0].split('#')[0];
-                  const ext = cleanPath.includes('.') ? cleanPath.split('.').pop().toLowerCase() : '';
-                  const isPdf = ext === 'pdf';
-                  const isHtml = ext === 'html' || ext === 'htm';
-                  const isImage = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'avif'].includes(ext);
-                  const canPreview = isPdf || isHtml || isImage;
+      const target = f.file || f.url || '';
+      const cleanPath = target.split('?')[0].split('#')[0];
+      const ext = cleanPath.includes('.') ? cleanPath.split('.').pop().toLowerCase() : '';
+      const isPdf = ext === 'pdf';
+      const isHtml = ext === 'html' || ext === 'htm';
+      const isImage = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif', 'avif'].includes(ext);
+      const canPreview = isPdf || isHtml || isImage;
 
-                  return html`
+      return html`
                     <div key=${idx} style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--color-bg-alt); border-radius: var(--radius-sm); border: 1px solid var(--color-border); flex-wrap: wrap; gap: 0.75rem;">
                       <div style="min-width: 200px; flex: 1;">
                         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
@@ -551,10 +520,32 @@ if (typeof CMS !== 'undefined') {
                       </div>
                     </div>
                   `;
-                })}
+    })}
               </div>
             </div>
           </div>
+        `}
+
+        ${purpose && html`
+          <section class="element-block activity-section-block">
+            <div class="element-block-header">
+              <h2 class="activity-section-heading">
+                <span class="element-pill" style="background: #dbeafe; color: #1e40af;">🎯 Purpose</span>
+              </h2>
+            </div>
+            <div class="element-block-content activity-section-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(purpose) }} />
+          </section>
+        `}
+
+        ${preparation && html`
+          <section class="element-block activity-section-block">
+            <div class="element-block-header">
+              <h2 class="activity-section-heading">
+                <span class="element-pill" style="background: #f3e8ff; color: #6b21a8;">🛠️ Preparation</span>
+              </h2>
+            </div>
+            <div class="element-block-content activity-section-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(preparation) }} />
+          </section>
         `}
 
         ${agendaModel && html`
@@ -594,14 +585,14 @@ if (typeof CMS !== 'undefined') {
 
               <ol class="agenda-timeline" role="list">
                 ${agendaModel.sections.map((sec) => {
-                  const isChoice = sec.entries.length > 1;
-                  return html`
+      const isChoice = sec.entries.length > 1;
+      return html`
                     <li key=${sec.number} class="agenda-step ${isChoice ? 'has-alternatives' : ''}">
                       <div class="agenda-step-marker" aria-hidden="true">${sec.number}</div>
                       <div class="agenda-step-content">
                         ${!isChoice ? (() => {
-                          const item = sec.entries[0];
-                          return html`
+          const item = sec.entries[0];
+          return html`
                             <article class="agenda-entry-card">
                               <div class="agenda-entry-header">
                                 <div class="agenda-entry-title-wrap">
@@ -613,6 +604,17 @@ if (typeof CMS !== 'undefined') {
                               </div>
                               ${item.description && html`
                                 <div class="agenda-entry-desc" dangerouslySetInnerHTML=${{ __html: renderMarkdown(item.description) }} />
+                              `}
+
+                              ${item.facilitatorNotes && html`
+                                <div class="agenda-notes-block">
+                                  <details class="agenda-notes-details">
+                                    <summary>
+                                      <span class="agenda-notes-summary-label">Facilitator Notes</span>
+                                    </summary>
+                                    <div class="agenda-notes-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(item.facilitatorNotes) }} />
+                                  </details>
+                                </div>
                               `}
                               ${item.contentItems.length > 0 && html`
                                 <div class="agenda-linked-items">
@@ -634,7 +636,7 @@ if (typeof CMS !== 'undefined') {
                               `}
                             </article>
                           `;
-                        })() : html`
+        })() : html`
                           <fieldset class="agenda-alternatives-group">
                             <legend class="agenda-alternatives-legend">
                               <span class="agenda-legend-section">Section ${sec.number}</span>
@@ -642,15 +644,15 @@ if (typeof CMS !== 'undefined') {
                             </legend>
                             <div class="agenda-alternatives-grid" data-option-count=${sec.entries.length}>
                               ${sec.entries.map((opt, optIdx) => {
-                                const isSelected = sec.activeIdx === optIdx;
-                                const optLetter = optIdx < 26 ? String.fromCharCode(65 + optIdx) : String(optIdx + 1);
-                                const radioId = `preview-agenda-sec-${sec.number}-opt-${optIdx}`;
-                                return html`
+          const isSelected = sec.activeIdx === optIdx;
+          const optLetter = optIdx < 26 ? String.fromCharCode(65 + optIdx) : String(optIdx + 1);
+          const radioId = `preview-agenda-sec-${sec.number}-opt-${optIdx}`;
+          return html`
                                   ${optIdx > 0 && html`<div class="agenda-or-divider" aria-hidden="true"><span>OR</span></div>`}
                                   <article
                                     key=${optIdx}
                                     class="agenda-option-card ${isSelected ? 'is-selected' : ''}"
-                                    onClick=${() => selectOption(sec.number, optIdx)}
+                                    onClick=${(e) => { if (!e.target.closest('summary, details, a, button, input, label')) selectOption(sec.number, optIdx); }}
                                   >
                                     <div class="agenda-entry-header agenda-option-header">
                                       <div class="agenda-option-choice-row">
@@ -676,6 +678,17 @@ if (typeof CMS !== 'undefined') {
                                     ${opt.description && html`
                                       <div class="agenda-entry-desc" dangerouslySetInnerHTML=${{ __html: renderMarkdown(opt.description) }} />
                                     `}
+
+                                    ${opt.facilitatorNotes && html`
+                                      <div class="agenda-notes-block">
+                                        <details class="agenda-notes-details">
+                                          <summary>
+                                            <span class="agenda-notes-summary-label">Facilitator Notes</span>
+                                          </summary>
+                                          <div class="agenda-notes-body" dangerouslySetInnerHTML=${{ __html: renderMarkdown(opt.facilitatorNotes) }} />
+                                        </details>
+                                      </div>
+                                    `}
                                     ${opt.contentItems.length > 0 && html`
                                       <div class="agenda-linked-items">
                                         <div class="agenda-linked-label">Linked content:</div>
@@ -696,26 +709,87 @@ if (typeof CMS !== 'undefined') {
                                     `}
                                   </article>
                                 `;
-                              })}
+        })}
                             </div>
                           </fieldset>
                         `}
                       </div>
                     </li>
                   `;
-                })}
+    })}
               </ol>
             </div>
           </section>
         `}
 
-        <div class="element-block" style="margin-bottom: 2.5rem;">
-          <div 
-            class="element-block-content activity-body-container" 
-            style="padding: 2.25rem 2.5rem; font-size: 1.05rem; line-height: 1.75;"
-            dangerouslySetInnerHTML=${{ __html: renderMarkdown(body) }}
-          />
+        ${body && body.trim() && html`
+          <div class="element-block" style="margin-bottom: 2.5rem;">
+            <div 
+              class="element-block-content activity-body-container" 
+              style="padding: 2.25rem 2.5rem; font-size: 1.05rem; line-height: 1.75;"
+              dangerouslySetInnerHTML=${{ __html: renderMarkdown(body) }}
+            />
+          </div>
+        `}
+      </div>
+    `;
+  };
+
+  const renderLinkedActivities = (items) => {
+    if (!Array.isArray(items) || items.length === 0) return null;
+    const renderActivityCard = (slug) => html`
+      <div class="toolkit-embed-card activity-embed-card">
+        <div class="embed-card-header">
+          <div class="embed-badges">
+            <span class="element-pill" style="background: rgba(255, 196, 64, 0.18); color: #7a5000; border: 1px solid rgba(255, 196, 64, 0.35); font-weight: 700;">Activity</span>
+          </div>
         </div>
+        <h4 class="embed-card-title"><a href="/activities/${slug}">📌 ${slug}</a></h4>
+        <div class="embed-card-footer">
+          <span class="action-btn-link">Open Activity & Instructions &rarr;</span>
+        </div>
+      </div>
+    `;
+
+    return html`
+      <div class="module-activities-list">
+        <div class="module-activities-label">Linked Activities</div>
+        <ol class="module-activity-steps">
+          ${items.map((entry, idx) => {
+      if (!entry || typeof entry !== 'object') return null;
+      const isChoice = entry.type === 'choice';
+      const slugs = isChoice
+        ? (Array.isArray(entry.activities) ? entry.activities.filter(Boolean) : [])
+        : (entry.activity ? [entry.activity] : []);
+      if (slugs.length === 0) return null;
+
+      return html`
+              <li key=${idx} class="module-activity-step ${isChoice ? 'is-choice' : ''}">
+                <div class="module-step-marker">${idx + 1}</div>
+                <div class="module-step-body">
+                  ${isChoice ? html`
+                    <div class="module-choice-group">
+                      <div class="module-choice-header">
+                        <span class="module-choice-badge">Choice — choose 1 of ${slugs.length}</span>
+                        ${entry.label && html`<strong class="module-choice-title">${entry.label}</strong>`}
+                      </div>
+                      ${entry.note && html`<p class="module-step-note">${entry.note}</p>`}
+                      <div class="module-choice-options">
+                        ${slugs.map((slug, sIdx) => html`
+                          ${sIdx > 0 && html`<div class="module-choice-or"><span>OR</span></div>`}
+                          ${renderActivityCard(slug)}
+                        `)}
+                      </div>
+                    </div>
+                  ` : html`
+                    ${entry.note && html`<p class="module-step-note">${entry.note}</p>`}
+                    ${renderActivityCard(slugs[0])}
+                  `}
+                </div>
+              </li>
+            `;
+    })}
+        </ol>
       </div>
     `;
   };
@@ -728,9 +802,13 @@ if (typeof CMS !== 'undefined') {
     const status_notes = data.status_notes || '';
     const description = data.description || '';
     const welcome = data.welcome || '';
+    const welcomeActivities = Array.isArray(data.welcome_activities) ? data.welcome_activities : [];
     const learning = data.learning || '';
+    const learningActivities = Array.isArray(data.learning_activities) ? data.learning_activities : [];
     const discussion = data.discussion || '';
+    const discussionActivities = Array.isArray(data.discussion_activities) ? data.discussion_activities : [];
     const action = data.action || '';
+    const actionActivities = Array.isArray(data.action_activities) ? data.action_activities : [];
     const body = data.body || '';
 
     const isPlanned = status === 'Planned';
@@ -794,7 +872,10 @@ if (typeof CMS !== 'undefined') {
                 <span class="section-step-pill">Section 1</span>
                 <h2 class="module-section-title">👋 Welcome</h2>
               </div>
-              <div class="module-section-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(welcome) || '<p style="color: #94a3b8; font-style: italic;">No welcome notes added yet.</p>' }} />
+              <div class="module-section-content">
+                ${welcome ? html`<div dangerouslySetInnerHTML=${{ __html: renderMarkdown(welcome) }} />` : (!welcomeActivities.length && html`<p style="color: #94a3b8; font-style: italic;">No welcome notes added yet.</p>`)}
+                ${renderLinkedActivities(welcomeActivities)}
+              </div>
             </section>
 
             <!-- 2. LEARNING -->
@@ -803,7 +884,10 @@ if (typeof CMS !== 'undefined') {
                 <span class="section-step-pill learning">Section 2</span>
                 <h2 class="module-section-title">💡 Learning</h2>
               </div>
-              <div class="module-section-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(learning) || '<p style="color: #94a3b8; font-style: italic;">No learning notes added yet.</p>' }} />
+              <div class="module-section-content">
+                ${learning ? html`<div dangerouslySetInnerHTML=${{ __html: renderMarkdown(learning) }} />` : (!learningActivities.length && html`<p style="color: #94a3b8; font-style: italic;">No learning notes added yet.</p>`)}
+                ${renderLinkedActivities(learningActivities)}
+              </div>
             </section>
 
             <!-- 3. DISCUSSION -->
@@ -812,7 +896,10 @@ if (typeof CMS !== 'undefined') {
                 <span class="section-step-pill discussion">Section 3</span>
                 <h2 class="module-section-title">💬 Discussion</h2>
               </div>
-              <div class="module-section-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(discussion) || '<p style="color: #94a3b8; font-style: italic;">No discussion notes added yet.</p>' }} />
+              <div class="module-section-content">
+                ${discussion ? html`<div dangerouslySetInnerHTML=${{ __html: renderMarkdown(discussion) }} />` : (!discussionActivities.length && html`<p style="color: #94a3b8; font-style: italic;">No discussion notes added yet.</p>`)}
+                ${renderLinkedActivities(discussionActivities)}
+              </div>
             </section>
 
             <!-- 4. ACTION -->
@@ -821,7 +908,10 @@ if (typeof CMS !== 'undefined') {
                 <span class="section-step-pill action">Section 4</span>
                 <h2 class="module-section-title">⚡ Action</h2>
               </div>
-              <div class="module-section-content" dangerouslySetInnerHTML=${{ __html: renderMarkdown(action) || '<p style="color: #94a3b8; font-style: italic;">No action notes added yet.</p>' }} />
+              <div class="module-section-content">
+                ${action ? html`<div dangerouslySetInnerHTML=${{ __html: renderMarkdown(action) }} />` : (!actionActivities.length && html`<p style="color: #94a3b8; font-style: italic;">No action notes added yet.</p>`)}
+                ${renderLinkedActivities(actionActivities)}
+              </div>
             </section>
 
             ${body && html`
@@ -841,76 +931,10 @@ if (typeof CMS !== 'undefined') {
   CMS.registerPreviewTemplate('content_items', ContentItemPreview);
   CMS.registerPreviewTemplate('activities', ActivityPreview);
   CMS.registerPreviewTemplate('modules', ModulePreview);
-
-  // Custom Editor Components (Widgets for inserting shortcodes into rich text)
-  if (typeof CMS.registerEditorComponent === 'function') {
-    // 1. Activity shortcode widget
-    CMS.registerEditorComponent({
-      id: 'activity',
-      label: 'Activity Card',
-      fields: [
-        {
-          name: 'slug',
-          label: 'Select Activity',
-          widget: 'relation',
-          collection: 'activities',
-          value_field: '{{slug}}',
-          display_fields: ['title'],
-          search_fields: ['title']
-        }
-      ],
-      pattern: /^{{<\s*activity\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/,
-      fromBlock: (match) => ({ slug: match[1] }),
-      toBlock: (data) => `{{< activity "${data.slug || ''}" >}}`,
-      toPreview: (data) => `<div class="cms-shortcode-preview activity" style="padding: 0.6rem 0.85rem; background: #e0f2fe; border: 1px solid #7dd3fc; border-radius: 6px; font-size: 0.9rem; color: #0369a1; display: inline-flex; align-items: center; gap: 0.4rem;">⏱️ <strong>Activity:</strong> ${data.slug || 'None selected'}</div>`
-    });
-
-    // 2. Content Item shortcode widget
-    CMS.registerEditorComponent({
-      id: 'content_item',
-      label: 'Content Item Card',
-      fields: [
-        {
-          name: 'slug',
-          label: 'Select Content Item',
-          widget: 'relation',
-          collection: 'content_items',
-          value_field: '{{slug}}',
-          display_fields: ['title'],
-          search_fields: ['title']
-        }
-      ],
-      pattern: /^{{<\s*content[-_]item\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/,
-      fromBlock: (match) => ({ slug: match[1] }),
-      toBlock: (data) => `{{< content-item "${data.slug || ''}" >}}`,
-      toPreview: (data) => `<div class="cms-shortcode-preview content-item" style="padding: 0.6rem 0.85rem; background: #ccfbf1; border: 1px solid #5eead4; border-radius: 6px; font-size: 0.9rem; color: #134e4a; display: inline-flex; align-items: center; gap: 0.4rem;">📑 <strong>Content Item:</strong> ${data.slug || 'None selected'}</div>`
-    });
-
-    // 3. Content Collection shortcode widget
-    CMS.registerEditorComponent({
-      id: 'content_collection',
-      label: 'Collection Card',
-      fields: [
-        {
-          name: 'slug',
-          label: 'Select Collection',
-          widget: 'relation',
-          collection: 'content_collections',
-          value_field: '{{slug}}',
-          display_fields: ['title'],
-          search_fields: ['title']
-        }
-      ],
-      pattern: /^{{<\s*(?:content[-_]collection|collection)\s+(?:slug=)?["']?([^"'\s>]+)["']?\s*>}}/,
-      fromBlock: (match) => ({ slug: match[1] }),
-      toBlock: (data) => `{{< collection "${data.slug || ''}" >}}`,
-      toPreview: (data) => `<div class="cms-shortcode-preview collection" style="padding: 0.6rem 0.85rem; background: #fae8ff; border: 1px solid #f0abfc; border-radius: 6px; font-size: 0.9rem; color: #a21caf; display: inline-flex; align-items: center; gap: 0.4rem;">📚 <strong>Collection:</strong> ${data.slug || 'None selected'}</div>`
-    });
-  }
 }
 
 // Sveltia CMS Locale Label Enhancer for custom & context-specific locales
-(function() {
+(function () {
   const LOCALE_LABELS = {
     'en': 'English',
     'es': 'Español',

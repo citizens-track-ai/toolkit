@@ -1,29 +1,21 @@
 ---
 title: 'Slides: Actions and Asks - Who controls AI'
 draft: false
-collections:
-  - action
+formats:
+  - slides
 facilitator_overview: There are many different power-holders who may shape the future of AI in any particular context.
 elements:
-  - type: information
+  - title: Who controls AI?
+    content: |-
+      Many different people have a role in determining the impacts that artificial intelligence might have in the world.
+    reveal: ''
     image: /images/Who Shapes AI Matrix.png
     image_alt: TODO
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Who controls AI?**
-
-      Many different people have a role in determining the impacts that artificial intelligence might have in the world.
-  - type: information
-    image: ''
-    image_alt: ''
-    image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Message Matrix**
-
+    source: ''
+    facilitator_notes: ''
+  - title: Message Matrix
+    content: |-
       We are going to think about three broad groups that have a role in shaping AI:
 
       - **Private companies & technology builders**
@@ -31,16 +23,14 @@ elements:
       - **The public**
 
       Members of these groups can operate at a very local level - in a neighbourhood, city or country - or at a global level.
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Brainstorm: Who shapes AI?**
-
-
+    source: ''
+    facilitator_notes: ''
+  - title: 'Brainstorm: Who shapes AI?'
+    content: |-
       Brainstorm all the different people you think can affect the issues you discussed earlier. 
 
       This could be specific people or examples of groups.
@@ -52,41 +42,38 @@ elements:
       and
 
       * **AI Users** who can choose whether or not to make use of the newest models - reducing demand
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Open opportunities for input**
-
+    source: ''
+    facilitator_notes: ''
+  - title: Open opportunities for input
+    content: |-
       Sometimes organisations invite public input about AI.
 
       The facilitator will tell you about any opportunities for input that are open right now - and how input would have to be provided.
 
       Consider whether your messages and actions might focus on these.
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Messages**
-
+    source: ''
+    facilitator_notes: ''
+  - title: Messages
+    content: |-
       Think about your hopes and fears for AI.
 
       What do you want to say to decision makers?
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Prioritisation**
-
+    source: ''
+    facilitator_notes: ''
+  - title: Prioritisation
+    content: |-
       We are going to vote for the messages we feel are **most important**.
 
       You have: 
@@ -95,15 +82,14 @@ elements:
       - Three negative votes
 
       You can add all to one point, or spread them across points. You don’t have to use them all.
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      # **Actions**
-
+    source: ''
+    facilitator_notes: ''
+  - title: Actions
+    content: |-
       We are going to look at a range of actions that people can take to shape the future of AI. 
 
       Explore the action cards. 
@@ -111,6 +97,12 @@ elements:
       Do you support this action? Who needs to take it? 
 
       Write your own.
+    reveal: ''
+    image: ''
+    image_alt: ''
+    image_attribution: ''
+    source: ''
+    facilitator_notes: ''
 adaptation_guidance: ''
 ---
 
@@ -199,7 +191,6 @@ Outline that:
   * We can offer our support and solidarity to others
 
 Facilitator note: The goal here is not to ignore the reality of power imbalance in shaping AI. You might also highlight that these are not always easy paths to take - and that often the most powerful change comes from collective action. 
-
 
 
 

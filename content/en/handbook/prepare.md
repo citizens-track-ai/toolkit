@@ -16,7 +16,7 @@ This toolkit provides ready-made materials and session plans you can use to expl
 
 You don't need to be an expert on the topics to facilitate a deliberation. The modules provide all the background you will need. 
 
-Each module can be used to explore an issue in general, or you can focus discussion on a particular question, event or issue that matters to your community.  
+Each module can be used to explore an issue in general, or you can focus discussion on a particular question, event or issue that matters to your community.  gi
 
 | Module Title | Focus &amp; Deliberative Objective | Status &amp; Availability |
 | :--- | :--- | :--- |

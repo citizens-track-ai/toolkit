@@ -1,0 +1,391 @@
+{{- $items := .items -}}
+{{- $page := .page -}}
+{{- $sectionKey := .sectionKey | default "" -}}
+
+{{- if and $items (gt (len $items) 0) -}}
+  {{- $currentLang := site.Language.Lang -}}
+  {{- $localesData := site.Data.locales -}}
+  {{- $meta := index $localesData $currentLang -}}
+  {{- $baseLang := cond (ne $meta nil) (index $meta "base_lang" | default "en") "en" -}}
+
+  {{- $linkedActivitiesLabel := i18n "module_linked_activities" | default "Linked Activities" -}}
+  {{- $chooseOneOfLabel := i18n "module_choose_one_of" | default "Choice — choose 1 of" -}}
+  {{- $orLabel := i18n "module_choice_or" | default "OR" -}}
+  {{- $openActivityLabel := i18n "module_open_activity" | default "Open Activity & Instructions →" -}}
+  {{- $includedBadgeLabel := i18n "module_included_badge" | default "Included" -}}
+  {{- $selectedBadgeLabel := i18n "module_selected_badge" | default "Selected" -}}
+  {{- $subchoicesHeading := i18n "module_subchoices_heading" | default "Activity Variations — Choose Your Format" -}}
+  {{- $subchoiceStepLabel := i18n "module_subchoice_step" | default "Step" -}}
+  {{- $optionLabel := i18n "agenda_option" | default "Option" -}}
+  {{- $minSingular := i18n "agenda_min_singular" | default "min" -}}
+  {{- $minPlural := i18n "agenda_min_plural" | default "mins" -}}
+  {{- $slidesLabel := i18n "agenda_slides" | default "Slides" -}}
+  {{- $cardsLabel := i18n "agenda_cards" | default "Cards" -}}
+  {{- $worksheetLabel := i18n "agenda_worksheet" | default "Worksheet" -}}
+  {{- $canvasLabel := i18n "agenda_canvas" | default "Canvas" -}}
+  {{- $letters := slice "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S" "T" "U" "V" "W" "X" "Y" "Z" -}}
+
+  <div class="module-activities-list" data-module-section="{{ $sectionKey }}">
+    <div class="module-activities-label">{{ $linkedActivitiesLabel }}</div>
+    <ol class="module-activity-steps" role="list">
+      {{- range $stepIdx, $entry := $items -}}
+        {{- $stepId := printf "%s-%d" $sectionKey $stepIdx -}}
+        {{- $stepNum := add $stepIdx 1 -}}
+        {{- $entryType := index $entry "type" | default "activity" -}}
+        {{- $isChoice := eq $entryType "choice" -}}
+        {{- $stepLabel := index $entry "label" | default "" -}}
+        {{- $stepNote := index $entry "note" | default "" -}}
+
+        {{- $slugs := slice -}}
+        {{- if $isChoice -}}
+          {{- $rawActs := index $entry "activities" | default (slice) -}}
+          {{- range $rawActs -}}
+            {{- if ne (printf "%v" .) "" -}}
+              {{- $slugs = $slugs | append (printf "%v" .) -}}
+            {{- end -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $singleSlug := index $entry "activity" | default "" -}}
+          {{- if ne (printf "%v" $singleSlug) "" -}}
+            {{- $slugs = $slugs | append (printf "%v" $singleSlug) -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- if gt (len $slugs) 0 -}}
+          <li class="module-activity-step{{ if $isChoice }} is-choice{{ end }}">
+            <div class="module-step-marker" aria-hidden="true">{{ $stepNum }}</div>
+            <div class="module-step-body">
+              {{- if $isChoice -}}
+                <fieldset class="module-choice-group" data-module-choice-step="{{ $stepId }}">
+                  <legend class="module-choice-header">
+                    <span class="module-choice-badge">{{ $chooseOneOfLabel }} {{ len $slugs }}</span>
+                    {{- with $stepLabel -}}
+                      <strong class="module-choice-title">{{ . }}</strong>
+                    {{- end -}}
+                  </legend>
+                  {{- with $stepNote -}}
+                    <p class="module-step-note">{{ . }}</p>
+                  {{- end -}}
+                  <div class="module-choice-options">
+              {{- else -}}
+                {{- with $stepNote -}}
+                  <p class="module-step-note">{{ . }}</p>
+                {{- end -}}
+              {{- end -}}
+
+              {{- range $optIdx, $slug := $slugs -}}
+                {{- if and $isChoice (gt $optIdx 0) -}}
+                  <div class="module-choice-or" aria-hidden="true"><span>{{ $orLabel }}</span></div>
+                {{- end -}}
+
+                {{- $item := $page.Site.GetPage (printf "activities/%s" $slug) -}}
+                {{- $isFallback := false -}}
+                {{- $fallbackLang := "" -}}
+
+                {{- if not $item -}}
+                  {{- if ne $baseLang $currentLang -}}
+                    {{- range hugo.Sites -}}
+                      {{- if and (not $item) (eq .Language.Lang $baseLang) -}}
+                        {{- $item = .GetPage (printf "activities/%s" $slug) -}}
+                        {{- if $item -}}
+                          {{- $isFallback = true -}}
+                          {{- $fallbackLang = $baseLang -}}
+                        {{- end -}}
+                      {{- end -}}
+                    {{- end -}}
+                  {{- end -}}
+                  {{- if not $item -}}
+                    {{- range hugo.Sites -}}
+                      {{- if and (not $item) (eq .Language.Lang "en") -}}
+                        {{- $item = .GetPage (printf "activities/%s" $slug) -}}
+                        {{- if $item -}}
+                          {{- $isFallback = true -}}
+                          {{- $fallbackLang = "en" -}}
+                        {{- end -}}
+                      {{- end -}}
+                    {{- end -}}
+                  {{- end -}}
+                {{- end -}}
+
+                {{- if $item -}}
+                  {{- $regionalVariants := slice -}}
+                  {{- range $item.AllTranslations -}}
+                    {{- $lCode := .Language.Lang -}}
+                    {{- $lMeta := index site.Data.locales $lCode -}}
+                    {{- if and (ne $lCode site.Language.Lang) (ne $lMeta nil) (index $lMeta "is_context_locale") -}}
+                      {{- $regionalVariants = $regionalVariants | append (dict "page" . "code" $lCode "label" (index $lMeta "native_name" | default (index $lMeta "label")) "context" (index $lMeta "context")) -}}
+                    {{- end -}}
+                  {{- end -}}
+
+                  {{- /* Collect choice sections from the activity's timed agenda for sub-choice prompts */ -}}
+                  {{- $subchoiceSections := slice -}}
+                  {{- $rawAgenda := $item.Params.agenda -}}
+                  {{- if and $rawAgenda (gt (len $rawAgenda) 0) -}}
+                    {{- $normAgenda := slice -}}
+                    {{- $secNums := slice -}}
+                    {{- range $aIdx, $raw := $rawAgenda -}}
+                      {{- $sNum := add $aIdx 1 -}}
+                      {{- $rawSec := index $raw "section" -}}
+                      {{- if and (ne $rawSec nil) (ne (printf "%v" $rawSec) "") -}}
+                        {{- $parsedSec := int $rawSec -}}
+                        {{- if gt $parsedSec 0 -}}{{- $sNum = $parsedSec -}}{{- end -}}
+                      {{- end -}}
+                      {{- $normAgenda = $normAgenda | append (merge $raw (dict "_sec" $sNum)) -}}
+                      {{- if not (in $secNums $sNum) -}}
+                        {{- $secNums = $secNums | append $sNum -}}
+                      {{- end -}}
+                    {{- end -}}
+
+                    {{- range (sort $secNums) -}}
+                      {{- $targetSec := . -}}
+                      {{- $secEntries := slice -}}
+                      {{- range $normAgenda -}}
+                        {{- if eq ._sec $targetSec -}}
+                          {{- $secEntries = $secEntries | append . -}}
+                        {{- end -}}
+                      {{- end -}}
+                      {{- if gt (len $secEntries) 1 -}}
+                        {{- $subchoiceSections = $subchoiceSections | append (dict "number" $targetSec "entries" $secEntries) -}}
+                      {{- end -}}
+                    {{- end -}}
+                  {{- end -}}
+
+                  {{- $optLetter := cond (lt $optIdx (len $letters)) (index $letters $optIdx) (printf "%d" (add $optIdx 1)) -}}
+                  {{- $cardChoiceState := "" -}}
+                  {{- if $isChoice -}}
+                    {{- $cardChoiceState = cond (eq $optIdx 0) " is-selected" " is-unselected" -}}
+                  {{- end -}}
+
+                  <div
+                    class="toolkit-embed-card activity-embed-card{{ if $isFallback }} is-fallback{{ end }}{{ $cardChoiceState }}"
+                    data-activity-slug="{{ $slug }}"
+                    {{ if $isChoice }}data-choice-step="{{ $stepId }}" data-option-index="{{ $optIdx }}"{{ else }}data-fixed-step="{{ $stepId }}"{{ end }}
+                  >
+                    <div class="embed-card-header">
+                      <div class="embed-badges">
+                        {{- if $isChoice -}}
+                          <label class="module-activity-select-label">
+                            <input
+                              type="radio"
+                              class="module-activity-radio"
+                              name="module-step-{{ $stepId }}"
+                              value="{{ $slug }}"
+                              data-step-id="{{ $stepId }}"
+                              {{ if eq $optIdx 0 }}checked{{ end }}
+                            >
+                            <span class="module-activity-select-text">{{ $optionLabel }} {{ $optLetter }}</span>
+                            <span class="module-activity-selected-pill">✓ {{ $selectedBadgeLabel }}</span>
+                          </label>
+                        {{- else -}}
+                          <span class="element-pill module-included-pill">✓ {{ $includedBadgeLabel }}</span>
+                        {{- end -}}
+                        <span class="element-pill" style="background: rgba(255, 196, 64, 0.18); color: #7a5000; border: 1px solid rgba(255, 196, 64, 0.35); font-weight: 700;">Activity</span>
+                        {{- with $item.Params.duration -}}
+                          <span class="element-pill" style="background: var(--color-surface-subtle); color: var(--color-dark); border: 1px solid var(--color-border);">
+                            ⏱️ {{ .min }}-{{ .max }} {{ $minPlural }}
+                          </span>
+                        {{- end -}}
+                        {{- with $item.Params.license -}}
+                          <span class="element-pill" style="background: rgba(0, 216, 180, 0.14); color: #005a4b; border: 1px solid rgba(0, 216, 180, 0.3);">
+                            ⚖️ {{ .name | default "Open" }}
+                          </span>
+                        {{- end -}}
+                        {{- if $isFallback -}}
+                          {{- $fMeta := index site.Data.locales $fallbackLang -}}
+                          {{- $fLabel := cond (ne $fMeta nil) (index $fMeta "native_name" | default (index $fMeta "label")) "English" -}}
+                          <span class="element-pill fallback-pill" style="background: #fef3c7; color: #92400e;" title="This activity is showing the {{ $fLabel }} version as it has not yet been translated into this language.">
+                            🌐 {{ $fLabel }} version
+                          </span>
+                        {{- end -}}
+                      </div>
+                      {{- with $item.Params.files -}}
+                        {{- if gt (len .) 0 -}}
+                          <span class="files-count-badge" style="font-size: 0.8rem; color: var(--color-muted); font-weight: 600;">
+                            📁 {{ len . }} {{ if eq (len .) 1 }}resource{{ else }}resources{{ end }}
+                          </span>
+                        {{- end -}}
+                      {{- end -}}
+                    </div>
+
+                    <h4 class="embed-card-title">
+                      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+                    </h4>
+
+                    {{- with $item.Params.creators -}}
+                      <div class="embed-card-attribution">
+                        <span>By </span>
+                        {{- if reflect.IsSlice . -}}
+                          {{- range $i, $c := . -}}
+                            {{- if gt $i 0 }}<span>•</span>{{ end -}}
+                            {{- if reflect.IsMap $c -}}
+                              <strong>{{ index $c "name" }}</strong>
+                            {{- else -}}
+                              <strong>{{ $c }}</strong>
+                            {{- end -}}
+                          {{- end -}}
+                        {{- else -}}
+                          <strong>{{ . }}</strong>
+                        {{- end -}}
+                      </div>
+                    {{- end -}}
+
+                    {{- $summary := or $item.Params.purpose $item.Summary -}}
+                    {{- with $summary -}}
+                      <p class="embed-card-summary">
+                        {{ . | markdownify | plainify | truncate 180 }}
+                      </p>
+                    {{- end -}}
+
+                    {{- if gt (len $regionalVariants) 0 -}}
+                      <div class="activity-regional-callouts">
+                        {{- range $regionalVariants -}}
+                          <a href="{{ .page.RelPermalink }}"
+                             class="regional-variant-badge"
+                             data-variant-locale="{{ .code }}"
+                             title="View {{ .label }} version of this activity">
+                            <span class="variant-pin-icon" aria-hidden="true">📍</span>
+                            <span class="variant-text">Localised version available: <strong>{{ .label }}</strong> &rarr;</span>
+                          </a>
+                        {{- end -}}
+                      </div>
+                    {{- end -}}
+
+                    {{- if gt (len $subchoiceSections) 0 -}}
+                      <div class="module-subchoices-box" data-subchoices-for="{{ $stepId }}::{{ $slug }}"{{ if and $isChoice (gt $optIdx 0) }} hidden{{ end }}>
+                        <div class="module-subchoices-heading">
+                          <span aria-hidden="true">⚙️</span>
+                          <span>{{ $subchoicesHeading }}</span>
+                        </div>
+                        {{- range $sec := $subchoiceSections -}}
+                          <fieldset class="module-subchoice-fieldset" data-subchoice-section="{{ $sec.number }}">
+                            <legend class="module-subchoice-legend">
+                              {{ $subchoiceStepLabel }} {{ $sec.number }} — {{ $chooseOneOfLabel }} {{ len $sec.entries }}
+                            </legend>
+                            <div class="module-subchoice-options" data-option-count="{{ len $sec.entries }}">
+                              {{- range $eIdx, $subEntry := $sec.entries -}}
+                                {{- $sMin := 0 -}}
+                                {{- with (index $subEntry "min_time") -}}{{- if ne (printf "%v" .) "" -}}{{- $sMin = int . -}}{{- end -}}{{- end -}}
+                                {{- $sMax := $sMin -}}
+                                {{- with (index $subEntry "max_time") -}}{{- if ne (printf "%v" .) "" -}}{{- $sMax = int . -}}{{- end -}}{{- end -}}
+                                {{- if lt $sMax $sMin -}}{{- $sMax = $sMin -}}{{- end -}}
+                                {{- $sDur := "" -}}
+                                {{- if eq $sMin $sMax -}}
+                                  {{- $sDur = printf "%d %s" $sMin (cond (eq $sMin 1) $minSingular $minPlural) -}}
+                                {{- else -}}
+                                  {{- $sDur = printf "%d–%d %s" $sMin $sMax $minPlural -}}
+                                {{- end -}}
+
+                                {{- /* Inspect formats of linked content items on this variation */ -}}
+                                {{- $optHasSlides := false -}}
+                                {{- $optHasCards := false -}}
+                                {{- $optHasWorksheets := false -}}
+                                {{- $optHasCanvas := false -}}
+                                {{- $rawSubCItems := index $subEntry "content_items" -}}
+                                {{- $subCSlugs := slice -}}
+                                {{- if reflect.IsSlice $rawSubCItems -}}
+                                  {{- range $rawSubCItems -}}
+                                    {{- $cs := strings.TrimSpace (printf "%v" .) -}}
+                                    {{- if $cs -}}{{- $subCSlugs = $subCSlugs | append $cs -}}{{- end -}}
+                                  {{- end -}}
+                                {{- else if and (ne $rawSubCItems nil) (ne (printf "%v" $rawSubCItems) "") -}}
+                                  {{- $cs := strings.TrimSpace (printf "%v" $rawSubCItems) -}}
+                                  {{- if $cs -}}{{- $subCSlugs = $subCSlugs | append $cs -}}{{- end -}}
+                                {{- end -}}
+                                {{- range $cs := $subCSlugs -}}
+                                  {{- $cp := $page.Site.GetPage (printf "content/%s" $cs) -}}
+                                  {{- if and (not $cp) (ne $baseLang $currentLang) -}}
+                                    {{- range hugo.Sites -}}
+                                      {{- if and (not $cp) (eq .Language.Lang $baseLang) -}}
+                                        {{- $cp = .GetPage (printf "content/%s" $cs) -}}
+                                      {{- end -}}
+                                    {{- end -}}
+                                  {{- end -}}
+                                  {{- if not $cp -}}
+                                    {{- range hugo.Sites -}}
+                                      {{- if and (not $cp) (eq .Language.Lang "en") -}}
+                                        {{- $cp = .GetPage (printf "content/%s" $cs) -}}
+                                      {{- end -}}
+                                    {{- end -}}
+                                  {{- end -}}
+                                  {{- if $cp -}}
+                                    {{- $cf := isset $cp.Params "formats" -}}
+                                    {{- if cond $cf (in $cp.Params.formats "slides") true -}}{{- $optHasSlides = true -}}{{- end -}}
+                                    {{- if cond $cf (in $cp.Params.formats "cards") true -}}{{- $optHasCards = true -}}{{- end -}}
+                                    {{- if cond $cf (in $cp.Params.formats "worksheets") true -}}{{- $optHasWorksheets = true -}}{{- end -}}
+                                    {{- if cond $cf (in $cp.Params.formats "canvas") false -}}{{- $optHasCanvas = true -}}{{- end -}}
+                                  {{- end -}}
+                                {{- end -}}
+
+                                {{- $subLetter := cond (lt $eIdx (len $letters)) (index $letters $eIdx) (printf "%d" (add $eIdx 1)) -}}
+                                {{- $subTitle := index $subEntry "title" | default "" -}}
+                                {{- $subDesc := index $subEntry "description" | default "" -}}
+                                {{- $isInactiveChoiceCard := and $isChoice (gt $optIdx 0) -}}
+
+                                <label class="module-subchoice-card{{ if eq $eIdx 0 }} is-selected{{ end }}">
+                                  <div class="module-subchoice-top">
+                                    <div class="module-subchoice-radio-wrap">
+                                      <input
+                                        type="radio"
+                                        class="module-subchoice-radio"
+                                        name="subchoice-{{ $stepId }}-{{ $slug }}-{{ $sec.number }}"
+                                        value="{{ $eIdx }}"
+                                        data-step-id="{{ $stepId }}"
+                                        data-activity-slug="{{ $slug }}"
+                                        data-section="{{ $sec.number }}"
+                                        {{ if eq $eIdx 0 }}checked{{ end }}
+                                        {{ if $isInactiveChoiceCard }}disabled{{ end }}
+                                      >
+                                      <span class="module-subchoice-title">
+                                        <strong>{{ $optionLabel }} {{ $subLetter }}:</strong> {{ $subTitle }}
+                                      </span>
+                                    </div>
+                                    <span class="element-pill module-subchoice-dur">⏱️ {{ $sDur }}</span>
+                                  </div>
+                                  {{- if $subDesc -}}
+                                    <div class="module-subchoice-desc">{{ $subDesc | markdownify | plainify | truncate 120 }}</div>
+                                  {{- end -}}
+                                  {{- if or $optHasSlides $optHasCards $optHasWorksheets $optHasCanvas -}}
+                                    <div class="module-subchoice-formats">
+                                      {{- if $optHasSlides -}}<span class="subchoice-fmt-pill">📽️ {{ $slidesLabel }}</span>{{- end -}}
+                                      {{- if $optHasCards -}}<span class="subchoice-fmt-pill">🎴 {{ $cardsLabel }}</span>{{- end -}}
+                                      {{- if $optHasWorksheets -}}<span class="subchoice-fmt-pill">📄 {{ $worksheetLabel }}</span>{{- end -}}
+                                      {{- if $optHasCanvas -}}<span class="subchoice-fmt-pill">🖼️ {{ $canvasLabel }}</span>{{- end -}}
+                                    </div>
+                                  {{- end -}}
+                                </label>
+                              {{- end -}}
+                            </div>
+                          </fieldset>
+                        {{- end -}}
+                      </div>
+                    {{- end -}}
+
+                    <div class="embed-card-footer">
+                      <a href="{{ $item.RelPermalink }}" class="action-btn-link">
+                        {{ $openActivityLabel }}
+                      </a>
+                    </div>
+                  </div>
+                {{- else -}}
+                  <div class="toolkit-ref-missing">
+                    <span class="missing-icon">⚠️</span>
+                    <div class="missing-body">
+                      <strong>Missing Activity Reference:</strong>
+                      <span>Could not find activity with slug <code>{{ $slug }}</code>.</span>
+                    </div>
+                  </div>
+                  {{- warnf "Module section %q: activity %q referenced on %s could not be found." $sectionKey $slug $page.File.Path -}}
+                {{- end -}}
+              {{- end -}}
+
+              {{- if $isChoice -}}
+                  </div>
+                </fieldset>
+              {{- end -}}
+            </div>
+          </li>
+        {{- end -}}
+      {{- end -}}
+    </ol>
+  </div>
+{{- end -}}

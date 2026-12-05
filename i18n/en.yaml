@@ -10,6 +10,10 @@ hide_notes:
   other: "Hide Notes"
 show_notes:
   other: "Show Notes"
+show_reveal:
+  other: "Show Extra Info"
+hide_reveal:
+  other: "Hide Extra Info"
 print_worksheet:
   other: "Print Worksheet"
 print_facilitator:
@@ -58,30 +62,16 @@ facilitator_note:
   other: "Facilitator Note"
 adaptation_guidance:
   other: "Adaptation & Localisation Guidance"
-key_takeaways:
-  other: "Key Takeaways"
-quiz_question:
-  other: "Quiz Question"
-quiz_questions:
-  other: "Quiz Questions"
-quiz_answer:
-  other: "Answer & Explanation"
-statistic:
-  other: "Statistic"
-statistics:
-  other: "Statistics"
-perspective:
-  other: "Perspective"
-perspectives:
-  other: "Perspectives"
-information:
-  other: "Information"
-source_citation:
-  other: "Source / Citation"
+reveal_heading:
+  other: "Extra Information"
+source:
+  other: "Source"
+facilitator_notes:
+  other: "Facilitator Notes"
 credit:
   other: "Credit"
-flip_to_answer:
-  other: "Flip to Answer →"
+flip_to_reveal:
+  other: "Flip to Reveal →"
 flip_to_details:
   other: "Flip to Details →"
 flip_to_front:
@@ -98,8 +88,6 @@ showing_fallback_deck:
   other: "⚠️ Showing English (untranslated deck)"
 close_dialog:
   other: "Close dialog"
-collections:
-  other: "Collections"
 content_items:
   other: "Content Items"
 activities:
@@ -108,8 +96,6 @@ modules:
   other: "Modules"
 home:
   other: "Home"
-collection:
-  other: "Collection"
 content_item:
   other: "Content Item"
 explore_content:
@@ -142,6 +128,10 @@ agenda_min_singular:
   other: "min"
 agenda_min_plural:
   other: "mins"
+agenda_hour_singular:
+  other: "hr"
+agenda_hour_plural:
+  other: "hrs"
 agenda_step:
   other: "step"
 agenda_steps:
@@ -156,7 +146,149 @@ agenda_cards:
   other: "Cards"
 agenda_slides:
   other: "Slides"
+agenda_worksheet:
+  other: "Worksheet"
 agenda_for:
   other: "for"
 agenda_step_agenda:
   other: "-step agenda"
+activity_purpose:
+  other: "Purpose"
+activity_preparation:
+  other: "Preparation"
+module_choose_one_of:
+  other: "Choice — choose 1 of"
+module_choice_or:
+  other: "OR"
+module_linked_activities:
+  other: "Linked Activities"
+module_open_activity:
+  other: "Open Activity & Instructions →"
+module_builder_title:
+  other: "Session Builder & Facilitator Materials"
+module_builder_hint:
+  other: "Choose between alternative activities and activity variations below to tailor your workshop, then generate your facilitator's agenda, full slide deck, and printable materials."
+module_included_badge:
+  other: "Included"
+module_selected_badge:
+  other: "Selected"
+module_subchoices_heading:
+  other: "Activity Variations — Choose Your Format"
+module_subchoice_step:
+  other: "Step"
+module_est_total:
+  other: "Estimated Total"
+module_activities_count:
+  other: "activities"
+module_activity_singular:
+  other: "activity"
+module_generate_agenda:
+  other: "Full Facilitators Agenda"
+module_view_agenda:
+  other: "View Facilitators Agenda"
+module_print_agenda:
+  other: "Print / Save as PDF"
+module_back_to_builder:
+  other: "← Back to Module Choices"
+module_launch_slides:
+  other: "Launch Full Slide Deck"
+module_worksheets_cards:
+  other: "Worksheets & Cards"
+module_outputs_title:
+  other: "Generate Session Materials"
+module_outputs_subtitle:
+  other: "Based on your selected activities and variations above."
+module_selected_plan:
+  other: "Your Selected Session Plan"
+module_worksheets_heading:
+  other: "Printable Worksheets"
+module_cards_heading:
+  other: "Printable Card Sets"
+module_files_heading:
+  other: "Attached Activity Files"
+module_open_worksheet:
+  other: "Open"
+module_print_worksheet_short:
+  other: "Print Worksheet"
+module_view_cards_short:
+  other: "View Cards"
+module_print_cards_short:
+  other: "Print Cards"
+module_no_slides:
+  other: "No slide decks in current selection."
+module_no_worksheets:
+  other: "No optional worksheets in current selection."
+module_no_cards:
+  other: "No card sets in current selection."
+module_slide_mode_linear:
+  other: "Continuous Linear"
+module_slide_mode_2d:
+  other: "2D Deck Grid"
+module_agenda_doc_badge:
+  other: "Facilitator's Agenda"
+module_agenda_timetable:
+  other: "Session Timetable"
+module_agenda_col_stage:
+  other: "Stage"
+module_agenda_col_activity:
+  other: "Activity & Variations"
+module_agenda_col_duration:
+  other: "Est. Time"
+module_agenda_col_materials:
+  other: "Materials"
+module_agenda_content_col:
+  other: "Content"
+module_agenda_notes_col:
+  other: "Facilitator Notes & Source"
+module_agenda_see_above:
+  other: "Included above in Step"
+module_agenda_materials_checklist:
+  other: "Session Materials & Print Checklist"
+agenda_canvas:
+  other: "Canvas"
+print_canvas:
+  other: "Print Canvas"
+activity_view_page:
+  other: "Activity View"
+activity_print_agenda:
+  other: "Print Agenda"
+pa_start_time:
+  other: "Start Time"
+pa_reset_zero:
+  other: "00:00"
+pa_session_length:
+  other: "Session Length"
+pa_reset_times:
+  other: "Reset Times"
+pa_custom_times:
+  other: "Custom"
+pa_show_breakdown:
+  other: "Slide/resource breakdown"
+pa_copy_permalink:
+  other: "Copy Permalink"
+pa_permalink_copied:
+  other: "Permalink copied!"
+pa_print_pdf:
+  other: "Print / Save PDF"
+pa_col_time:
+  other: "Time"
+pa_col_activity:
+  other: "Activity name"
+pa_col_content:
+  other: "Content"
+pa_col_notes:
+  other: "Facilitator notes"
+pa_total_row:
+  other: "Total Session"
+pa_slide_label:
+  other: "Slide"
+pa_see_breakdown_above:
+  other: "See slide/resource breakdown under Step"
+pa_choices_label:
+  other: "Agenda Options"
+pa_range_label:
+  other: "Range"
+pa_col_activity_desc:
+  other: "Activity & description"
+pa_resources_label:
+  other: "Resources"

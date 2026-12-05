@@ -1,6 +1,6 @@
 ---
 title: Orientation
-draft: true
+draft: false
 creators: []
 license:
   type: standard
@@ -9,6 +9,15 @@ duration:
   min: 5
   max: 15
 files: []
+purpose: |-
+  At the start of a session you should outline:
+
+  * The purpose and outline of the event;
+  * Any ground rules or ways of working that participants should agree to;
+  * How information gathered in the session will be recorded, shared and used.
+preparation: |-
+  * Consider any ground rules or ways of working that will be particularly important for the group you are bringing together;
+  * It can be useful to have ground rules / ways of working displayed throughout the session on large paper. This also makes it easier to add extra rules or principles that the group suggest.
 agenda:
   - section: 1
     title: Explain the purpose and outline of the event
@@ -39,16 +48,3 @@ agenda:
     content_items:
       - orientation-about-the-citizens-track-on-ai
 ---
-
-## Purpose
-
-At the start of a session you should outline:
-
-* The purpose and outline of the event;
-* Any ground rules or ways of working that participants should agree to;
-* How information gathered in the session will be recorded, shared and used.
-
-## Preparation
-
-* Consider any ground rules or ways of working that will be particularly important for the group you are bringing together;
-* It can be useful to have ground rules / ways of working displayed throughout the session on large paper. This also makes it easier to add extra rules or principles that the group suggest.

@@ -60,7 +60,7 @@ pillars:
         url: "activities/"
       - title: "Lernmaterialien"
         text: "Kartensets, Foliensätze & Wissensinhalte"
-        url: "content-collections/"
+        url: "content/"
       - title: "Beteiligungschancen"
         text: "Konsultationen und Mitwirkungsprozesse für Versammlungsergebnisse"
         url: "opportunities/"

@@ -27,31 +27,27 @@ files:
     file: /images/slides-online.html
     url: ''
     description: Download and open in browser to display images when on a fast Internet connection
+purpose: |-
+  This icebreaker activity has a number of overlapping goals. It should:
+
+  * **Create an environment in which everyone feels they can talk about their perspectives on AI.** Starting with artworks, rather than talk of particular digital technologies, can create a more level environment for people less confident in their own technical ability. 
+  * **Allows people to raise a wide range of issues**. Because of the images can invite a wide range of responses, they allow participants to bring up burning issues at the start of the session, and to have these heard: without going into deep discussion.
+  * **Introduce a range of positive and critical perspectives on AI.** Each image is accompanied by an artists statement that introduces particular perspectives on AI.
+preparation: |-
+  **For a physical workshop**
+
+  * Print the Better Images of AI collection (attached) in full colour
+  * Print double-sided to high quality card
+  * There should be _at least_ one card per person. For a group of 25 we recommend printing two full sets. 
+
+  If you cannot afford to print a full set of cards, you could also print a 'contact sheet' and then show full-size images on a projector. 
+
+  Place copies of the cards around the workshop room for people to find as they come in. 
+
+  **For an online workshop**
+
+  * Make the cards available to participants in a digital form.
 ---
-
-## Purpose
-
-This icebreaker activity has a number of overlapping goals. It should:
-
-* **Create an environment in which everyone feels they can talk about their perspectives on AI.** Starting with artworks, rather than talk of particular digital technologies, can create a more level environment for people less confident in their own technical ability. 
-* **Allows people to raise a wide range of issues**. Because of the images can invite a wide range of responses, they allow participants to bring up burning issues at the start of the session, and to have these heard: without going into deep discussion.
-* **Introduce a range of positive and critical perspectives on AI.** Each image is accompanied by an artists statement that introduces particular perspectives on AI.
-
-## Preparation
-
-**For a physical workshop**
-
-* Print the Better Images of AI collection (attached) in full colour
-* Print double-sided to high quality card
-* There should be _at least_ one card per person. For a group of 25 we recommend printing two full sets. 
-
-If you cannot afford to print a full set of cards, you could also print a 'contact sheet' and then show full-size images on a projector. 
-
-Place copies of the cards around the workshop room for people to find as they come in. 
-
-**For an online workshop**
-
-* Make the cards available to participants in a digital form. 
 
 ## Process & Steps
 

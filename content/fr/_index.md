@@ -60,7 +60,7 @@ pillars:
         url: "activities/"
       - title: "Apprentissage"
         text: "Jeux de cartes, diaporamas et fiches pédagogiques"
-        url: "content-collections/"
+        url: "content/"
       - title: "Opportunités"
         text: "Consultations et démarches pour valoriser vos conclusions"
         url: "opportunities/"

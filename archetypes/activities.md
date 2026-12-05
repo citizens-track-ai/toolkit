@@ -12,24 +12,10 @@ duration:
   min: 15
   max: 45
 files: []
+purpose: ""
+preparation: ""
 agenda: []
 ---
-
-## Purpose
-
-[Describe the main purpose and learning goals of this activity.]
-
-## Prerequisites
-
-[List any prerequisites, participant requirements, or room setup needed.]
-
-## Preparation
-
-[Steps the facilitator needs to take in advance.]
-
-## Process & Steps
-
-[Step-by-step instructions for running the activity.]
 
 ## Localisation & Adaptation Notes
 

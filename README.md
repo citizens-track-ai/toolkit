@@ -8,19 +8,19 @@ The toolkit provides modular, interactive resources designed for community works
 
 ## 🌟 Key Features
 
-- **Multi-Format Content Delivery**: Every content item automatically renders in three interactive formats:
-  - 📄 **Page View**: Accessible, comprehensive document format for direct reading and self-paced study.
+- **Multi-Format Content Delivery**: Content items can be configured at the entry level to render across three interactive formats:
+  - 📄 **Page / Worksheet View**: Accessible document and handout format for self-paced reading, optional extra info toggles, and 2-column facilitator print views.
   - 🗂️ **Two-Sided Cards**: Interactive 3D flip cards with a dedicated print layout (`@media print`) that formats cards side-by-side with fold guides for physical workshop materials.
-  - 🖥️ **Slide Deck**: Presentation mode with keyboard controls (`←`/`→`), progress tracking, and full-screen toggle for workshop facilitators.
+  - 🖥️ **Slide Deck**: Presentation mode with keyboard controls (`←`/`→`), click-to-reveal fragments, speaker notes with sources, and full-screen toggle for workshop facilitators.
 - **4-Stage Workshop Modules**: End-to-end participatory learning structures arranged into four guided stages:
   1. 👋 **Welcome**: Icebreakers and group framing
   2. 💡 **Learning**: Concepts, stats, and exploration
   3. 💬 **Discussion**: Deliberation and collective dialogue
   4. ⚡ **Action**: Community empowerment and next steps
-- **Practical Workshop Activities**: Timed, step-by-step participatory exercises with facilitator notes, creator attributions, license details, and downloadable materials.
-- **Rich Pedagogical Elements**: Modular content items composed of quizzes, data points, perspectives, key takeaways, and adaptation guidance.
+- **Practical Workshop Activities**: Timed, step-by-step participatory exercises with dedicated Purpose and Preparation sections, Timed Agendas, creator attributions, license details, and downloadable materials.
+- **Standardised Content Elements**: Modular content items composed of uniform elements (`title`, `content`, optional `reveal`, `image` with alt text/attribution, `source`, and `facilitator_notes`) plus `adaptation_guidance`.
 - **Multilingual & Context-Specific Localisation**: Internationalisation supporting standard 2-digit language codes (`en`, `es`, `fr`, `de`) and context-specific/regional codes (e.g., `es-uy`, `es-gb`). Features base-language fallbacks, regional variant callouts on activity cards, and a Wikipedia-style locale switcher.
-- **Git-Based Sveltia CMS**: Integrated [Sveltia CMS](https://github.com/sveltia/sveltia-cms) at `/admin/` featuring editorial workflow, live side-by-side previews, relation selectors, and visual shortcode insertion tools.
+- **Git-Based Sveltia CMS**: Integrated [Sveltia CMS](https://github.com/sveltia/sveltia-cms) at `/admin/` featuring editorial workflow, live side-by-side previews, and structured activity/content relation selectors.
 
 ---
 
@@ -38,7 +38,7 @@ The toolkit provides modular, interactive resources designed for community works
 ```text
 toolkit/
 ├── content/                     # Localized Markdown content
-│   ├── en/                      # English content (modules, activities, content, collections)
+│   ├── en/                      # English content (modules, activities, content)
 │   ├── es/                      # Base Spanish content
 │   ├── es-uy/                   # Regional Spanish (Uruguay) adaptations
 │   ├── es-gb/                   # Regional Spanish (UK context) adaptations
@@ -51,10 +51,8 @@ toolkit/
 │   ├── _default/                # Base layouts (baseof.html, list.html, single.html)
 │   ├── activities/              # Activity list & single templates
 │   ├── content/                 # Content item multi-view templates (page/cards/slides)
-│   ├── content-collections/     # Thematic collection layouts
 │   ├── modules/                 # 4-stage workshop module layouts
-│   ├── partials/                # Reusable partials (locale-switcher.html, header.html, footer.html)
-│   └── shortcodes/              # Shortcodes (activity, content_item, collection)
+│   └── partials/                # Reusable partials (locale-switcher.html, header.html, footer.html, module-section-activities.html)
 ├── static/                      # Static assets
 │   ├── admin/                   # Sveltia CMS configuration (config.yml, preview.js, index.html)
 │   ├── css/                     # CSS stylesheets (toolkit.css)
@@ -104,16 +102,8 @@ The toolkit includes an in-browser CMS powered by [Sveltia CMS](https://github.c
 - In production / staging: visit `https://<site-domain>/admin/` and authenticate with GitHub.
 - In local development: visit `http://localhost:1313/admin/`.
 
-### Embedding Shortcodes in Markdown
-Facilitators and authors can embed linked activities, collections, or content items directly into rich text fields using either the CMS editor components or manual Hugo shortcodes:
-
-```markdown
-{{< activity "hands-on-history-exploring-the-evolution-of-ai" >}}
-{{< content_item "history-of-ai-branches-and-timeline" >}}
-{{< collection "history-of-ai" >}}
-```
-
-All embedded shortcodes gracefully fall back to the default language if a translation is pending, ensuring no broken links during localization.
+### Linking Activities to Modules
+In each module stage (`welcome`, `learning`, `discussion`, `action`), authors attach activities in sequence via `*_activities` lists using either **Sequential Activity** (always included) or **Choice Between Activities** (facilitators pick one option). Linked activities automatically fall back to the base or default language when a translation is pending.
 
 ---
 

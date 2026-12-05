@@ -10,6 +10,10 @@ hide_notes:
   other: "Masquer les notes"
 show_notes:
   other: "Afficher les notes"
+show_reveal:
+  other: "Afficher les infos"
+hide_reveal:
+  other: "Masquer les infos"
 print_worksheet:
   other: "Imprimer la fiche participant"
 print_facilitator:
@@ -58,29 +62,15 @@ facilitator_note:
   other: "Note facilitateur"
 adaptation_guidance:
   other: "Conseils d'adaptation et de localisation"
-key_takeaways:
-  other: "Points clés"
-quiz_question:
-  other: "Question du quiz"
-quiz_questions:
-  other: "Questions du quiz"
-quiz_answer:
-  other: "Réponse et explication"
-statistic:
-  other: "Statistique"
-statistics:
-  other: "Statistiques"
-perspective:
-  other: "Perspective"
-perspectives:
-  other: "Perspectives"
-information:
-  other: "Information"
-source_citation:
-  other: "Source / Citation"
+reveal_heading:
+  other: "Informations complémentaires"
+source:
+  other: "Source"
+facilitator_notes:
+  other: "Notes de facilitation"
 credit:
   other: "Crédit"
-flip_to_answer:
+flip_to_reveal:
   other: "Voir la réponse →"
 flip_to_details:
   other: "Voir les détails →"
@@ -98,8 +88,6 @@ showing_fallback_deck:
   other: "⚠️ Affichage en anglais (non traduit)"
 close_dialog:
   other: "Fermer la boîte de dialogue"
-collections:
-  other: "Collections"
 content_items:
   other: "Éléments de contenu"
 activities:
@@ -108,8 +96,6 @@ modules:
   other: "Modules"
 home:
   other: "Accueil"
-collection:
-  other: "Collection"
 content_item:
   other: "Élément de contenu"
 explore_content:
@@ -142,6 +128,10 @@ agenda_min_singular:
   other: "min"
 agenda_min_plural:
   other: "min"
+agenda_hour_singular:
+  other: "h"
+agenda_hour_plural:
+  other: "h"
 agenda_step:
   other: "étape"
 agenda_steps:
@@ -156,7 +146,149 @@ agenda_cards:
   other: "Cartes"
 agenda_slides:
   other: "Diapositives"
+agenda_worksheet:
+  other: "Fiche pratique"
 agenda_for:
   other: "pour"
 agenda_step_agenda:
   other: " étapes au programme"
+activity_purpose:
+  other: "Objectif"
+activity_preparation:
+  other: "Préparation"
+module_choose_one_of:
+  other: "Choix — choisissez 1 sur"
+module_choice_or:
+  other: "OU"
+module_linked_activities:
+  other: "Activités liées"
+module_open_activity:
+  other: "Ouvrir l'activité et les instructions →"
+module_builder_title:
+  other: "Concepteur de séance et supports d'animation"
+module_builder_hint:
+  other: "Choisissez ci-dessous parmi les activités alternatives et leurs variantes pour adapter votre atelier, puis générez l'ordre du jour complet, le diaporama et les supports imprimables."
+module_included_badge:
+  other: "Incluse"
+module_selected_badge:
+  other: "Sélectionnée"
+module_subchoices_heading:
+  other: "Variantes de l'activité — choisissez votre format"
+module_subchoice_step:
+  other: "Étape"
+module_est_total:
+  other: "Durée totale estimée"
+module_activities_count:
+  other: "activités"
+module_activity_singular:
+  other: "activité"
+module_generate_agenda:
+  other: "Ordre du jour complet d'animation"
+module_view_agenda:
+  other: "Afficher l'ordre du jour complet"
+module_print_agenda:
+  other: "Imprimer / Enregistrer en PDF"
+module_back_to_builder:
+  other: "← Retour aux choix du module"
+module_launch_slides:
+  other: "Lancer le diaporama complet"
+module_worksheets_cards:
+  other: "Fiches et cartes"
+module_outputs_title:
+  other: "Générer les supports de la séance"
+module_outputs_subtitle:
+  other: "Selon les activités et variantes sélectionnées ci-dessus."
+module_selected_plan:
+  other: "Votre plan de séance sélectionné"
+module_worksheets_heading:
+  other: "Fiches pratiques imprimables"
+module_cards_heading:
+  other: "Jeux de cartes imprimables"
+module_files_heading:
+  other: "Fichiers joints aux activités"
+module_open_worksheet:
+  other: "Ouvrir"
+module_print_worksheet_short:
+  other: "Imprimer la fiche"
+module_view_cards_short:
+  other: "Voir les cartes"
+module_print_cards_short:
+  other: "Imprimer les cartes"
+module_no_slides:
+  other: "Aucun diaporama dans la sélection actuelle."
+module_no_worksheets:
+  other: "Aucune fiche pratique optionnelle dans la sélection actuelle."
+module_no_cards:
+  other: "Aucun jeu de cartes dans la sélection actuelle."
+module_slide_mode_linear:
+  other: "Linéaire continu"
+module_slide_mode_2d:
+  other: "Grille 2D"
+module_agenda_doc_badge:
+  other: "Ordre du jour d'animation"
+module_agenda_timetable:
+  other: "Calendrier de la séance"
+module_agenda_col_stage:
+  other: "Phase"
+module_agenda_col_activity:
+  other: "Activité et variantes"
+module_agenda_col_duration:
+  other: "Durée est."
+module_agenda_col_materials:
+  other: "Supports"
+module_agenda_content_col:
+  other: "Contenu"
+module_agenda_notes_col:
+  other: "Notes d'animation et source"
+module_agenda_see_above:
+  other: "Inclus ci-dessus à l'étape"
+module_agenda_materials_checklist:
+  other: "Liste des supports et impressions de la séance"
+agenda_canvas:
+  other: "Canevas"
+print_canvas:
+  other: "Imprimer le canevas"
+activity_view_page:
+  other: "Vue de l'activité"
+activity_print_agenda:
+  other: "Imprimer l'ordre du jour"
+pa_start_time:
+  other: "Heure de début"
+pa_reset_zero:
+  other: "00:00"
+pa_session_length:
+  other: "Durée de la séance"
+pa_reset_times:
+  other: "Réinitialiser les durées"
+pa_custom_times:
+  other: "Personnalisé"
+pa_show_breakdown:
+  other: "Détail des diapositives/ressources"
+pa_copy_permalink:
+  other: "Copier le lien permanent"
+pa_permalink_copied:
+  other: "Lien copié !"
+pa_print_pdf:
+  other: "Imprimer / Enregistrer en PDF"
+pa_col_time:
+  other: "Horaire"
+pa_col_activity:
+  other: "Nom de l'activité"
+pa_col_content:
+  other: "Contenu"
+pa_col_notes:
+  other: "Notes d'animation"
+pa_total_row:
+  other: "Durée totale"
+pa_slide_label:
+  other: "Diapositive"
+pa_see_breakdown_above:
+  other: "Voir le détail des diapositives/ressources à l'étape"
+pa_choices_label:
+  other: "Options du programme"
+pa_range_label:
+  other: "Plage"
+pa_col_activity_desc:
+  other: "Activité et description"
+pa_resources_label:
+  other: "Ressources"

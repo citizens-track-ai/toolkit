@@ -59,7 +59,7 @@ pillars:
         url: "activities/"
       - title: "Learning"
         text: "Card decks, slides & content items"
-        url: "content-collections/"
+        url: "content/"
       - title: "Opportunities"
         text: "Target consultations for assembly outputs"
         url: "opportunities/"

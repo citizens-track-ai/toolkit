@@ -1,6 +1,5 @@
 {{ define "main" }}
 
-{{ $allCollections := where .Site.RegularPages "Section" "content-collections" }}
 {{ $allItems := where .Site.RegularPages "Section" "content" }}
 {{ $allActivities := where .Site.RegularPages "Section" "activities" }}
 {{ $allModules := where .Site.RegularPages "Section" "modules" }}
@@ -167,7 +166,7 @@
                 {{ if .url }}
                   <a href="{{ partial "nav-url.html" (dict "path" .url "page" $) }}">
                     <strong>{{ .title }}
-                      {{ if eq .url "modules/" }}({{ len $allModules }}){{ else if eq .url "activities/" }}({{ len $allActivities }}){{ else if eq .url "content-collections/" }}({{ len $allCollections }}){{ else if eq .url "opportunities/" }}({{ len $allOpportunities }}){{ end }}:
+                      {{ if eq .url "modules/" }}({{ len $allModules }}){{ else if eq .url "activities/" }}({{ len $allActivities }}){{ else if eq .url "content/" }}({{ len $allItems }}){{ else if eq .url "opportunities/" }}({{ len $allOpportunities }}){{ end }}:
                     </strong> {{ .text }}
                   </a>
                 {{ else }}
@@ -178,7 +177,7 @@
           {{ else }}
             <li><a href="{{ partial "nav-url.html" (dict "path" "modules" "page" .) }}"><strong>Modules ({{ len $allModules }}):</strong> 4-part roadmaps for 2h and 4h workshops</a></li>
             <li><a href="{{ partial "nav-url.html" (dict "path" "activities" "page" .) }}"><strong>Activities ({{ len $allActivities }}):</strong> Hands-on group deliberative exercises</a></li>
-            <li><a href="{{ partial "nav-url.html" (dict "path" "content-collections" "page" .) }}"><strong>Learning ({{ len $allCollections }}):</strong> Card decks, slides &amp; content items</a></li>
+            <li><a href="{{ partial "nav-url.html" (dict "path" "content" "page" .) }}"><strong>Learning ({{ len $allItems }}):</strong> Card decks, slides &amp; content items</a></li>
             <li><a href="{{ partial "nav-url.html" (dict "path" "opportunities" "page" .) }}"><strong>Opportunities ({{ len $allOpportunities }}):</strong> Target consultations for assembly outputs</a></li>
           {{ end }}
         </ul>

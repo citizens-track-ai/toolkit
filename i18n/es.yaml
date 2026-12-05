@@ -10,6 +10,10 @@ hide_notes:
   other: "Ocultar notas"
 show_notes:
   other: "Mostrar notas"
+show_reveal:
+  other: "Mostrar info adicional"
+hide_reveal:
+  other: "Ocultar info adicional"
 print_worksheet:
   other: "Imprimir hoja de trabajo"
 print_facilitator:
@@ -58,30 +62,16 @@ facilitator_note:
   other: "Nota del facilitador"
 adaptation_guidance:
   other: "Guía de adaptación y localización"
-key_takeaways:
-  other: "Puntos clave"
-quiz_question:
-  other: "Pregunta del cuestionario"
-quiz_questions:
-  other: "Preguntas del cuestionario"
-quiz_answer:
-  other: "Respuesta y explicación"
-statistic:
-  other: "Estadística"
-statistics:
-  other: "Estadísticas"
-perspective:
-  other: "Perspectiva"
-perspectives:
-  other: "Perspectivas"
-information:
-  other: "Información"
-source_citation:
-  other: "Fuente / Cita"
+reveal_heading:
+  other: "Información adicional"
+source:
+  other: "Fuente"
+facilitator_notes:
+  other: "Notas para el facilitador"
 credit:
   other: "Crédito"
-flip_to_answer:
-  other: "Voltear a la respuesta →"
+flip_to_reveal:
+  other: "Voltear para revelar →"
 flip_to_details:
   other: "Voltear a los detalles →"
 flip_to_front:
@@ -98,8 +88,6 @@ showing_fallback_deck:
   other: "⚠️ Mostrando inglés (presentación no traducida)"
 close_dialog:
   other: "Cerrar diálogo"
-collections:
-  other: "Colecciones"
 content_items:
   other: "Elementos de contenido"
 activities:
@@ -108,8 +96,6 @@ modules:
   other: "Módulos"
 home:
   other: "Inicio"
-collection:
-  other: "Colección"
 content_item:
   other: "Elemento de contenido"
 explore_content:
@@ -142,6 +128,10 @@ agenda_min_singular:
   other: "min"
 agenda_min_plural:
   other: "min"
+agenda_hour_singular:
+  other: "h"
+agenda_hour_plural:
+  other: "h"
 agenda_step:
   other: "paso"
 agenda_steps:
@@ -156,7 +146,149 @@ agenda_cards:
   other: "Tarjetas"
 agenda_slides:
   other: "Diapositivas"
+agenda_worksheet:
+  other: "Hoja de trabajo"
 agenda_for:
   other: "para"
 agenda_step_agenda:
   other: " pasos en la agenda"
+activity_purpose:
+  other: "Propósito"
+activity_preparation:
+  other: "Preparación"
+module_choose_one_of:
+  other: "Elección — elige 1 de"
+module_choice_or:
+  other: "O"
+module_linked_activities:
+  other: "Actividades vinculadas"
+module_open_activity:
+  other: "Abrir actividad e instrucciones →"
+module_builder_title:
+  other: "Generador de sesión y materiales para la facilitación"
+module_builder_hint:
+  other: "Elige abajo entre actividades alternativas y variaciones de cada actividad para adaptar tu taller, y genera tu agenda de facilitación, la presentación completa y los materiales imprimibles."
+module_included_badge:
+  other: "Incluida"
+module_selected_badge:
+  other: "Seleccionada"
+module_subchoices_heading:
+  other: "Variaciones de la actividad — elige tu formato"
+module_subchoice_step:
+  other: "Paso"
+module_est_total:
+  other: "Duración total estimada"
+module_activities_count:
+  other: "actividades"
+module_activity_singular:
+  other: "actividad"
+module_generate_agenda:
+  other: "Agenda completa de facilitación"
+module_view_agenda:
+  other: "Ver agenda de facilitación"
+module_print_agenda:
+  other: "Imprimir / Guardar como PDF"
+module_back_to_builder:
+  other: "← Volver a las opciones del módulo"
+module_launch_slides:
+  other: "Abrir presentación completa"
+module_worksheets_cards:
+  other: "Hojas de trabajo y tarjetas"
+module_outputs_title:
+  other: "Generar materiales de la sesión"
+module_outputs_subtitle:
+  other: "Según las actividades y variaciones seleccionadas arriba."
+module_selected_plan:
+  other: "Tu plan de sesión seleccionado"
+module_worksheets_heading:
+  other: "Hojas de trabajo imprimibles"
+module_cards_heading:
+  other: "Juegos de tarjetas imprimibles"
+module_files_heading:
+  other: "Archivos adjuntos de las actividades"
+module_open_worksheet:
+  other: "Abrir"
+module_print_worksheet_short:
+  other: "Imprimir hoja"
+module_view_cards_short:
+  other: "Ver tarjetas"
+module_print_cards_short:
+  other: "Imprimir tarjetas"
+module_no_slides:
+  other: "No hay presentaciones en la selección actual."
+module_no_worksheets:
+  other: "No hay hojas de trabajo opcionales en la selección actual."
+module_no_cards:
+  other: "No hay juegos de tarjetas en la selección actual."
+module_slide_mode_linear:
+  other: "Lineal continua"
+module_slide_mode_2d:
+  other: "Cuadrícula 2D"
+module_agenda_doc_badge:
+  other: "Agenda de facilitación"
+module_agenda_timetable:
+  other: "Horario de la sesión"
+module_agenda_col_stage:
+  other: "Etapa"
+module_agenda_col_activity:
+  other: "Actividad y variaciones"
+module_agenda_col_duration:
+  other: "Tiempo est."
+module_agenda_col_materials:
+  other: "Materiales"
+module_agenda_content_col:
+  other: "Contenido"
+module_agenda_notes_col:
+  other: "Notas de facilitación y fuente"
+module_agenda_see_above:
+  other: "Incluido arriba en el Paso"
+module_agenda_materials_checklist:
+  other: "Lista de materiales e impresión de la sesión"
+agenda_canvas:
+  other: "Lienzo"
+print_canvas:
+  other: "Imprimir lienzo"
+activity_view_page:
+  other: "Vista de actividad"
+activity_print_agenda:
+  other: "Imprimir agenda"
+pa_start_time:
+  other: "Hora de inicio"
+pa_reset_zero:
+  other: "00:00"
+pa_session_length:
+  other: "Duración de la sesión"
+pa_reset_times:
+  other: "Restablecer tiempos"
+pa_custom_times:
+  other: "Personalizado"
+pa_show_breakdown:
+  other: "Desglose de diapositivas/recursos"
+pa_copy_permalink:
+  other: "Copiar enlace permanente"
+pa_permalink_copied:
+  other: "¡Enlace copiado!"
+pa_print_pdf:
+  other: "Imprimir / Guardar PDF"
+pa_col_time:
+  other: "Hora"
+pa_col_activity:
+  other: "Nombre de la actividad"
+pa_col_content:
+  other: "Contenido"
+pa_col_notes:
+  other: "Notas de facilitación"
+pa_total_row:
+  other: "Total de la sesión"
+pa_slide_label:
+  other: "Diapositiva"
+pa_see_breakdown_above:
+  other: "Ver desglose de diapositivas/recursos en el Paso"
+pa_choices_label:
+  other: "Opciones de la agenda"
+pa_range_label:
+  other: "Rango"
+pa_col_activity_desc:
+  other: "Actividad y descripción"
+pa_resources_label:
+  other: "Recursos"

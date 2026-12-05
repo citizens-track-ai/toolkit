@@ -1,36 +1,21 @@
 {{ define "main" }}
 
-{{ $itemSlug := .File.TranslationBaseName }}
-{{ $allCollections := where .Site.RegularPages "Section" "content-collections" }}
-{{ $linkedCollections := slice }}
-
-{{/* Find linked collections (bidirectional) */}}
-{{ with .Params.collections }}
-  {{ range . }}
-    {{ $targetSlug := . }}
-    {{ range $allCollections }}
-      {{ if eq .File.TranslationBaseName $targetSlug }}
-        {{ $linkedCollections = $linkedCollections | append . }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
-{{ range $allCollections }}
-  {{ $coll := . }}
-  {{ with .Params.items }}
-    {{ if in . $itemSlug }}
-      {{ if not (in $linkedCollections $coll) }}
-        {{ $linkedCollections = $linkedCollections | append $coll }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-{{ end }}
+{{- $hasFormats := isset .Params "formats" -}}
+{{- $allowSlides := cond $hasFormats (in .Params.formats "slides") true -}}
+{{- $allowCards := cond $hasFormats (in .Params.formats "cards") true -}}
+{{- $allowWorksheets := cond $hasFormats (in .Params.formats "worksheets") true -}}
+{{- $allowCanvas := cond $hasFormats (in .Params.formats "canvas") false -}}
+{{- $hasAnyReveal := false -}}
+{{- range .Params.elements -}}
+  {{- if strings.TrimSpace (or .reveal "") -}}
+    {{- $hasAnyReveal = true -}}
+  {{- end -}}
+{{- end -}}
 
 <nav class="breadcrumbs">
-  <a href="{{ .Site.Home.RelPermalink }}">Home</a>
+  <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "home" | default "Home" }}</a>
   <span>/</span>
-  <a href="{{ "content/" | relLangURL }}">Content Items</a>
+  <a href="{{ "content/" | relLangURL }}">{{ i18n "content_items" | default "Content Items" }}</a>
   <span>/</span>
   <strong>{{ .Title }}</strong>
 </nav>
@@ -42,43 +27,59 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
       {{ i18n "view_page" | default "Page View" }}
     </button>
-    <button class="view-tab" data-target="content-view-cards" role="tab" id="tab-cards" aria-selected="false">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-      {{ i18n "view_cards" | default "Two-Sided Cards" }}
-    </button>
-    <a href="{{ "present/" | relLangURL }}?decks={{ .File.TranslationBaseName }}" class="view-tab view-tab-link" target="_blank" rel="noopener" title="{{ i18n "view_slides" | default "Slide Presentation ↗" }}" style="text-decoration: none;">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-      {{ i18n "view_slides" | default "Slide Presentation ↗" }}
-    </a>
+    {{ if $allowCards }}
+      <button class="view-tab" data-target="content-view-cards" role="tab" id="tab-cards" aria-selected="false">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        {{ i18n "view_cards" | default "Two-Sided Cards" }}
+      </button>
+    {{ end }}
+    {{ if $allowSlides }}
+      <a href="{{ "present/" | relLangURL }}?decks={{ .File.TranslationBaseName }}" class="view-tab view-tab-link" target="_blank" rel="noopener" title="{{ i18n "view_slides" | default "Slide Presentation ↗" }}" style="text-decoration: none;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        {{ i18n "view_slides" | default "Slide Presentation ↗" }}
+      </a>
+    {{ end }}
   </div>
 
   <div class="view-actions" id="page-actions">
+    {{ if $hasAnyReveal }}
+      <button type="button" class="action-btn" id="btn-toggle-reveal" aria-pressed="false" title="Toggle extra information">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span id="btn-toggle-reveal-text">{{ i18n "show_reveal" | default "Show Extra Info" }}</span>
+      </button>
+    {{ end }}
     <button type="button" class="action-btn" id="btn-toggle-notes" aria-pressed="true" title="Toggle facilitator notes">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
       <span id="btn-toggle-notes-text">{{ i18n "hide_notes" | default "Hide Notes" }}</span>
     </button>
-    <button type="button" class="action-btn" id="btn-print-worksheet" title="Print worksheet">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-      {{ i18n "print_worksheet" | default "Print Worksheet" }}
-    </button>
+    {{ if or $allowWorksheets $allowCanvas }}
+      {{- $printPageBtnLabel := cond (and $allowCanvas (not $allowWorksheets)) (i18n "print_canvas" | default "Print Canvas") (i18n "print_worksheet" | default "Print Worksheet") -}}
+      <button type="button" class="action-btn" id="btn-print-worksheet" title="{{ $printPageBtnLabel }}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        {{ $printPageBtnLabel }}
+      </button>
+    {{ end }}
     <button type="button" class="action-btn primary" id="btn-print-facilitator" title="Print facilitator view">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
       {{ i18n "print_facilitator" | default "Print Facilitator View" }}
     </button>
   </div>
 
-  <div class="view-actions" id="cards-actions" style="display: none;">
-    <button type="button" class="action-btn" id="btn-flip-all">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-      <span id="btn-flip-all-text">{{ i18n "flip_all" | default "Flip All Cards" }}</span>
-    </button>
-    <button type="button" class="action-btn primary" id="btn-print-cards">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-      {{ i18n "print_cards" | default "Print Cards" }}
-    </button>
-  </div>
+  {{ if $allowCards }}
+    <div class="view-actions" id="cards-actions" style="display: none;">
+      <button type="button" class="action-btn" id="btn-flip-all">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+        <span id="btn-flip-all-text">{{ i18n "flip_all" | default "Flip All Cards" }}</span>
+      </button>
+      <button type="button" class="action-btn primary" id="btn-print-cards">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        {{ i18n "print_cards" | default "Print Cards" }}
+      </button>
+    </div>
+  {{ end }}
 </div>
 
+{{ if $allowCards }}
 <!-- =========================================================================
      PRINT CARDS CONFIGURATION MODAL
      ========================================================================= -->
@@ -217,159 +218,109 @@
     </form>
   </div>
 </dialog>
+{{ end }}
 
 
 <!-- =========================================================================
-     VIEW (a): STANDARD PAGE VIEW (Quiz answers collapsed by default)
+     VIEW (a): STANDARD PAGE / HANDOUT VIEW
      ========================================================================= -->
-<div id="content-view-page" class="view-section active">
+<div id="content-view-page" class="view-section active reveal-hidden-in-worksheet{{ if $allowCanvas }} is-canvas{{ end }}">
   <article class="page-header">
     <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap;">
-      <span class="collection-badge">Content Item</span>
-      {{ with $linkedCollections }}
-        {{ range . }}
-          <a href="{{ .RelPermalink }}" class="element-pill" style="background: var(--color-surface-subtle); color: var(--color-slate); border: 1px solid var(--color-border); text-decoration: none;">
-            📁 Collection: {{ .Title }}
-          </a>
-        {{ end }}
-      {{ end }}
+      <span class="collection-badge">{{ i18n "content_item" | default "Content Item" }}</span>
+      {{ if $allowSlides }}<span class="element-pill" style="background: rgba(64, 169, 255, 0.14); color: var(--ct-color-fjord);">📽️ {{ i18n "agenda_slides" | default "Slides" }}</span>{{ end }}
+      {{ if $allowCards }}<span class="element-pill" style="background: rgba(0, 216, 180, 0.14); color: #006655;">🎴 {{ i18n "agenda_cards" | default "Cards" }}</span>{{ end }}
+      {{ if $allowWorksheets }}<span class="element-pill" style="background: #f1f5f9; color: var(--color-slate);">📄 {{ i18n "agenda_worksheet" | default "Worksheet" }}</span>{{ end }}
+      {{ if $allowCanvas }}<span class="element-pill" style="background: rgba(139, 92, 246, 0.14); color: #5b21b6;">🖼️ {{ i18n "agenda_canvas" | default "Canvas" }}</span>{{ end }}
     </div>
 
     <h1 class="page-title">{{ .Title }}</h1>
 
     {{ with .Params.facilitator_overview }}
       <div class="facilitator-box">
-        <div class="facilitator-box-label">Facilitator Overview</div>
+        <div class="facilitator-box-label">{{ i18n "facilitator_overview" | default "Facilitator Overview" }}</div>
         <div class="facilitator-box-text">{{ . | markdownify }}</div>
       </div>
     {{ end }}
   </article>
 
   {{ with .Params.elements }}
-    {{ $groups := slice }}
-    {{ $currentGroup := slice }}
-    {{ $currentType := "" }}
-    {{ range . }}
-      {{ if eq $currentType "" }}
-        {{ $currentType = .type }}
-        {{ $currentGroup = slice . }}
-      {{ else if eq .type $currentType }}
-        {{ $currentGroup = $currentGroup | append . }}
-      {{ else }}
-        {{ $groups = $groups | append (dict "type" $currentType "items" $currentGroup) }}
-        {{ $currentType = .type }}
-        {{ $currentGroup = slice . }}
-      {{ end }}
-    {{ end }}
-    {{ if gt (len $currentGroup) 0 }}
-      {{ $groups = $groups | append (dict "type" $currentType "items" $currentGroup) }}
-    {{ end }}
+    <div class="facilitator-print-header" aria-hidden="true">
+      <div class="facilitator-print-col-head">Content</div>
+      <div class="facilitator-print-col-head">{{ i18n "facilitator_notes" | default "Facilitator Notes" }} &amp; {{ i18n "source" | default "Source" }}</div>
+    </div>
 
     <div class="elements-stream">
-      {{ range $group := $groups }}
-        <div class="element-block element-{{ $group.type }}">
-          <div class="element-block-header">
-            <span class="element-pill {{ $group.type }}">
-              {{ if eq $group.type "quiz_question" }}Quiz Question{{ if gt (len $group.items) 1 }}s{{ end }}
-              {{ else if eq $group.type "statistic" }}Statistic{{ if gt (len $group.items) 1 }}s{{ end }}
-              {{ else if eq $group.type "perspective" }}Perspective{{ if gt (len $group.items) 1 }}s{{ end }}
-              {{ else if eq $group.type "information" }}Information
-              {{ else if eq $group.type "takeaways" }}Key Takeaways
-              {{ else }}{{ $group.type }}{{ end }}
-            </span>
-          </div>
+      {{ range . }}
+        {{- $el := . -}}
+        {{- $elTitle := strings.TrimSpace (or .title "") -}}
+        {{- $elContent := strings.TrimSpace (or .content .text "") -}}
+        {{- $elReveal := strings.TrimSpace (or .reveal "") -}}
+        {{- $elSource := strings.TrimSpace (or .source .citation "") -}}
+        {{- $elNotes := strings.TrimSpace (or .facilitator_notes .notes "") -}}
+        {{- $hasNotesCol := or (ne $elNotes "") (ne $elSource "") -}}
 
-          <div class="element-block-content{{ if gt (len $group.items) 1 }} element-group-flow{{ end }}">
-            {{ range $itemIdx, $element := $group.items }}
-              <div class="element-item-wrapper{{ if gt $itemIdx 0 }} element-item-separator{{ end }}{{ if $element.image }} has-image{{ end }}">
-                {{ with $element.image }}
-                  {{ $alt := or $element.image_alt $element.alt "" }}
-                  {{ $attribution := or $element.image_attribution (and (ne $element.type "perspective") $element.attribution) "" }}
-                  <figure class="element-image-figure">
-                    <img src="{{ . | relURL }}" alt="{{ $alt }}" class="element-image">
-                    {{ if or $alt $attribution }}
-                      <figcaption class="element-image-caption">
-                        {{ with $alt }}<span class="image-alt-text">{{ . }}</span>{{ end }}
-                        {{ with $attribution }}<span class="image-attribution-text">{{ if $alt }} — {{ end }}Credit: {{ . }}</span>{{ end }}
-                      </figcaption>
-                    {{ end }}
-                  </figure>
+        <article class="element-block content-element-block{{ if not $hasNotesCol }} no-facilitator-notes{{ end }}">
+          <div class="content-element-main">
+            {{ with $elTitle }}
+              <h2 class="content-element-title">{{ . }}</h2>
+            {{ end }}
+
+            {{ with .image }}
+              {{ $alt := or $el.image_alt $el.alt "" }}
+              {{ $attribution := or $el.image_attribution "" }}
+              <figure class="element-image-figure">
+                <img src="{{ . | relURL }}" alt="{{ $alt }}" class="element-image">
+                {{ if or $alt $attribution }}
+                  <figcaption class="element-image-caption">
+                    {{ with $alt }}<span class="image-alt-text">{{ . }}</span>{{ end }}
+                    {{ with $attribution }}<span class="image-attribution-text">{{ if $alt }} — {{ end }}{{ i18n "credit" | default "Credit" }}: {{ . }}</span>{{ end }}
+                  </figcaption>
                 {{ end }}
+              </figure>
+            {{ end }}
 
-                {{ if eq $element.type "quiz_question" }}
-                  <div class="quiz-question">
-                    {{ $element.question | markdownify }}
+            {{ with $elContent }}
+              <div class="content-element-body">
+                {{ . | markdownify }}
+              </div>
+            {{ end }}
+
+            {{ with $elReveal }}
+              <div class="element-reveal-block">
+                <details class="element-reveal-details">
+                  <summary>{{ i18n "reveal_heading" | default "Extra Information" }}</summary>
+                  <div class="element-reveal-body">
+                    {{ . | markdownify }}
                   </div>
-
-                  <!-- Collapsed by default per user request -->
-                  <details class="quiz-answer-details">
-                    <summary>Answer & Explanation</summary>
-                    <div class="quiz-answer-body">
-                      {{ $element.answer | markdownify }}
-                      {{ with $element.explanation }}
-                        <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid #e9d5ff; font-size: 0.9rem;">
-                          <strong>Explanation:</strong> {{ . | markdownify }}
-                        </div>
-                      {{ end }}
-                    </div>
-                  </details>
-
-                {{ else if eq $element.type "statistic" }}
-                  <div class="stat-element-wrapper">
-                    <div class="stat-element-figure">{{ $element.figure }}</div>
-                    <div class="stat-element-body">
-                      <div class="stat-element-desc">{{ $element.description }}</div>
-                      {{ with $element.explanation }}
-                        <div class="stat-element-explanation">{{ . | markdownify }}</div>
-                      {{ end }}
-                    </div>
-                  </div>
-
-                {{ else if eq $element.type "perspective" }}
-                  <div class="perspective-quote-box">
-                    <blockquote class="perspective-quote-text">
-                      {{ $element.quote | markdownify }}
-                    </blockquote>
-                    {{ with $element.attribution }}
-                      <div class="perspective-author">— {{ . }}</div>
-                    {{ end }}
-                  </div>
-
-                {{ else if eq $element.type "information" }}
-                  <div class="information-content-flow" style="font-size: 1.05rem; color: var(--color-dark); line-height: 1.6;">
-                    {{ $element.text | markdownify }}
-                  </div>
-
-                {{ else if eq $element.type "takeaways" }}
-                  <div class="takeaways-box">
-                    <div style="font-weight: 700; color: var(--ct-color-deep-redwood); margin-bottom: 0.5rem; font-size: 0.9rem; text-transform: uppercase;">
-                      Key Takeaways
-                    </div>
-                    <div>{{ $element.text | markdownify }}</div>
-                  </div>
-                {{ end }}
-
-                {{ with $element.citation }}
-                  <div class="citation-line">
-                    Source / Citation: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a>
-                  </div>
-                {{ end }}
-
-                {{ with $element.notes }}
-                  <div class="element-notes-box">
-                    <div class="element-notes-label">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                      Facilitator Note
-                    </div>
-                    <div class="element-notes-content">
-                      {{ . | markdownify }}
-                    </div>
-                  </div>
-                {{ end }}
+                </details>
               </div>
             {{ end }}
           </div>
-        </div>
+
+          <aside class="content-element-notes-col">
+            {{ with $elNotes }}
+              <div class="element-notes-box">
+                <div class="element-notes-label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                  {{ i18n "facilitator_notes" | default "Facilitator Notes" }}
+                </div>
+                <div class="element-notes-content">
+                  {{ . | markdownify }}
+                </div>
+              </div>
+            {{ end }}
+
+            {{ with $elSource }}
+              <div class="element-source-block">
+                <div class="element-source-label">{{ i18n "source" | default "Source" }}</div>
+                <div class="element-source-content">
+                  {{ . | markdownify }}
+                </div>
+              </div>
+            {{ end }}
+          </aside>
+        </article>
       {{ end }}
     </div>
   {{ end }}
@@ -378,7 +329,7 @@
     <div class="guidance-box">
       <div class="guidance-header">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-        Adaptation & Localisation Guidance
+        {{ i18n "adaptation_guidance" | default "Adaptation & Localisation Guidance" }}
       </div>
       <div class="guidance-content">
         {{ . | markdownify }}
@@ -387,6 +338,7 @@
   {{ end }}
 </div>
 
+{{ if $allowCards }}
 <!-- =========================================================================
      VIEW (c): TWO-SIDED CARDS (Interactive 3D Flip & Print-Ready)
      ========================================================================= -->
@@ -394,21 +346,22 @@
   <div class="cards-intro-bar">
     <div class="cards-intro-text">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-      <span>Click any card (or press Space/Enter) to flip between <strong>Front (Question/Prompt)</strong> and <strong>Back (Answer/Details)</strong>.</span>
+      <span>{{ i18n "cards_intro_hint" | default "Click any card (or press Space/Enter) to flip between Front and Back." }}</span>
     </div>
     <div style="font-size: 0.8rem; color: var(--color-muted); font-style: italic;">
-      Ready for printing onto cardstock for physical workshops.
+      {{ i18n "cards_intro_ready" | default "Ready for printing onto cardstock for physical workshops." }}
     </div>
   </div>
 
   {{ with .Params.elements }}
     <div class="cards-grid">
       {{ range $idx, $element := . }}
-        {{ partial "components/card.html" (dict "element" $element "index" $idx "pageContext" $) }}
+        {{ partial "components/card.html" (dict "element" $element "index" $idx "pageContext" $ "isCanvas" $allowCanvas) }}
       {{ end }}
     </div>
   {{ end }}
 </div>
+{{ end }}
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -419,6 +372,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const cardsActions = document.getElementById('cards-actions');
 
   function switchView(targetId) {
+    const targetSection = document.getElementById(targetId);
+    if (!targetSection) return;
+
     viewTabs.forEach(tab => {
       const isTarget = tab.dataset.target === targetId;
       tab.classList.toggle('active', isTarget);
@@ -449,16 +405,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // URL hash routing
   const initialHash = window.location.hash.toLowerCase();
-  if (initialHash === '#cards') {
+  if (initialHash === '#cards' && document.getElementById('content-view-cards')) {
     switchView('content-view-cards');
-  } else if (initialHash === '#slides' || initialHash === '#presentation') {
+  }{{ if $allowSlides }} else if (initialHash === '#slides' || initialHash === '#presentation') {
     window.location.href = '{{ "present/" | relLangURL }}?decks={{ .File.TranslationBaseName }}';
-  }
+  }{{ end }}
 
   // =========================================================================
-  // PAGE VIEW: NOTES TOGGLE & PRINT OPTIONS
+  // PAGE VIEW: REVEAL TOGGLE, NOTES TOGGLE & PRINT OPTIONS
   // =========================================================================
   const contentViewPage = document.getElementById('content-view-page');
+  const btnToggleReveal = document.getElementById('btn-toggle-reveal');
+  const btnToggleRevealText = document.getElementById('btn-toggle-reveal-text');
+  const revealDetails = document.querySelectorAll('.element-reveal-details');
+  let revealVisible = false;
+
+  if (btnToggleReveal) {
+    btnToggleReveal.addEventListener('click', () => {
+      revealVisible = !revealVisible;
+      btnToggleReveal.setAttribute('aria-pressed', revealVisible.toString());
+      if (btnToggleRevealText) {
+        btnToggleRevealText.textContent = revealVisible
+          ? '{{ i18n "hide_reveal" | default "Hide Extra Info" }}'
+          : '{{ i18n "show_reveal" | default "Show Extra Info" }}';
+      }
+      if (contentViewPage) {
+        contentViewPage.classList.toggle('reveal-hidden-in-worksheet', !revealVisible);
+      }
+      revealDetails.forEach(d => {
+        d.open = revealVisible;
+      });
+    });
+  }
+
   const btnToggleNotes = document.getElementById('btn-toggle-notes');
   const btnToggleNotesText = document.getElementById('btn-toggle-notes-text');
 
@@ -487,8 +466,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const btnPrintWorksheet = document.getElementById('btn-print-worksheet');
   const btnPrintFacilitator = document.getElementById('btn-print-facilitator');
+  let savedRevealStates = null;
 
   function triggerPagePrint(mode) {
+    savedRevealStates = Array.from(revealDetails).map(d => d.open);
+    if (mode === 'facilitator' || (mode === 'worksheet' && revealVisible)) {
+      revealDetails.forEach(d => { d.open = true; });
+    }
     document.body.dataset.pagePrintMode = mode;
     setTimeout(() => {
       window.print();
@@ -509,6 +493,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('afterprint', () => {
     delete document.body.dataset.pagePrintMode;
+    if (Array.isArray(savedRevealStates)) {
+      revealDetails.forEach((d, idx) => {
+        if (idx < savedRevealStates.length) d.open = savedRevealStates[idx];
+      });
+      savedRevealStates = null;
+    }
   });
 
   // =========================================================================
@@ -867,6 +857,34 @@ document.addEventListener('DOMContentLoaded', () => {
         prepareAndPrintCards(style, perSheet, paperSize, flipBinding);
       }
     });
+  }
+
+  // Direct print query string hooks (?print=worksheet or ?print=cards)
+  const urlParams = new URLSearchParams(window.location.search);
+  const printParam = (urlParams.get('print') || '').toLowerCase();
+  function stripPrintParam() {
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete('print');
+    if (history.replaceState) {
+      history.replaceState(null, null, cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+    }
+  }
+  if (printParam === 'worksheet' && btnPrintWorksheet) {
+    stripPrintParam();
+    setTimeout(() => triggerPagePrint('worksheet'), 250);
+  } else if (printParam === 'cards' && document.getElementById('content-view-cards')) {
+    switchView('content-view-cards');
+    stripPrintParam();
+    setTimeout(() => {
+      if (printModal && typeof printModal.showModal === 'function') {
+        updatePrintSummary();
+        printModal.showModal();
+        const firstFocusable = printModal.querySelector('input, button');
+        if (firstFocusable) firstFocusable.focus();
+      } else if (btnPrintCards) {
+        btnPrintCards.click();
+      }
+    }, 200);
   }
 });
 </script>

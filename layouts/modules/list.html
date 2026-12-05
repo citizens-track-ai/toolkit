@@ -10,209 +10,235 @@
 {{ $allModules := where .Site.RegularPages "Section" "modules" }}
 
 {{ if gt (len $allModules) 0 }}
-  {{/* Sort modules: Updated/Complete (rank 1), Pilot (rank 2), Draft (rank 3), Planned (rank 4), then by order_weight */}}
-  {{ $modulesWithSort := slice }}
-  {{ range $allModules }}
-    {{ $st := .Params.status | default "Planned" }}
-    {{ $statusRank := 5 }}
-    {{ if or (eq $st "Updated") (eq $st "Complete") }}
-      {{ $statusRank = 1 }}
-    {{ else if eq $st "Pilot" }}
-      {{ $statusRank = 2 }}
-    {{ else if eq $st "Draft" }}
-      {{ $statusRank = 3 }}
-    {{ else if eq $st "Planned" }}
-      {{ $statusRank = 4 }}
-    {{ end }}
+{{/* Sort modules: Updated/Complete (rank 1), Pilot (rank 2), Draft (rank 3), Planned (rank 4), then by order_weight
+*/}}
+{{ $modulesWithSort := slice }}
+{{ range $allModules }}
+{{ $st := .Params.status | default "Planned" }}
+{{ $statusRank := 5 }}
+{{ if or (eq $st "Updated") (eq $st "Complete") }}
+{{ $statusRank = 1 }}
+{{ else if eq $st "Pilot" }}
+{{ $statusRank = 2 }}
+{{ else if eq $st "Draft" }}
+{{ $statusRank = 3 }}
+{{ else if eq $st "Planned" }}
+{{ $statusRank = 4 }}
+{{ end }}
 
-    {{ $weight := int (.Params.order_weight | default 50) }}
-    {{ $sortKey := printf "%d-%06d-%s" $statusRank $weight .Title }}
-    {{ $modulesWithSort = $modulesWithSort | append (dict "page" . "sort_key" $sortKey) }}
+{{ $weight := int (.Params.order_weight | default 50) }}
+{{ $sortKey := printf "%d-%06d-%s" $statusRank $weight .Title }}
+{{ $modulesWithSort = $modulesWithSort | append (dict "page" . "sort_key" $sortKey) }}
+{{ end }}
+
+{{ $sortedModules := sort $modulesWithSort "sort_key" "asc" }}
+
+<div class="module-cards-list">
+  {{ range $sortedModules }}
+  {{ $p := .page }}
+
+  {{ $welcomeCount := 0 }}
+  {{ range ($p.Params.welcome_activities | default (slice)) }}
+  {{ if eq (index . "type") "choice" }}
+  {{ $welcomeCount = add $welcomeCount (len (index . "activities" | default (slice))) }}
+  {{ else if (index . "activity") }}
+  {{ $welcomeCount = add $welcomeCount 1 }}
+  {{ end }}
   {{ end }}
 
-  {{ $sortedModules := sort $modulesWithSort "sort_key" "asc" }}
+  {{ $learningCount := 0 }}
+  {{ range ($p.Params.learning_activities | default (slice)) }}
+  {{ if eq (index . "type") "choice" }}
+  {{ $learningCount = add $learningCount (len (index . "activities" | default (slice))) }}
+  {{ else if (index . "activity") }}
+  {{ $learningCount = add $learningCount 1 }}
+  {{ end }}
+  {{ end }}
 
-  <div class="module-cards-list">
-    {{ range $sortedModules }}
-      {{ $p := .page }}
+  {{ $discussionCount := 0 }}
+  {{ range ($p.Params.discussion_activities | default (slice)) }}
+  {{ if eq (index . "type") "choice" }}
+  {{ $discussionCount = add $discussionCount (len (index . "activities" | default (slice))) }}
+  {{ else if (index . "activity") }}
+  {{ $discussionCount = add $discussionCount 1 }}
+  {{ end }}
+  {{ end }}
 
-      {{ $welcomeRaw := $p.Params.welcome | default "" }}
-      {{ $welcomeActs := findRE `(?i)\{\{<\s*activity\b` $welcomeRaw }}
-      {{ $welcomeCount := len $welcomeActs }}
+  {{ $actionCount := 0 }}
+  {{ range ($p.Params.action_activities | default (slice)) }}
+  {{ if eq (index . "type") "choice" }}
+  {{ $actionCount = add $actionCount (len (index . "activities" | default (slice))) }}
+  {{ else if (index . "activity") }}
+  {{ $actionCount = add $actionCount 1 }}
+  {{ end }}
+  {{ end }}
 
-      {{ $learningRaw := $p.Params.learning | default "" }}
-      {{ $learningActs := findRE `(?i)\{\{<\s*activity\b` $learningRaw }}
-      {{ $learningCount := len $learningActs }}
+  {{ $totalActs := add (add $welcomeCount $learningCount) (add $discussionCount $actionCount) }}
+  {{ $isPlanned := eq $p.Params.status "Planned" }}
 
-      {{ $discussionRaw := $p.Params.discussion | default "" }}
-      {{ $discussionActs := findRE `(?i)\{\{<\s*activity\b` $discussionRaw }}
-      {{ $discussionCount := len $discussionActs }}
+  <article class="module-card-full{{ if $isPlanned }} module-card-planned{{ end }}">
+    <!-- Top Metadata Row -->
+    <div class="module-card-topbar">
+      <div class="module-card-badges">
+        <span class="element-pill module-pill">Module</span>
 
-      {{ $actionRaw := $p.Params.action | default "" }}
-      {{ $actionActs := findRE `(?i)\{\{<\s*activity\b` $actionRaw }}
-      {{ $actionCount := len $actionActs }}
-
-      {{ $totalActs := add (add $welcomeCount $learningCount) (add $discussionCount $actionCount) }}
-      {{ $isPlanned := eq $p.Params.status "Planned" }}
-
-      <article class="module-card-full{{ if $isPlanned }} module-card-planned{{ end }}">
-        <!-- Top Metadata Row -->
-        <div class="module-card-topbar">
-          <div class="module-card-badges">
-            <span class="element-pill module-pill">Module</span>
-            
-            {{ with $p.Params.status }}
-              <span class="module-status-badge status-{{ . | urlize }}">
-                {{ . }}
-              </span>
-            {{ end }}
-
-            {{ with $p.Params.status_notes }}
-              <span class="module-status-notes">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <span>{{ . }}</span>
-              </span>
-            {{ end }}
-          </div>
-
-          {{ if not $isPlanned }}
-            <div class="module-card-quick-meta">
-              <span class="module-section-count">4 Process Stages</span>
-            </div>
-          {{ end }}
-        </div>
-
-        <!-- Main Content Area -->
-        <div class="module-card-body">
-          <h2 class="module-card-title">
-            <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
-          </h2>
-
-          {{ with $p.Params.description }}
-            <p class="module-card-description">
-              {{ . | plainify }}
-            </p>
-          {{ end }}
-        </div>
-
-        <!-- Stages & Activities Hint Strip (Hidden for Planned modules) -->
-        {{ if not $isPlanned }}
-          <div class="module-stages-container">
-            <div class="module-stages-header">
-              <span>Process Stages &amp; Activity Availability</span>
-              <span class="module-stages-total">
-                {{ if gt $totalActs 0 }}
-                  <strong>{{ $totalActs }}</strong> {{ if eq $totalActs 1 }}activity{{ else }}activities{{ end }} ready
-                {{ else }}
-                  <span class="text-muted">Activities in development</span>
-                {{ end }}
-              </span>
-            </div>
-
-            <div class="module-stages-grid">
-              <!-- Stage 1: Welcome -->
-              <div class="stage-box {{ if gt $welcomeCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
-                <div class="stage-box-title">
-                  <span class="stage-icon">👋</span>
-                  <span class="stage-name">1. Welcome</span>
-                </div>
-                <div class="stage-box-count">
-                  {{ if gt $welcomeCount 0 }}
-                    <span class="count-num">{{ $welcomeCount }}</span> {{ if eq $welcomeCount 1 }}activity{{ else }}activities{{ end }}
-                  {{ else }}
-                    <span class="count-num">0</span> activities
-                  {{ end }}
-                </div>
-              </div>
-
-              <!-- Stage 2: Learning -->
-              <div class="stage-box {{ if gt $learningCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
-                <div class="stage-box-title">
-                  <span class="stage-icon">💡</span>
-                  <span class="stage-name">2. Learning</span>
-                </div>
-                <div class="stage-box-count">
-                  {{ if gt $learningCount 0 }}
-                    <span class="count-num">{{ $learningCount }}</span> {{ if eq $learningCount 1 }}activity{{ else }}activities{{ end }}
-                  {{ else }}
-                    <span class="count-num">0</span> activities
-                  {{ end }}
-                </div>
-              </div>
-
-              <!-- Stage 3: Discussion -->
-              <div class="stage-box {{ if gt $discussionCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
-                <div class="stage-box-title">
-                  <span class="stage-icon">💬</span>
-                  <span class="stage-name">3. Discussion</span>
-                </div>
-                <div class="stage-box-count">
-                  {{ if gt $discussionCount 0 }}
-                    <span class="count-num">{{ $discussionCount }}</span> {{ if eq $discussionCount 1 }}activity{{ else }}activities{{ end }}
-                  {{ else }}
-                    <span class="count-num">0</span> activities
-                  {{ end }}
-                </div>
-              </div>
-
-              <!-- Stage 4: Action -->
-              <div class="stage-box {{ if gt $actionCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
-                <div class="stage-box-title">
-                  <span class="stage-icon">⚡</span>
-                  <span class="stage-name">4. Action</span>
-                </div>
-                <div class="stage-box-count">
-                  {{ if gt $actionCount 0 }}
-                    <span class="count-num">{{ $actionCount }}</span> {{ if eq $actionCount 1 }}activity{{ else }}activities{{ end }}
-                  {{ else }}
-                    <span class="count-num">0</span> activities
-                  {{ end }}
-                </div>
-              </div>
-            </div>
-          </div>
+        {{ with $p.Params.status }}
+        <span class="module-status-badge status-{{ . | urlize }}">
+          {{ . }}
+        </span>
         {{ end }}
 
-        <!-- Footer / Action Row -->
-        <div class="module-card-footer">
-          <div class="module-card-footer-meta">
-            {{ if eq $p.Params.status "Planned" }}
-              <span class="module-readiness-hint hint-planned">
-                📌 Module syllabus planned — activities and materials being authored
-              </span>
-            {{ else if eq $p.Params.status "Draft" }}
-              <span class="module-readiness-hint hint-draft">
-                📝 Draft module — ready for review and community testing
-              </span>
-            {{ else if eq $p.Params.status "Pilot" }}
-              <span class="module-readiness-hint hint-pilot">
-                🧪 Active pilot module — in live classroom and assembly trials
-              </span>
-            {{ else if eq $p.Params.status "Complete" }}
-              <span class="module-readiness-hint hint-complete">
-                ✅ Complete module — fully facilitated with activities and guides
-              </span>
-            {{ else if eq $p.Params.status "Updated" }}
-              <span class="module-readiness-hint hint-updated">
-                🔄 Recently updated with new activities and guidance
-              </span>
+        {{ with $p.Params.status_notes }}
+        <span class="module-status-notes">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>{{ . }}</span>
+        </span>
+        {{ end }}
+      </div>
+
+      {{ if not $isPlanned }}
+      <div class="module-card-quick-meta">
+        <span class="module-section-count">4 Process Stages</span>
+      </div>
+      {{ end }}
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="module-card-body">
+      <h2 class="module-card-title">
+        <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+      </h2>
+
+      {{ with $p.Params.description }}
+      <p class="module-card-description">
+        {{ . | plainify }}
+      </p>
+      {{ end }}
+    </div>
+
+    <!-- Stages & Activities Hint Strip (Hidden for Planned modules) -->
+    {{ if not $isPlanned }}
+    <div class="module-stages-container">
+      <div class="module-stages-header">
+        <span>Process Stages &amp; Activity Availability</span>
+        <span class="module-stages-total">
+          {{ if gt $totalActs 0 }}
+          <strong>{{ $totalActs }}</strong> {{ if eq $totalActs 1 }}activity{{ else }}activities{{ end }} ready
+          {{ else }}
+          <span class="text-muted">Activities in development</span>
+          {{ end }}
+        </span>
+      </div>
+
+      <div class="module-stages-grid">
+        <!-- Stage 1: Welcome -->
+        <div class="stage-box {{ if gt $welcomeCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
+          <div class="stage-box-title">
+            <span class="stage-icon">👋</span>
+            <span class="stage-name">1. Welcome</span>
+          </div>
+          <div class="stage-box-count">
+            {{ if gt $welcomeCount 0 }}
+            <span class="count-num">{{ $welcomeCount }}</span> {{ if eq $welcomeCount 1 }}activity{{ else }}activities{{
+            end }}
+            {{ else }}
+            <span class="count-num">0</span> activities
             {{ end }}
           </div>
-
-          <a href="{{ $p.RelPermalink }}" class="action-btn module-card-btn">
-            Explore Module &rarr;
-          </a>
         </div>
-      </article>
+
+        <!-- Stage 2: Learning -->
+        <div class="stage-box {{ if gt $learningCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
+          <div class="stage-box-title">
+            <span class="stage-icon">💡</span>
+            <span class="stage-name">2. Learning</span>
+          </div>
+          <div class="stage-box-count">
+            {{ if gt $learningCount 0 }}
+            <span class="count-num">{{ $learningCount }}</span> {{ if eq $learningCount 1 }}activity{{ else
+            }}activities{{ end }}
+            {{ else }}
+            <span class="count-num">0</span> activities
+            {{ end }}
+          </div>
+        </div>
+
+        <!-- Stage 3: Discussion -->
+        <div class="stage-box {{ if gt $discussionCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
+          <div class="stage-box-title">
+            <span class="stage-icon">💬</span>
+            <span class="stage-name">3. Discussion</span>
+          </div>
+          <div class="stage-box-count">
+            {{ if gt $discussionCount 0 }}
+            <span class="count-num">{{ $discussionCount }}</span> {{ if eq $discussionCount 1 }}activity{{ else
+            }}activities{{ end }}
+            {{ else }}
+            <span class="count-num">0</span> activities
+            {{ end }}
+          </div>
+        </div>
+
+        <!-- Stage 4: Action -->
+        <div class="stage-box {{ if gt $actionCount 0 }}has-activities{{ else }}empty-activities{{ end }}">
+          <div class="stage-box-title">
+            <span class="stage-icon">⚡</span>
+            <span class="stage-name">4. Action</span>
+          </div>
+          <div class="stage-box-count">
+            {{ if gt $actionCount 0 }}
+            <span class="count-num">{{ $actionCount }}</span> {{ if eq $actionCount 1 }}activity{{ else }}activities{{
+            end }}
+            {{ else }}
+            <span class="count-num">0</span> activities
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
     {{ end }}
-  </div>
+
+    <!-- Footer / Action Row -->
+    <div class="module-card-footer">
+      <div class="module-card-footer-meta">
+        {{ if eq $p.Params.status "Planned" }}
+        <span class="module-readiness-hint hint-planned">
+          📌 Module syllabus planned — activities and materials being authored
+        </span>
+        {{ else if eq $p.Params.status "Draft" }}
+        <span class="module-readiness-hint hint-draft">
+          📝 Draft module — ready for review and community testing
+        </span>
+        {{ else if eq $p.Params.status "Pilot" }}
+        <span class="module-readiness-hint hint-pilot">
+          🧪 Active pilot module — in live classroom and assembly trials
+        </span>
+        {{ else if eq $p.Params.status "Complete" }}
+        <span class="module-readiness-hint hint-complete">
+          ✅ Complete module — fully facilitated with activities and guides
+        </span>
+        {{ else if eq $p.Params.status "Updated" }}
+        <span class="module-readiness-hint hint-updated">
+          🔄 Recently updated with new activities and guidance
+        </span>
+        {{ end }}
+      </div>
+
+      <a href="{{ $p.RelPermalink }}" class="action-btn module-card-btn">
+        Explore Module &rarr;
+      </a>
+    </div>
+  </article>
+  {{ end }}
+</div>
 {{ else }}
-  <div style="text-align: center; padding: 4rem 1rem; color: var(--color-muted);">
-    <p>No modules published yet in this language.</p>
-  </div>
+<div style="text-align: center; padding: 4rem 1rem; color: var(--color-muted);">
+  <p>No modules published yet in this language.</p>
+</div>
 {{ end }}
 
 {{ end }}

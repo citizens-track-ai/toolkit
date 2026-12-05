@@ -60,7 +60,7 @@ pillars:
         url: "activities/"
       - title: "Aprendizaje"
         text: "Tarjetas interactivas, diapositivas y contenidos"
-        url: "content-collections/"
+        url: "content/"
       - title: "Oportunidades"
         text: "Consultas activas e iniciativas para canalizar resultados"
         url: "opportunities/"

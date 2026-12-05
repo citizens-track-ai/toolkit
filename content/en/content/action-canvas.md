@@ -1,8 +1,9 @@
 ---
 title: Control Canvas - Who shapes AI?
 draft: false
-collections:
-  - action
+formats:
+  - slides
+  - worksheets
 facilitator_overview: |-
   The canvas template can be adapted to reflect the focus and context of your assembly. 
 
@@ -15,22 +16,16 @@ facilitator_overview: |-
 
   If you have included a cycle or process at the centre of your map, you can also use this to discuss who has influence on particular stages of AI development and deployment.
 elements:
-  - type: information
+  - title: Stakeholder Canvas
+    content: ''
+    reveal: ''
     image: /images/stakeholder-canvas.svg
     image_alt: Stakeholder canvas showing different groups that have an influence on AI.
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: '## Stakeholder Canvas'
-  - type: information
-    image: ''
-    image_alt: ''
-    image_attribution: ''
-    citation: ''
-    notes: Identify examples of firms in your country or context that integrate AI. A very large scale example might be Microsoft, who have made choices about how AI is integrated into tools like Office 365. A more local example could be a retail or utility firm who have replaced call centres with chat bots.
-    text: |-
-      # Technology cluster
-
+    source: ''
+    facilitator_notes: ''
+  - title: Technology cluster
+    content: |-
       * **'Frontier' AI firms** like Anthropic, OpenAI, Google and Meta build and deploy AI models used in many products and services.
 
       * There are also a growing number of 'open source' or 'sovereign' AI models, built by governments, research institutions and public AI collaborations.  
@@ -38,15 +33,14 @@ elements:
       * **Large companies** may build AI into their products or services, or provide AI services to the public sector. 
 
       * **Local firms** may have choices over what AI tools they use, how much they use it, and how they respond to potential harms.
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      ## Government and Public Sector
-
+    source: ''
+    facilitator_notes: Identify examples of firms in your country or context that integrate AI. A very large scale example might be Microsoft, who have made choices about how AI is integrated into tools like Office 365. A more local example could be a retail or utility firm who have replaced call centres with chat bots.
+  - title: Government and Public Sector
+    content: |-
       * **Global and regional institutions** like the United Nations, European Union or African Union can play a role in regulation of AI. 
         * The global governance of AI is still evolving and is mainly based on coordinating **voluntary committments**
           * The UN Global Dialogue on AI Governance (2026 and 2027) brings together all countries of the world to discuss AI issues.
@@ -55,15 +49,14 @@ elements:
       * **National governments** can set strategies, rules and regulations for AI. 
 
       * **Local governments** make choices about how they use AI in service delivery, or how they promote access to and use of AI.
-  - type: information
+    reveal: ''
     image: ''
     image_alt: ''
     image_attribution: ''
-    citation: ''
-    notes: ''
-    text: |-
-      ## Public sphere
-
+    source: ''
+    facilitator_notes: ''
+  - title: Public sphere
+    content: |-
       * **Leaders** speak on behalf of their constituencies and have influence.
           * Political representatives (diplomats, Ministers etc.) speak on behalf of their countries in international negotiations.
           * Media figures can influence public debate.
@@ -72,5 +65,11 @@ elements:
           * Community organisations and trade unions provide services and speak on behalf of their members. 
           * Faith groups can support their members to engage with a changing world.
       * **Individuals and communities** make chocies about how to use, refuse and respond to AI.
+    reveal: ''
+    image: ''
+    image_alt: ''
+    image_attribution: ''
+    source: ''
+    facilitator_notes: ''
 adaptation_guidance: The canvas and slides should be updated to include locally appropriate examples of each category. For example, to mention specific Frontier AI Firms, or kinds of association that participants are most likely to be aware of.
 ---

@@ -14,19 +14,27 @@ duration:
   min: 75
   max: 150
 files: []
+purpose: |-
+  Scanarix AI Agora is a serious game on AI, media and information literacy and democratic deliberation. Players first investigate today's information arena, then deliberate as citizens on how AI should be governed. The activity should:
+
+  \- give everyone the same knowledge and vocabulary about AI, whatever they knew before, so the group can deliberate as equals;
+
+  \- practice concrete skills: telling claims from evidence, spotting AI-generated text and images and AI "hallucinations", noticing who gains from a message, and knowing when you have the right to be told that AI is involved;
+
+  \- turn those skills into shared civic questions: rights, responsibility, participation and action;
+
+  \- produce recommendations for educators, developers and policymakers, and record where the group still disagrees.
+preparation: |-
+  1\. Print the board, the cards and one Group Record per group (last page of the Rules & facilitator guide). Activity and Agora Cards are double-sided; all cards are 15 × 10 cm. 
+
+  2\. Get one token per player or team, a die, and up to 3 small tokens or coins per player for the "Who should fix it?" map.
+
+   3\. Read the Rules & facilitator guide and the answer key.
+
+   4\. Choose the full game or the short version. 
+
+  5\. Set up: put the board in the middle, shuffle the Activity Cards into a pile, sort the Key Cards by number, shuffle the Hint Cards into one pile, place the Tool and Lens Cards next to the board, and keep the Agora Cards aside for Part 3.
 ---
-
-## Purpose
-
-Scanarix AI Agora is a serious game on AI, media and information literacy and democratic deliberation. Players first investigate today's information arena, then deliberate as citizens on how AI should be governed. The activity should:
-
-\- give everyone the same knowledge and vocabulary about AI, whatever they knew before, so the group can deliberate as equals;
-
-\- practice concrete skills: telling claims from evidence, spotting AI-generated text and images and AI "hallucinations", noticing who gains from a message, and knowing when you have the right to be told that AI is involved;
-
-\- turn those skills into shared civic questions: rights, responsibility, participation and action;
-
-\- produce recommendations for educators, developers and policymakers, and record where the group still disagrees.
 
 ## Prerequisites
 
@@ -36,18 +44,6 @@ Scanarix AI Agora is a serious game on AI, media and information literacy and de
 
 - A facilitator is optional. Without one, a player acts as host: they keep time, read out the steps, reveal the answer key and look after the Group Record.
 - Room: a table large enough for the 50 × 50 cm board (an A4 board is also included), and space for groups of 4–6 to sit together in Part 3.
-
-## Preparation
-
-1\. Print the board, the cards and one Group Record per group (last page of the Rules & facilitator guide). Activity and Agora Cards are double-sided; all cards are 15 × 10 cm. 
-
-2\. Get one token per player or team, a die, and up to 3 small tokens or coins per player for the "Who should fix it?" map.
-
- 3\. Read the Rules & facilitator guide and the answer key.
-
- 4\. Choose the full game or the short version. 
-
-5\. Set up: put the board in the middle, shuffle the Activity Cards into a pile, sort the Key Cards by number, shuffle the Hint Cards into one pile, place the Tool and Lens Cards next to the board, and keep the Agora Cards aside for Part 3.
 
 ## Process & Steps
 

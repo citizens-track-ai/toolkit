@@ -1,6 +1,6 @@
 {{ $isRegister := or (eq .RelPermalink ("/register/" | relLangURL)) (eq .RelPermalink ("/handbook/register/" | relLangURL)) (eq .RelPermalink ("/pages/register/" | relLangURL)) (eq .Params.group "register") }}
 {{ $isGuidance := and (not $isRegister) (or (eq .Section "handbook") (eq .Section "pages") (eq .Params.group "guidance")) }}
-{{ $isResources := or (eq .Section "modules") (eq .Section "activities") (eq .Section "content-collections") (eq .Section "content") (eq .Section "opportunities") }}
+{{ $isResources := or (eq .Section "modules") (eq .Section "activities") (eq .Section "content") (eq .Section "opportunities") }}
 {{ $isAbout := or (eq .Section "about") (eq .Section "contributors") (eq .RelPermalink ("/about/" | relLangURL)) (eq .RelPermalink "/about/") (and .File (eq .File.BaseFileName "about")) }}
 
 <header class="site-header">
@@ -116,8 +116,8 @@
           Activities
         </a>
         <span class="sub-nav-pipe" aria-hidden="true">|</span>
-        <a href="{{ partial "nav-url.html" (dict "path" "content-collections" "page" .) }}" 
-           class="sub-nav-link{{ if or (eq .Section "content-collections") (eq .Section "content") }} active{{ end }}">
+        <a href="{{ partial "nav-url.html" (dict "path" "content" "page" .) }}" 
+           class="sub-nav-link{{ if eq .Section "content" }} active{{ end }}">
           Learning
         </a>
         <span class="sub-nav-pipe" aria-hidden="true">|</span>

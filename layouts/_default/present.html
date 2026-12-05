@@ -447,25 +447,6 @@
       flex-wrap: wrap;
     }
 
-    .slide-tag {
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(64, 169, 255, 0.2);
-      color: var(--brand-cerulean);
-      border: 1px solid rgba(64, 169, 255, 0.35);
-      display: inline-block;
-    }
-
-    .slide-tag.quiz { background: rgba(255, 196, 64, 0.2); color: var(--brand-goldenrod); border-color: rgba(255, 196, 64, 0.4); }
-    .slide-tag.answer { background: rgba(0, 216, 180, 0.2); color: var(--brand-reef-teal); border-color: rgba(0, 216, 180, 0.4); }
-    .slide-tag.stat { background: rgba(255, 95, 111, 0.2); color: var(--brand-coral); border-color: rgba(255, 95, 111, 0.4); }
-    .slide-tag.perspective { background: rgba(64, 169, 255, 0.2); color: var(--brand-cerulean); border-color: rgba(64, 169, 255, 0.4); }
-    .slide-tag.takeaways { background: rgba(124, 0, 24, 0.35); color: #ffb8c5; border-color: rgba(255, 95, 111, 0.45); }
-
     .slide-deck-breadcrumb {
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -561,43 +542,72 @@
       padding: 0 0.25rem;
     }
 
-    /* Key Statistic Display */
-    .stat-hero-number {
-      font-size: calc(5.5rem * var(--slide-font-scale, 1));
-      font-weight: 800;
-      line-height: 1;
-      color: var(--brand-coral);
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.02em;
+    /* Full-width Canvas Layout on Slide */
+    .slide-canvas-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
     }
 
-    /* Perspective Quote */
-    .perspective-quote-wrap {
-      border-left: 6px solid var(--brand-reef-teal);
-      padding-left: 2rem;
-      margin: 1.5rem 0;
+    .slide-canvas-title {
+      font-size: calc(2.35rem * var(--slide-font-scale, 1));
+      margin-bottom: 0;
     }
 
-    .perspective-quote-text {
-      font-size: calc(2.2rem * var(--slide-font-scale, 1));
-      line-height: 1.4;
-      font-style: italic;
+    .slide-canvas-media-wrap {
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      box-sizing: border-box;
+    }
+
+    .slide-canvas-img {
+      width: 100%;
+      max-height: 680px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .slide-canvas-layout.has-below-content .slide-canvas-img {
+      max-height: 500px;
+    }
+
+    .slide-canvas-media-wrap .slide-media-caption {
+      color: #475569;
+    }
+
+    .slide-canvas-below {
+      width: 100%;
+    }
+
+    /* Click-to-Reveal Box on Slide */
+    .slide-reveal-box {
+      background: rgba(0, 216, 180, 0.08);
+      border-left: 5px solid var(--brand-reef-teal);
+      border-radius: 0 10px 10px 0;
+      padding: 1.25rem 1.75rem;
+      margin-top: 1.75rem;
+      font-size: calc(1.5rem * var(--slide-font-scale, 1));
+      line-height: 1.5;
       color: #f1f5f9;
-      margin: 0 0 1rem 0;
+      max-width: 1400px;
     }
 
-    .perspective-attribution {
-      font-size: calc(1.3rem * var(--slide-font-scale, 1));
-      font-weight: 700;
-      color: var(--brand-reef-teal);
+    .slide-reveal-box p:last-child {
+      margin-bottom: 0;
     }
 
-    /* Citation Footer */
-    .slide-citation {
-      margin-top: 2rem;
-      font-size: 0.9rem;
-      color: #64748b;
-      font-style: italic;
+    .slide-reveal-box a {
+      color: var(--brand-cerulean);
+      text-decoration: underline;
     }
 
     /* Chapter Title Slide */
@@ -1168,6 +1178,7 @@
     let allAvailableDecks = [];
     let selectedDeckSlugs = [];
     let presentationMode = '2d'; // '2d' or 'linear'
+    let customDeckTitle = '';
     let revealDeck = null;
     let modalTriggerElement = null;
 
@@ -1218,6 +1229,7 @@
       const url = new URL(window.location.href);
       const decksParam = url.searchParams.get('decks') || url.searchParams.get('items');
       const modeParam = url.searchParams.get('mode');
+      customDeckTitle = (url.searchParams.get('title') || '').trim();
 
       if (modeParam === 'linear' || modeParam === '2d') {
         presentationMode = modeParam;
@@ -1281,186 +1293,77 @@
       }
     }
 
-    // Render an individual card element into HTML (with strict attribute escaping to prevent XSS)
-    function renderElementSlide(el, deckTitle) {
-      const type = el.type;
-      let badgeClass = 'slide-tag';
-      let tagText = 'Information';
-
-      if (type === 'quiz_question') { badgeClass += ' quiz'; tagText = 'Quiz Question'; }
-      else if (type === 'statistic') { badgeClass += ' stat'; tagText = 'Statistic'; }
-      else if (type === 'perspective') { badgeClass += ' perspective'; tagText = 'Perspective'; }
-      else if (type === 'takeaways') { badgeClass += ' takeaways'; tagText = 'Takeaways'; }
-
+    // Render a standardised content element slide (with strict attribute escaping to prevent XSS)
+    function renderElementSlide(el, deckTitle, isCanvas = false) {
       const safeDeckTitle = escapeAttr(deckTitle);
+      const safeTitle = escapeAttr(el.title || '');
+      const contentHtml = el.content || '';
+      const revealHtml = el.reveal || '';
       const safeImg = sanitizeUrl(el.image);
       const safeAlt = escapeAttr(el.image_alt || '');
       const safeAttribution = escapeAttr(el.image_attribution || '');
-      const safeCitation = escapeAttr(el.citation || '');
-      let speakerNotes = el.notes || '';
+      const notesHtml = el.facilitator_notes || el.notes || '';
+      const sourceHtml = el.source || '';
 
-      // QUIZ QUESTION: generates 2 slides (Question slide, then Answer slide)
-      if (type === 'quiz_question') {
-        const questionSlide = `
-          <section class="slide-card-container">
-            <div class="slide-badge-header">
-              <span class="${badgeClass}">${tagText}</span>
-              <span class="slide-deck-breadcrumb">📁 ${safeDeckTitle}</span>
-            </div>
-            ${safeImg ? `
-              <div class="slide-split-grid">
-                <div>
-                  <div class="slide-main-title small">${el.question || ''}</div>
-                </div>
-                <div class="slide-media-wrap">
-                  <img src="${safeImg}" alt="${safeAlt}" class="slide-media-img">
-                  ${safeAlt || safeAttribution ? `
-                    <div class="slide-media-caption">
-                      ${safeAlt ? `<span>${safeAlt}</span>` : ''}
-                      ${safeAttribution ? `<span> — Credit: ${safeAttribution}</span>` : ''}
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            ` : `
-              <div class="slide-main-title">${el.question || ''}</div>
-            `}
-            <aside class="notes">
-              <p><strong>Question Slide:</strong></p>
-              ${speakerNotes || '<p>Invite participants to discuss or guess before advancing to reveal the answer.</p>'}
-            </aside>
-          </section>
-        `;
+      const textColHtml = `
+        <div>
+          ${safeTitle ? `<h2 class="slide-main-title${safeImg ? ' small' : ''}">${safeTitle}</h2>` : ''}
+          ${contentHtml ? `<div class="slide-body-text">${contentHtml}</div>` : ''}
+          ${revealHtml ? `<div class="fragment fade-up slide-reveal-box">${revealHtml}</div>` : ''}
+        </div>
+      `;
 
-        const answerSlide = `
-          <section class="slide-card-container">
-            <div class="slide-badge-header">
-              <span class="slide-tag answer">Quiz Answer</span>
-              <span class="slide-deck-breadcrumb">📁 ${safeDeckTitle}</span>
-            </div>
-            <div class="slide-main-title small" style="color: var(--brand-reef-teal);">
-              ${el.answer || ''}
-            </div>
-            ${el.explanation ? `
-              <div class="slide-body-text" style="font-size: 1.45rem; color: #cbd5e1; margin-top: 1rem;">
-                ${el.explanation}
+      const notesParts = [];
+      if (notesHtml) {
+        notesParts.push(`<div>${notesHtml}</div>`);
+      }
+      if (sourceHtml) {
+        notesParts.push(`<div class="notes-source"><p><strong>Source:</strong></p>${sourceHtml}</div>`);
+      }
+
+      const hasBelow = Boolean(contentHtml || revealHtml);
+      const slideBodyHtml = (isCanvas && safeImg) ? `
+        <div class="slide-canvas-layout${hasBelow ? ' has-below-content' : ''}">
+          ${safeTitle ? `<h2 class="slide-main-title slide-canvas-title">${safeTitle}</h2>` : ''}
+          <div class="slide-canvas-media-wrap">
+            <img src="${safeImg}" alt="${safeAlt}" class="slide-canvas-img">
+            ${safeAlt || safeAttribution ? `
+              <div class="slide-media-caption">
+                ${safeAlt ? `<span>${safeAlt}</span>` : ''}
+                ${safeAttribution ? `<span> — Credit: ${safeAttribution}</span>` : ''}
               </div>
             ` : ''}
-            ${safeCitation ? `<div class="slide-citation">Source: ${safeCitation}</div>` : ''}
-            <aside class="notes">
-              <p><strong>Answer & Explanation:</strong></p>
-              ${speakerNotes || el.explanation || '<p>Debrief and answer questions.</p>'}
-            </aside>
-          </section>
-        `;
-
-        return questionSlide + answerSlide;
-      }
-
-      // STATISTIC
-      if (type === 'statistic') {
-        const safeFigure = escapeAttr(el.figure || '');
-        const safeDesc = escapeAttr(el.description || '');
-        return `
-          <section class="slide-card-container">
-            <div class="slide-badge-header">
-              <span class="${badgeClass}">${tagText}</span>
-              <span class="slide-deck-breadcrumb">📁 ${safeDeckTitle}</span>
+          </div>
+          ${hasBelow ? `
+            <div class="slide-canvas-below">
+              ${contentHtml ? `<div class="slide-body-text">${contentHtml}</div>` : ''}
+              ${revealHtml ? `<div class="fragment fade-up slide-reveal-box">${revealHtml}</div>` : ''}
             </div>
-            ${safeImg ? `
-              <div class="slide-split-grid">
-                <div>
-                  <div class="stat-hero-number">${safeFigure}</div>
-                  <div class="slide-main-title small">${safeDesc}</div>
-                  ${el.explanation ? `<div class="slide-body-text" style="font-size: 1.35rem; color: #cbd5e1;">${el.explanation}</div>` : ''}
-                </div>
-                <div class="slide-media-wrap">
-                  <img src="${safeImg}" alt="${safeAlt}" class="slide-media-img">
-                  ${safeAttribution ? `<div class="slide-media-caption">Credit: ${safeAttribution}</div>` : ''}
-                </div>
+          ` : ''}
+        </div>
+      ` : (safeImg ? `
+        <div class="slide-split-grid">
+          ${textColHtml}
+          <div class="slide-media-wrap">
+            <img src="${safeImg}" alt="${safeAlt}" class="slide-media-img">
+            ${safeAlt || safeAttribution ? `
+              <div class="slide-media-caption">
+                ${safeAlt ? `<span>${safeAlt}</span>` : ''}
+                ${safeAttribution ? `<span> — Credit: ${safeAttribution}</span>` : ''}
               </div>
-            ` : `
-              <div class="stat-hero-number">${safeFigure}</div>
-              <div class="slide-main-title small">${safeDesc}</div>
-              ${el.explanation ? `<div class="slide-body-text" style="font-size: 1.4rem; color: #cbd5e1; margin-top: 1rem;">${el.explanation}</div>` : ''}
-            `}
-            ${safeCitation ? `<div class="slide-citation">Source: ${safeCitation}</div>` : ''}
-            <aside class="notes">
-              <p><strong>Statistic Insight:</strong></p>
-              ${speakerNotes || el.explanation || '<p>Share background context on this data point.</p>'}
-            </aside>
-          </section>
-        `;
-      }
+            ` : ''}
+          </div>
+        </div>
+      ` : textColHtml);
 
-      // PERSPECTIVE
-      if (type === 'perspective') {
-        const safePerspectiveAttr = escapeAttr(el.attribution || '');
-        return `
-          <section class="slide-card-container">
-            <div class="slide-badge-header">
-              <span class="${badgeClass}">${tagText}</span>
-              <span class="slide-deck-breadcrumb">📁 ${safeDeckTitle}</span>
-            </div>
-            ${safeImg ? `
-              <div class="slide-split-grid">
-                <div>
-                  <div class="perspective-quote-wrap">
-                    <div class="perspective-quote-text">“${el.quote || ''}”</div>
-                    ${safePerspectiveAttr ? `<div class="perspective-attribution">— ${safePerspectiveAttr}</div>` : ''}
-                  </div>
-                </div>
-                <div class="slide-media-wrap">
-                  <img src="${safeImg}" alt="${safeAlt}" class="slide-media-img">
-                  ${safeAttribution ? `<div class="slide-media-caption">Credit: ${safeAttribution}</div>` : ''}
-                </div>
-              </div>
-            ` : `
-              <div class="perspective-quote-wrap">
-                <div class="perspective-quote-text">“${el.quote || ''}”</div>
-                ${safePerspectiveAttr ? `<div class="perspective-attribution">— ${safePerspectiveAttr}</div>` : ''}
-              </div>
-            `}
-            ${safeCitation ? `<div class="slide-citation">Source: ${safeCitation}</div>` : ''}
-            <aside class="notes">
-              <p><strong>Perspective Discussion:</strong></p>
-              ${speakerNotes || '<p>Ask participants how this perspective resonates with their lived experience.</p>'}
-            </aside>
-          </section>
-        `;
-      }
-
-      // INFORMATION or TAKEAWAYS (Default)
       return `
         <section class="slide-card-container">
           <div class="slide-badge-header">
-            <span class="${badgeClass}">${tagText}</span>
             <span class="slide-deck-breadcrumb">📁 ${safeDeckTitle}</span>
           </div>
-          ${safeImg ? `
-            <div class="slide-split-grid">
-              <div class="slide-body-text">
-                ${el.text || ''}
-              </div>
-              <div class="slide-media-wrap">
-                <img src="${safeImg}" alt="${safeAlt}" class="slide-media-img">
-                ${safeAlt || safeAttribution ? `
-                  <div class="slide-media-caption">
-                    ${safeAlt ? `<span>${safeAlt}</span>` : ''}
-                    ${safeAttribution ? `<span> — Credit: ${safeAttribution}</span>` : ''}
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          ` : `
-            <div class="slide-body-text">
-              ${el.text || ''}
-            </div>
-          `}
-          ${safeCitation ? `<div class="slide-citation">Source: ${safeCitation}</div>` : ''}
+          ${slideBodyHtml}
           <aside class="notes">
-            <p><strong>Speaker Notes:</strong></p>
-            ${speakerNotes || '<p>Deliver key concept and check for comprehension.</p>'}
+            ${notesParts.join('') || '<p>Facilitate discussion around this slide.</p>'}
           </aside>
         </section>
       `;
@@ -1480,7 +1383,7 @@
             <h1 class="slide-chapter-title">${safeTitle}</h1>
             ${safeDesc ? `<p class="slide-chapter-desc">${safeDesc}</p>` : ''}
             <div class="slide-chapter-meta">
-              <span>🃏 ${deck.elements ? deck.elements.length : 0} Cards</span>
+              <span>📽️ ${deck.elements ? deck.elements.length : 0} Slides</span>
               <span>•</span>
               <span>CT//AI Toolkit</span>
             </div>
@@ -1488,6 +1391,35 @@
           <aside class="notes">
             <p><strong>Facilitator Overview (${safeTitle}):</strong></p>
             ${deck.overview || safeDesc || '<p>Introduce the session topic and goals.</p>'}
+          </aside>
+        </section>
+      `;
+    }
+
+    // Module Cover Slide (when launched from a workshop module with ?title=...)
+    function renderModuleCoverSlide(moduleTitle, activeDecks) {
+      const safeTitle = escapeAttr(moduleTitle);
+      const totalSlides = activeDecks.reduce((acc, d) => acc + (d.elements ? d.elements.length : 0), 0);
+      const deckListItems = activeDecks.map(d => `<li>${escapeAttr(d.title || '')}</li>`).join('');
+      return `
+        <section class="slide-card-container">
+          <div class="slide-watermark" style="position: absolute; bottom: 2rem; right: 2.5rem; opacity: 0.22; pointer-events: none; z-index: 10;">
+            <img src="${logoWideNegativeUrl}" alt="Citizens' Track on AI" style="height: 32px; width: auto;">
+          </div>
+          <div class="slide-chapter-card">
+            <span class="slide-chapter-tag">Workshop Module</span>
+            <h1 class="slide-chapter-title">${safeTitle}</h1>
+            <div class="slide-chapter-meta">
+              <span>📁 ${activeDecks.length} ${activeDecks.length === 1 ? 'Deck' : 'Decks'}</span>
+              <span>•</span>
+              <span>📽️ ${totalSlides} Slides</span>
+              <span>•</span>
+              <span>CT//AI Toolkit</span>
+            </div>
+          </div>
+          <aside class="notes">
+            <p><strong>Module Presentation (${safeTitle}):</strong></p>
+            ${deckListItems ? `<ul>${deckListItems}</ul>` : '<p>Full workshop slide deck.</p>'}
           </aside>
         </section>
       `;
@@ -1507,7 +1439,10 @@
       }
 
       // Update HUD title and badge
-      if (activeDecks.length === 1) {
+      if (customDeckTitle) {
+        hudDeckTitle.textContent = `${customDeckTitle} (${activeDecks.length} ${activeDecks.length === 1 ? 'deck' : 'decks'})`;
+        document.title = `${customDeckTitle} — Citizens' Track on AI`;
+      } else if (activeDecks.length === 1) {
         hudDeckTitle.textContent = activeDecks[0].title;
       } else {
         hudDeckTitle.textContent = `${activeDecks.length} Combined Decks (${activeDecks.map(d => d.title).join(', ')})`;
@@ -1519,22 +1454,30 @@
 
       if (presentationMode === '2d') {
         // 2D GRID: Each Deck is an outer horizontal <section>; slides within are vertical <section> tags
+        if (customDeckTitle) {
+          html += `<section>${renderModuleCoverSlide(customDeckTitle, activeDecks)}</section>`;
+        }
         activeDecks.forEach(deck => {
+          const isCanvas = Array.isArray(deck.formats) && deck.formats.includes('canvas');
           let deckSlides = renderChapterSlide(deck);
           if (deck.elements && deck.elements.length > 0) {
             deck.elements.forEach(el => {
-              deckSlides += renderElementSlide(el, deck.title);
+              deckSlides += renderElementSlide(el, deck.title, isCanvas);
             });
           }
           html += `<section>${deckSlides}</section>`;
         });
       } else {
         // CONTINUOUS LINEAR: Flat sequence of slides
+        if (customDeckTitle) {
+          html += renderModuleCoverSlide(customDeckTitle, activeDecks);
+        }
         activeDecks.forEach(deck => {
+          const isCanvas = Array.isArray(deck.formats) && deck.formats.includes('canvas');
           html += renderChapterSlide(deck);
           if (deck.elements && deck.elements.length > 0) {
             deck.elements.forEach(el => {
-              html += renderElementSlide(el, deck.title);
+              html += renderElementSlide(el, deck.title, isCanvas);
             });
           }
         });
@@ -1610,7 +1553,7 @@
             </div>
           </div>
           <div class="deck-row-right">
-            <span class="deck-badge-count">${deck.element_count || (deck.elements ? deck.elements.length : 0)} cards</span>
+            <span class="deck-badge-count">${deck.element_count || (deck.elements ? deck.elements.length : 0)} slides</span>
             <div class="order-btn-group">
               <button type="button" class="order-mini-btn btn-move-up" title="Move Up" ${idx === 0 ? 'disabled style="opacity:0.3"' : ''}>▲</button>
               <button type="button" class="order-mini-btn btn-move-down" title="Move Down" ${idx === orderedSlugs.length - 1 ? 'disabled style="opacity:0.3"' : ''}>▼</button>
@@ -1747,6 +1690,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set('decks', selectedDeckSlugs.join(','));
       url.searchParams.set('mode', presentationMode);
+      if (customDeckTitle) url.searchParams.set('title', customDeckTitle);
       window.history.replaceState(null, null, url.toString());
 
       closePlaylistModal();
@@ -1761,6 +1705,7 @@
       const url = new URL(window.location.href);
       url.searchParams.set('decks', selectedDeckSlugs.join(','));
       url.searchParams.set('mode', presentationMode);
+      if (customDeckTitle) url.searchParams.set('title', customDeckTitle);
       navigator.clipboard.writeText(url.toString()).then(() => {
         showToast('Presentation link copied to clipboard!');
       }).catch(() => {
