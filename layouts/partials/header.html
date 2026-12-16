@@ -56,6 +56,10 @@
     </div>
 
     <div class="site-nav-tools">
+      <button type="button" class="header-agenda-btn" data-open-agenda-builder="1" title="Open floating Agenda Builder">
+        <span aria-hidden="true">🧰</span>
+        <span>Agenda</span>
+      </button>
       {{ if hugo.IsMultilingual }}
         {{ partial "locale-switcher.html" . }}
       {{ end }}

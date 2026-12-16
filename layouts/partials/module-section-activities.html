@@ -164,18 +164,7 @@
                     <div class="embed-card-header">
                       <div class="embed-badges">
                         {{- if $isChoice -}}
-                          <label class="module-activity-select-label">
-                            <input
-                              type="radio"
-                              class="module-activity-radio"
-                              name="module-step-{{ $stepId }}"
-                              value="{{ $slug }}"
-                              data-step-id="{{ $stepId }}"
-                              {{ if eq $optIdx 0 }}checked{{ end }}
-                            >
-                            <span class="module-activity-select-text">{{ $optionLabel }} {{ $optLetter }}</span>
-                            <span class="module-activity-selected-pill">✓ {{ $selectedBadgeLabel }}</span>
-                          </label>
+                          <span class="element-pill module-choice-option-pill">{{ $optionLabel }} {{ $optLetter }}</span>
                         {{- else -}}
                           <span class="element-pill module-included-pill">✓ {{ $includedBadgeLabel }}</span>
                         {{- end -}}
@@ -251,17 +240,17 @@
                     {{- end -}}
 
                     {{- if gt (len $subchoiceSections) 0 -}}
-                      <div class="module-subchoices-box" data-subchoices-for="{{ $stepId }}::{{ $slug }}"{{ if and $isChoice (gt $optIdx 0) }} hidden{{ end }}>
+                      <div class="module-subchoices-box">
                         <div class="module-subchoices-heading">
                           <span aria-hidden="true">⚙️</span>
                           <span>{{ $subchoicesHeading }}</span>
                         </div>
                         {{- range $sec := $subchoiceSections -}}
-                          <fieldset class="module-subchoice-fieldset" data-subchoice-section="{{ $sec.number }}">
-                            <legend class="module-subchoice-legend">
+                          <div class="module-subchoice-fieldset">
+                            <div class="module-subchoice-legend">
                               {{ $subchoiceStepLabel }} {{ $sec.number }} — {{ $chooseOneOfLabel }} {{ len $sec.entries }}
-                            </legend>
-                            <div class="module-subchoice-options" data-option-count="{{ len $sec.entries }}">
+                            </div>
+                            <div class="module-subchoice-options">
                               {{- range $eIdx, $subEntry := $sec.entries -}}
                                 {{- $sMin := 0 -}}
                                 {{- with (index $subEntry "min_time") -}}{{- if ne (printf "%v" .) "" -}}{{- $sMin = int . -}}{{- end -}}{{- end -}}
@@ -319,26 +308,12 @@
                                 {{- $subLetter := cond (lt $eIdx (len $letters)) (index $letters $eIdx) (printf "%d" (add $eIdx 1)) -}}
                                 {{- $subTitle := index $subEntry "title" | default "" -}}
                                 {{- $subDesc := index $subEntry "description" | default "" -}}
-                                {{- $isInactiveChoiceCard := and $isChoice (gt $optIdx 0) -}}
 
-                                <label class="module-subchoice-card{{ if eq $eIdx 0 }} is-selected{{ end }}">
+                                <div class="module-subchoice-card">
                                   <div class="module-subchoice-top">
-                                    <div class="module-subchoice-radio-wrap">
-                                      <input
-                                        type="radio"
-                                        class="module-subchoice-radio"
-                                        name="subchoice-{{ $stepId }}-{{ $slug }}-{{ $sec.number }}"
-                                        value="{{ $eIdx }}"
-                                        data-step-id="{{ $stepId }}"
-                                        data-activity-slug="{{ $slug }}"
-                                        data-section="{{ $sec.number }}"
-                                        {{ if eq $eIdx 0 }}checked{{ end }}
-                                        {{ if $isInactiveChoiceCard }}disabled{{ end }}
-                                      >
-                                      <span class="module-subchoice-title">
-                                        <strong>{{ $optionLabel }} {{ $subLetter }}:</strong> {{ $subTitle }}
-                                      </span>
-                                    </div>
+                                    <span class="module-subchoice-title">
+                                      <strong>{{ $optionLabel }} {{ $subLetter }}:</strong> {{ $subTitle }}
+                                    </span>
                                     <span class="element-pill module-subchoice-dur">⏱️ {{ $sDur }}</span>
                                   </div>
                                   {{- if $subDesc -}}
@@ -352,18 +327,21 @@
                                       {{- if $optHasCanvas -}}<span class="subchoice-fmt-pill">🖼️ {{ $canvasLabel }}</span>{{- end -}}
                                     </div>
                                   {{- end -}}
-                                </label>
+                                </div>
                               {{- end -}}
                             </div>
-                          </fieldset>
+                          </div>
                         {{- end -}}
                       </div>
                     {{- end -}}
 
-                    <div class="embed-card-footer">
+                    <div class="embed-card-footer" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
                       <a href="{{ $item.RelPermalink }}" class="action-btn-link">
                         {{ $openActivityLabel }}
                       </a>
+                      <button type="button" class="action-btn" style="font-size:0.78rem; padding:0.32rem 0.65rem;" data-agenda-add-activity="{{ $slug }}" data-agenda-stage="{{ $sectionKey }}">
+                        🧰 + Add to Agenda
+                      </button>
                     </div>
                   </div>
                 {{- else -}}

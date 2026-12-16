@@ -76,9 +76,9 @@
       {{ end }}
 
       <!-- Subpages List -->
-      {{ if gt (len $prepareSubpages) 0 }}
+      {{ if and $isPrepareActive (gt (len $prepareSubpages) 0) }}
       <div class="book-subpages-wrap">
-        <span class="book-subpages-header">Deep-Dive Guides</span>
+        <span class="book-subpages-header">Resources</span>
         <ul class="book-subpages-list">
           {{ range $prepareSubpages }}
           {{ $isSubCurrent := eq $currentRelPermalink .RelPermalink }}
@@ -127,9 +127,9 @@
       {{ end }}
 
       <!-- Subpages List -->
-      {{ if gt (len $facilitateSubpages) 0 }}
+      {{ if and $isFacilitateActive (gt (len $facilitateSubpages) 0) }}
       <div class="book-subpages-wrap">
-        <span class="book-subpages-header">Deep-Dive Guides</span>
+        <span class="book-subpages-header">Resources</span>
         <ul class="book-subpages-list">
           {{ range $facilitateSubpages }}
           {{ $isSubCurrent := eq $currentRelPermalink .RelPermalink }}
@@ -176,9 +176,9 @@
       </div>
       {{ end }}
 
-      {{ if gt (len $followupSubpages) 0 }}
+      {{ if and $isFollowupActive (gt (len $followupSubpages) 0) }}
       <div class="book-subpages-wrap">
-        <span class="book-subpages-header">Deep-Dive Guides</span>
+        <span class="book-subpages-header">Resources</span>
         <ul class="book-subpages-list">
           {{ range $followupSubpages }}
           {{ $isSubCurrent := eq $currentRelPermalink .RelPermalink }}

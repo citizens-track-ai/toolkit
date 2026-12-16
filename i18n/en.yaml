@@ -292,3 +292,24 @@ pa_col_activity_desc:
   other: "Activity & description"
 pa_resources_label:
   other: "Resources"
+
+callout_note:
+  other: "Note"
+callout_tip:
+  other: "Tip"
+callout_important:
+  other: "Important"
+callout_warning:
+  other: "Warning"
+callout_caution:
+  other: "Caution"
+callout_resource:
+  other: "Resource"
+callout_example:
+  other: "Example"
+callout_checklist:
+  other: "Checklist"
+callout_question:
+  other: "Question"
+callout_timing:
+  other: "Timing Tip"

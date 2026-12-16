@@ -989,6 +989,80 @@
     .toast-msg.show {
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Timed Agenda & Break Slides */
+    .slide-break-card {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      background: rgba(36, 44, 54, 0.85);
+      border: 2px solid rgba(255, 196, 64, 0.45);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .slide-break-pill {
+      display: inline-block;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 196, 64, 0.2);
+      border: 1px solid rgba(255, 196, 64, 0.55);
+      color: var(--brand-goldenrod);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .slide-break-return {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--brand-cerulean);
+      margin: 0.75rem 0 0.5rem;
+    }
+
+    .slide-break-timer-box {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.75rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+    }
+
+    .slide-break-countdown {
+      font-size: 2.6rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      letter-spacing: 0.04em;
+    }
+
+    .slide-break-timer-btns {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .slide-break-btn {
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .slide-break-btn.is-primary {
+      background: var(--brand-goldenrod);
+      border-color: var(--brand-goldenrod);
+      color: #1e293b;
+    }
   </style>
 </head>
 <body>
@@ -1040,6 +1114,11 @@
           <span>Overview Grid</span>
           <span class="shortcut-hint">ESC</span>
         </button>
+
+        <a href="{{ "agenda/" | relLangURL }}" class="popover-menu-btn" id="dock-btn-edit-agenda" style="text-decoration:none;" title="Open or edit in Agenda Builder">
+          <span class="emoji-icon">🧰</span>
+          <span>Edit in Agenda Builder</span>
+        </a>
       </div>
 
       <div class="popover-text-size-section">
@@ -1169,6 +1248,7 @@
   <!-- Reveal.js & Notes Plugin (Locally Vendored for Offline Resilience) -->
   <script src="{{ "vendor/reveal/reveal.js" | relURL }}"></script>
   <script src="{{ "vendor/reveal/plugin/notes/notes.js" | relURL }}"></script>
+  <script src="{{ "js/agenda-core.js" | relURL }}?v={{ now.Unix }}"></script>
 
   <script>
   (function() {
@@ -1181,10 +1261,14 @@
     let customDeckTitle = '';
     let revealDeck = null;
     let modalTriggerElement = null;
+    let activeBreakInterval = null;
 
     const logoWideNegativeUrl = '{{ "images/logos/logo-wide-negative.svg" | relURL }}';
     const slidesUrl = '{{ "content/slides.json" | relLangURL }}';
     const defaultSlidesUrl = '{{ "content/slides.json" | relURL }}';
+    const catalogUrl = '{{ "agenda-catalog.json" | relLangURL }}?v={{ now.Unix }}';
+    const defaultCatalogUrl = '{{ "agenda-catalog.json" | relURL }}?v={{ now.Unix }}';
+    const agendaBaseUrl = '{{ "agenda/" | relLangURL }}';
     const fallbackText = {{ i18n "showing_fallback_deck" | default "⚠️ Showing English (untranslated deck)" }};
 
     const slidesRoot = document.getElementById('reveal-slides-root');
@@ -1242,8 +1326,40 @@
       }
     }
 
-    // Fetch master slide manifest with untranslated fallback
+    // Fetch master slide manifest with untranslated fallback, or render timed agenda deck
     async function loadDecks() {
+      const core = window.CTAgendaCore;
+      const curUrl = new URL(window.location.href);
+      const agendaToken = core ? core.readEncodedParamFromLocation(window.location) : '';
+      const modParam = curUrl.searchParams.get('module');
+      const actParam = curUrl.searchParams.get('activity');
+      const contentParam = curUrl.searchParams.get('content');
+
+      if (core && (agendaToken || modParam || actParam || contentParam)) {
+        try {
+          loadingDetail.textContent = 'Building timed session deck…';
+          const catalog = await core.fetchCatalog(catalogUrl, defaultCatalogUrl);
+          let agendaState = null;
+          if (agendaToken) {
+            agendaState = await core.decodeAgenda(agendaToken);
+          } else if (modParam) {
+            agendaState = core.buildAgendaFromModule(catalog, modParam);
+          } else if (actParam) {
+            agendaState = core.buildAgendaFromActivity(catalog, actParam);
+          } else if (contentParam) {
+            agendaState = core.buildAgendaFromContent(catalog, contentParam);
+          }
+          if (agendaState) {
+            await buildAndMountTimedAgenda(agendaState, catalog, core);
+            return;
+          }
+        } catch (err) {
+          console.error('Failed to load timed agenda presentation:', err);
+          loadingDetail.innerHTML = `<span style="color: #ff5f6f;">Error loading timed presentation: ${escapeAttr(err.message)}</span>`;
+          return;
+        }
+      }
+
       try {
         loadingDetail.textContent = 'Fetching deck index…';
         let res;
@@ -1294,16 +1410,16 @@
     }
 
     // Render a standardised content element slide (with strict attribute escaping to prevent XSS)
-    function renderElementSlide(el, deckTitle, isCanvas = false) {
+    function renderElementSlide(el, deckTitle, isCanvas = false, timingNoteHtml = '') {
       const safeDeckTitle = escapeAttr(deckTitle);
       const safeTitle = escapeAttr(el.title || '');
-      const contentHtml = el.content || '';
-      const revealHtml = el.reveal || '';
+      const contentHtml = el.content || el.content_html || '';
+      const revealHtml = el.reveal || el.reveal_html || '';
       const safeImg = sanitizeUrl(el.image);
       const safeAlt = escapeAttr(el.image_alt || '');
       const safeAttribution = escapeAttr(el.image_attribution || '');
-      const notesHtml = el.facilitator_notes || el.notes || '';
-      const sourceHtml = el.source || '';
+      const notesHtml = el.facilitator_notes || el.facilitator_notes_html || el.notes || '';
+      const sourceHtml = el.source || el.source_html || '';
 
       const textColHtml = `
         <div>
@@ -1314,6 +1430,9 @@
       `;
 
       const notesParts = [];
+      if (timingNoteHtml) {
+        notesParts.push(timingNoteHtml);
+      }
       if (notesHtml) {
         notesParts.push(`<div>${notesHtml}</div>`);
       }
@@ -1370,9 +1489,10 @@
     }
 
     // Chapter Title Slide for a deck
-    function renderChapterSlide(deck) {
+    function renderChapterSlide(deck, slideCountOverride = null) {
       const safeTitle = escapeAttr(deck.title || '');
       const safeDesc = escapeAttr(deck.description || '');
+      const count = slideCountOverride !== null ? slideCountOverride : (deck.elements ? deck.elements.length : 0);
       return `
         <section class="slide-card-container">
           <div class="slide-watermark" style="position: absolute; bottom: 2rem; right: 2.5rem; opacity: 0.22; pointer-events: none; z-index: 10;">
@@ -1383,14 +1503,14 @@
             <h1 class="slide-chapter-title">${safeTitle}</h1>
             ${safeDesc ? `<p class="slide-chapter-desc">${safeDesc}</p>` : ''}
             <div class="slide-chapter-meta">
-              <span>📽️ ${deck.elements ? deck.elements.length : 0} Slides</span>
+              <span>📽️ ${count} Slides</span>
               <span>•</span>
               <span>CT//AI Toolkit</span>
             </div>
           </div>
           <aside class="notes">
             <p><strong>Facilitator Overview (${safeTitle}):</strong></p>
-            ${deck.overview || safeDesc || '<p>Introduce the session topic and goals.</p>'}
+            ${deck.overview || deck.facilitator_overview_html || safeDesc || '<p>Introduce the session topic and goals.</p>'}
           </aside>
         </section>
       `;
@@ -1423,6 +1543,288 @@
           </aside>
         </section>
       `;
+    }
+
+    function renderTimedCoverSlide(item, core, t) {
+      const startClock = core.formatClock(item.startMin);
+      const endClock = core.formatClock(item.endMin);
+      const durStr = core.formatHoursMinutes(item.duration, t);
+      return `
+        <section class="slide-card-container">
+          <div class="slide-watermark" style="position: absolute; bottom: 2rem; right: 2.5rem; opacity: 0.22; pointer-events: none; z-index: 10;">
+            <img src="${logoWideNegativeUrl}" alt="Citizens' Track on AI" style="height: 32px; width: auto;">
+          </div>
+          <div class="slide-chapter-card">
+            <span class="slide-chapter-tag">Workshop Session</span>
+            <h1 class="slide-chapter-title">${escapeAttr(item.title || 'Workshop')}</h1>
+            <div class="slide-chapter-meta">
+              <span>⏱️ ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</span>
+              <span>•</span>
+              <span>📽️ ${item.slideCount || 0} Slides</span>
+              <span>•</span>
+              <span>CT//AI Toolkit</span>
+            </div>
+          </div>
+          <aside class="notes">
+            <p><strong>Session Schedule:</strong> ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</p>
+          </aside>
+        </section>
+      `;
+    }
+
+    function renderTimedDividerSlide(item, core, t) {
+      const startClock = core.formatClock(item.startMin);
+      const endClock = core.formatClock(item.endMin);
+      const durStr = core.formatHoursMinutes(item.duration, t);
+      const stageTag = item.stageTitle ? `${item.stageIcon ? item.stageIcon + ' ' : ''}${item.stageTitle}` : 'Activity';
+      return `
+        <section class="slide-card-container">
+          <div class="slide-watermark" style="position: absolute; bottom: 2rem; right: 2.5rem; opacity: 0.22; pointer-events: none; z-index: 10;">
+            <img src="${logoWideNegativeUrl}" alt="Citizens' Track on AI" style="height: 32px; width: auto;">
+          </div>
+          <div class="slide-chapter-card">
+            <span class="slide-chapter-tag">${escapeAttr(stageTag)}</span>
+            <h1 class="slide-chapter-title">${escapeAttr(item.title || '')}</h1>
+            <div class="slide-chapter-meta">
+              <span>⏱️ ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</span>
+              ${item.slideCount ? `<span>•</span><span>📽️ ${item.slideCount} Slides</span>` : ''}
+            </div>
+          </div>
+          <aside class="notes">
+            <p><strong>Activity Timing:</strong> ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</p>
+            ${item.overviewHtml || ''}
+          </aside>
+        </section>
+      `;
+    }
+
+    function renderTimedBreakSlide(item, core, t) {
+      const startClock = core.formatClock(item.startMin);
+      const endClock = core.formatClock(item.endMin);
+      const durStr = core.formatHoursMinutes(item.duration, t);
+      const totalSecs = Math.max(0, Math.round((item.duration || 0) * 60));
+      const mm = String(Math.floor(totalSecs / 60)).padStart(2, '0');
+      const ss = String(totalSecs % 60).padStart(2, '0');
+      return `
+        <section class="slide-card-container">
+          <div class="slide-break-card">
+            <span class="slide-break-pill">☕ ${escapeAttr(durStr)} Break</span>
+            <h1 class="slide-chapter-title" style="margin-bottom:0.25rem;">${escapeAttr(item.title || 'Break')}</h1>
+            <div class="slide-break-return">Back at ${escapeAttr(endClock)}</div>
+            ${item.notes ? `<p style="color:var(--text-muted); font-size:1.1rem; margin:0.5rem 0 0;">${escapeAttr(item.notes)}</p>` : ''}
+            <div class="slide-break-timer-box" data-break-seconds="${totalSecs}">
+              <div class="slide-break-countdown">${mm}:${ss}</div>
+              <div class="slide-break-timer-btns">
+                <button type="button" class="slide-break-btn is-primary btn-break-toggle">Start Timer</button>
+                <button type="button" class="slide-break-btn btn-break-reset">Reset</button>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">
+            <p><strong>Break:</strong> ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)}). Resume at ${escapeAttr(endClock)}.</p>
+            ${item.notes ? `<p>${escapeAttr(item.notes)}</p>` : ''}
+          </aside>
+        </section>
+      `;
+    }
+
+    function renderTimedCustomSlide(item, core, t) {
+      const startClock = core.formatClock(item.startMin);
+      const endClock = core.formatClock(item.endMin);
+      const durStr = core.formatHoursMinutes(item.duration, t);
+      return `
+        <section class="slide-card-container">
+          <div class="slide-chapter-card">
+            <span class="slide-chapter-tag">${escapeAttr(item.stageTitle || 'Session Item')}</span>
+            <h1 class="slide-chapter-title">${escapeAttr(item.title || '')}</h1>
+            ${item.description ? `<p class="slide-chapter-desc">${escapeAttr(item.description)}</p>` : ''}
+            <div class="slide-chapter-meta">
+              <span>⏱️ ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</span>
+            </div>
+          </div>
+          <aside class="notes">
+            <p><strong>Timing:</strong> ${escapeAttr(startClock)}–${escapeAttr(endClock)} (${escapeAttr(durStr)})</p>
+            ${item.notes ? `<p>${escapeAttr(item.notes)}</p>` : ''}
+          </aside>
+        </section>
+      `;
+    }
+
+    function bindBreakTimers() {
+      if (activeBreakInterval) {
+        clearInterval(activeBreakInterval);
+        activeBreakInterval = null;
+      }
+      slidesRoot.querySelectorAll('.slide-break-timer-box').forEach((box) => {
+        const initSecs = parseInt(box.dataset.breakSeconds || '0', 10) || 0;
+        let remaining = initSecs;
+        let running = false;
+        const display = box.querySelector('.slide-break-countdown');
+        const btnToggle = box.querySelector('.btn-break-toggle');
+        const btnReset = box.querySelector('.btn-break-reset');
+
+        function draw() {
+          const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+          const s = String(remaining % 60).padStart(2, '0');
+          if (display) display.textContent = `${m}:${s}`;
+        }
+
+        btnToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (running) {
+            running = false;
+            clearInterval(activeBreakInterval);
+            activeBreakInterval = null;
+            btnToggle.textContent = 'Resume';
+          } else {
+            if (activeBreakInterval) clearInterval(activeBreakInterval);
+            running = true;
+            btnToggle.textContent = 'Pause';
+            activeBreakInterval = setInterval(() => {
+              if (remaining > 0) {
+                remaining -= 1;
+                draw();
+              } else {
+                running = false;
+                clearInterval(activeBreakInterval);
+                activeBreakInterval = null;
+                btnToggle.textContent = 'Done';
+              }
+            }, 1000);
+          }
+        });
+
+        btnReset.addEventListener('click', (e) => {
+          e.stopPropagation();
+          running = false;
+          if (activeBreakInterval) {
+            clearInterval(activeBreakInterval);
+            activeBreakInterval = null;
+          }
+          remaining = initSecs;
+          btnToggle.textContent = 'Start Timer';
+          draw();
+        });
+      });
+    }
+
+    async function buildAndMountTimedAgenda(agendaState, catalog, core) {
+      const t = catalog.i18n || {};
+      const timeline = core.computeTimeline(agendaState, catalog);
+      const mode = agendaState.slideMode === '2d' ? '2d' : 'linear';
+      const startClock = core.formatClock(timeline.startMin);
+      const endClock = core.formatClock(timeline.endMin);
+      const durStr = core.formatHoursMinutes(timeline.totalDuration, t);
+
+      hudDeckTitle.textContent = `${agendaState.title || 'Workshop'} (${startClock}–${endClock} · ${durStr})`;
+      document.title = `${agendaState.title || 'Workshop'} — Citizens' Track on AI`;
+      hudDeckCount.textContent = String(timeline.totalDecksCount || 0);
+
+      const editLink = document.getElementById('dock-btn-edit-agenda');
+      if (editLink) {
+        const encoded = await core.encodeAgenda(agendaState);
+        editLink.href = core.buildEncodedTargetUrl(agendaBaseUrl, encoded);
+      }
+
+      const backLink = document.getElementById('dock-btn-back');
+      if (backLink && editLink) {
+        backLink.href = editLink.href;
+        backLink.title = 'Back to Timed Agenda';
+      }
+
+      let html = '';
+      const seq = timeline.slideSequence || [];
+
+      if (mode === '2d') {
+        seq.forEach((item) => {
+          if (item.type === 'cover') {
+            html += `<section>${renderTimedCoverSlide(item, core, t)}</section>`;
+          } else if (item.type === 'divider') {
+            html += `<section>${renderTimedDividerSlide(item, core, t)}</section>`;
+          } else if (item.type === 'break') {
+            html += `<section>${renderTimedBreakSlide(item, core, t)}</section>`;
+          } else if (item.type === 'custom') {
+            html += `<section>${renderTimedCustomSlide(item, core, t)}</section>`;
+          } else if (item.type === 'content') {
+            const cItem = item.content;
+            const timingNote = `<p><strong>⏱️ ${escapeAttr(core.formatClock(item.startMin))}–${escapeAttr(core.formatClock(item.endMin))} (${escapeAttr(core.formatHoursMinutes(item.duration, t))})</strong>${item.stepTitle ? ` — ${escapeAttr(item.stepTitle)}` : ''}</p>`;
+            let groupHtml = renderChapterSlide(cItem, (item.elements || []).length);
+            (item.elements || []).forEach((el) => {
+              groupHtml += renderElementSlide(el, cItem.title, item.isCanvas, timingNote);
+            });
+            html += `<section>${groupHtml}</section>`;
+          }
+        });
+      } else {
+        seq.forEach((item) => {
+          if (item.type === 'cover') {
+            html += renderTimedCoverSlide(item, core, t);
+          } else if (item.type === 'divider') {
+            html += renderTimedDividerSlide(item, core, t);
+          } else if (item.type === 'break') {
+            html += renderTimedBreakSlide(item, core, t);
+          } else if (item.type === 'custom') {
+            html += renderTimedCustomSlide(item, core, t);
+          } else if (item.type === 'content') {
+            const cItem = item.content;
+            const timingNote = `<p><strong>⏱️ ${escapeAttr(core.formatClock(item.startMin))}–${escapeAttr(core.formatClock(item.endMin))} (${escapeAttr(core.formatHoursMinutes(item.duration, t))})</strong>${item.stepTitle ? ` — ${escapeAttr(item.stepTitle)}` : ''}</p>`;
+            html += renderChapterSlide(cItem, (item.elements || []).length);
+            (item.elements || []).forEach((el) => {
+              html += renderElementSlide(el, cItem.title, item.isCanvas, timingNote);
+            });
+          }
+        });
+      }
+
+      if (!html) {
+        html = `
+          <section class="slide-card-container">
+            <div class="slide-chapter-card">
+              <span class="slide-chapter-tag">Workshop Session</span>
+              <h1 class="slide-chapter-title">${escapeAttr(agendaState.title || 'Empty Slide Deck')}</h1>
+              <p class="slide-chapter-desc">No enabled slides or break screens in this agenda yet. Open the Agenda Builder to add activities or breaks.</p>
+            </div>
+          </section>
+        `;
+      }
+
+      if (revealDeck) {
+        revealDeck.destroy();
+        revealDeck = null;
+      }
+
+      slidesRoot.innerHTML = html;
+      bindBreakTimers();
+
+      const isRtl = document.documentElement.dir === 'rtl';
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isMobilePortrait = window.innerWidth < 768 && window.innerHeight > window.innerWidth;
+
+      revealDeck = new Reveal({
+        hash: true,
+        history: true,
+        slideNumber: 'c/t',
+        controls: true,
+        controlsTutorial: true,
+        progress: true,
+        center: false,
+        transition: prefersReducedMotion ? 'none' : 'fade',
+        transitionSpeed: 'fast',
+        backgroundTransition: prefersReducedMotion ? 'none' : 'fade',
+        rtl: isRtl,
+        overview: true,
+        width: isMobilePortrait ? 1080 : 1920,
+        height: isMobilePortrait ? 1920 : 1080,
+        margin: isMobilePortrait ? 0.04 : 0.08,
+        minScale: 0.2,
+        maxScale: 2.5,
+        plugins: [ RevealNotes ]
+      });
+
+      revealDeck.initialize().then(() => {
+        loadingOverlay.style.opacity = '0';
+        setTimeout(() => { loadingOverlay.style.display = 'none'; }, 300);
+      });
     }
 
     // Build the Reveal slide tree and mount

@@ -1,6 +1,6 @@
 ---
 title: "Stage 2: Facilitate the Assembly"
-description: "Five facilitation decisions covering toolkit usage, delivery formats (offline, digital, online), note-taking methods, real-world facilitation challenges, and evaluation."
+description: "Consider how your will run your assembly on the day, and how to capture participants discussions and action."
 weight: 30
 group: guidance
 chapter: "facilitate"
@@ -12,13 +12,39 @@ draft: false
 
 Facilitating a community assembly on artificial intelligence requires balancing accessible learning with open deliberation. 
 
-As a facilitation team, walk through these five core delivery questions before your event:
+With your team walk through these five core delivery questions before your event:
+
+## Question 1: How will you deliver your assembly?
+
+A community assembly take place anywhere that you can gather a suitably diverse group together. We have designed flexible agendas and resources that you can use in a range of ways, including:
+
+<div class="options-stack">
+
+* ### Offline, paper-based or oral 
+
+  Ideal for in-person community spaces. Print or write-out flip-chart canvases, worksheets and prompt cards and use sticky notes for capturing responses, or consider alternative approaches based on spoken and visual communication. 
+
+  **The resources in the toolkit can be used as prompts for facilitators, who then introduce content in ways tailored to the setting and group.**
+
+* ### In-person, with screens & devices
+
+  An in-person assembly might incorporate presentation of slides and other content on a screen, and optionally use digital tools for learning or live participant feedback and voting.
+
+  **⚠ If planning for use of personal devices, ensure free venue Wi-Fi and paper backups for those without smartphones.**
+
+* ### Online / Remote
+
+  An assembly can be conducted over video conferencing (e.g. Zoom/Teams) using virtual breakout rooms, collaborative whiteboards (e.g. Miro), or shared online documents.
+
+  **⚠ Plan frequent screen breaks (every 60–75 minutes). Consider how to make sure the process is accessible for all participants.**
+
+</div>
 
 ---
 
-## Question 1: How Will You Use the Toolkit?
+## Question 2: How will you use the toolkit?
 
-The toolkit offers three complementary ways to structure your session:
+The prepared agendas and activities can be used in three ways:
 
 <div class="guidance-grid-3">
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
@@ -36,9 +62,9 @@ The toolkit offers three complementary ways to structure your session:
   </div>
 
   <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">3. Adapt as Inspiration</h3>
+    <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">3. Use as inspiration - and design your own agenda</h3>
     <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Every activity lists its underlying pedagogical purpose. You can substitute your own community discussion techniques or ice-breakers while adhering to our shared design principles.
+      Every activity in the toolkit lists its underlying purpose. You can substitute your own ice-breakers, learning activities and community discussion techniques, paying attention to the community assembly design principles.
     </p>
   </div>
 </div>
@@ -46,7 +72,7 @@ The toolkit offers three complementary ways to structure your session:
 <div class="guidance-grid-2">
   <div style="background: #FFFFFF; border: 2px solid var(--ct-color-reef-teal, #00D8B4); border-radius: var(--radius-md, 12px); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
     <div>
-      <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-reef-teal); text-transform: uppercase;">Foundations Sub-Guide</span>
+      <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-reef-teal); text-transform: uppercase;">Foundations Resource</span>
       <h4 style="margin: 0.35rem 0 0.35rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">Toolkit Design Principles</h4>
       <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565);">Read the five pedagogical pillars, including the electricity system analogy and our modular content architecture.</p>
     </div>
@@ -57,51 +83,13 @@ The toolkit offers three complementary ways to structure your session:
 
   <div style="background: #FFFFFF; border: 2px solid var(--ct-color-reef-teal, #00D8B4); border-radius: var(--radius-md, 12px); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
     <div>
-      <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-reef-teal); text-transform: uppercase;">Adaptation Sub-Guide</span>
+      <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-reef-teal); text-transform: uppercase;">Adaptation Resource</span>
       <h4 style="margin: 0.35rem 0 0.35rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">Translation &amp; Localisation</h4>
       <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565);">Practical guidance on translating cards, localising technical terms, and submitting community adaptations.</p>
     </div>
     <a href="/handbook/facilitate/translation/" class="view-item-link" style="margin-top: 1rem; font-weight: 700; color: var(--ct-color-fjord, #00447C); text-decoration: none;">
       View Localisation Guide &rarr;
     </a>
-  </div>
-</div>
-
----
-
-## Question 2: How Will You Deliver Your Assembly?
-
-The toolkit is designed to be flexible so you can run your assembly in a range of different ways:
-
-<div class="guidance-grid-3">
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">1. Offline &amp; Paper-Based</h3>
-    <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Ideal for in-person community centres. Print or write-out flip-chart canvases, worksheets and prompt cards. Use sticky notes for capturing responses. 
-    </p>
-    <p style="margin: 0; font-size: 0.88rem; color: var(--ct-color-ebony-clay); font-weight: 600;">
-      ✓ High accessibility, low tech anxiety.
-    </p>
-  </div>
-
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">2. With Screens &amp; Devices</h3>
-    <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      In-person assembly incorporating central presentation slides on a screen, optionally paired with live mobile polling (e.g. Slido or Mentimeter) for capturing voting or feedback.
-    </p>
-    <p style="margin: 0; font-size: 0.88rem; color: var(--ct-color-ebony-clay); font-weight: 600;">
-      ⚠ Ensure free venue Wi-Fi and paper backups for those without smartphones.
-    </p>
-  </div>
-
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">3. Online / Remote</h3>
-    <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Conducted over video conferencing (Zoom/Teams) using virtual breakout rooms, collaborative whiteboards (Miro), or shared Google Docs.
-    </p>
-    <p style="margin: 0; font-size: 0.88rem; color: var(--ct-color-ebony-clay); font-weight: 600;">
-      ⚠ Plan frequent screen breaks (every 60–75 minutes).
-    </p>
   </div>
 </div>
 

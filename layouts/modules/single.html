@@ -84,6 +84,30 @@
 </div>
 {{ else }}
 {{- $hasActivities := or (gt (len (or .Params.welcome_activities slice)) 0) (gt (len (or .Params.learning_activities slice)) 0) (gt (len (or .Params.discussion_activities slice)) 0) (gt (len (or .Params.action_activities slice)) 0) -}}
+{{- $localesData := site.Data.locales -}}
+{{- $curLang := site.Language.Lang -}}
+{{- $curMeta := index $localesData $curLang -}}
+{{- $baseLang := cond (ne $curMeta nil) (index $curMeta "base_lang" | default "en") "en" -}}
+{{- $agendaPage := .Site.GetPage "agenda" -}}
+{{- $presentPage := .Site.GetPage "present" -}}
+{{- if ne $baseLang $curLang -}}
+  {{- range hugo.Sites -}}
+    {{- if eq .Language.Lang $baseLang -}}
+      {{- if not $agendaPage -}}{{- $agendaPage = .GetPage "agenda" -}}{{- end -}}
+      {{- if not $presentPage -}}{{- $presentPage = .GetPage "present" -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range hugo.Sites -}}
+  {{- if eq .Language.Lang "en" -}}
+    {{- if not $agendaPage -}}{{- $agendaPage = .GetPage "agenda" -}}{{- end -}}
+    {{- if not $presentPage -}}{{- $presentPage = .GetPage "present" -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $agendaBaseUrl := cond (ne $agendaPage nil) $agendaPage.RelPermalink ("agenda/" | relURL) -}}
+{{- $presentBaseUrl := cond (ne $presentPage nil) $presentPage.RelPermalink ("present/" | relURL) -}}
+{{- $modSlug := "" -}}
+{{- with .File -}}{{- $modSlug = .TranslationBaseName -}}{{- end -}}
 <div id="module-builder-view">
 <!-- Active / Draft Module: 4 Process Sections -->
 <div class="module-nav-bar">
@@ -109,36 +133,18 @@
   <div class="module-session-bar-top">
     <div class="module-session-bar-intro">
       <h2 class="module-session-bar-title">🧰 {{ i18n "module_builder_title" | default "Session Builder & Facilitator Materials" }}</h2>
-      <p class="module-session-bar-hint">{{ i18n "module_builder_hint" | default "Choose between alternative activities and activity variations below to tailor your workshop, then generate your facilitator's agenda, full slide deck, and printable materials." }}</p>
+      <p class="module-session-bar-hint">Open this module in the floating Agenda Builder to swap activity options, toggle individual slides, adjust timings, or insert breaks — or jump directly to the timed agenda or default slide deck.</p>
     </div>
     <div class="module-session-bar-actions">
-      <button type="button" id="btn-bar-view-agenda" class="action-btn primary">
-        📋 {{ i18n "module_view_agenda" | default "View Facilitators Agenda" }}
+      <button type="button" class="action-btn primary" data-agenda-load-module="{{ $modSlug }}">
+        🧰 Open in Agenda Builder
       </button>
-      <a href="#" id="btn-bar-launch-slides" class="action-btn module-slides-cta" target="_blank" rel="noopener">
-        📽️ {{ i18n "module_launch_slides" | default "Launch Full Slide Deck" }} <span aria-hidden="true">↗</span>
+      <a href="{{ $agendaBaseUrl }}?module={{ $modSlug }}" class="action-btn">
+        🖨️ Print Timed Agenda
       </a>
-      <a href="#module-outputs-section" id="btn-bar-jump-materials" class="action-btn">
-        🖨️ {{ i18n "module_worksheets_cards" | default "Worksheets & Cards" }}
+      <a href="{{ $presentBaseUrl }}?module={{ $modSlug }}" class="action-btn module-slides-cta" target="_blank" rel="noopener">
+        📽️ {{ i18n "module_launch_slides" | default "Launch Timed Slide Deck" }} <span aria-hidden="true">↗</span>
       </a>
-    </div>
-  </div>
-  <div class="module-session-stats" aria-live="polite" aria-atomic="true">
-    <div class="session-stat-pill">
-      <span class="stat-label">{{ i18n "module_est_total" | default "Estimated Total" }}:</span>
-      <strong id="stat-est-duration">—</strong>
-    </div>
-    <div class="session-stat-pill">
-      <strong id="stat-activities-count">0</strong>
-      <span class="stat-label" id="stat-activities-label">{{ i18n "module_activities_count" | default "activities" }}</span>
-    </div>
-    <div class="session-stat-pill">
-      <strong id="stat-decks-count">0</strong>
-      <span class="stat-label" id="stat-decks-label">{{ i18n "agenda_decks" | default "decks" }}</span>
-    </div>
-    <div class="session-stat-pill">
-      <strong id="stat-materials-count">0</strong>
-      <span class="stat-label">{{ i18n "module_worksheets_cards" | default "Worksheets & Cards" }}</span>
     </div>
   </div>
 </section>
@@ -237,117 +243,7 @@
   {{ end }}
 </div>
 
-{{ if $hasActivities }}
-<section id="module-outputs-section" class="module-outputs-section" aria-labelledby="module-outputs-heading">
-  <div class="module-outputs-header">
-    <div>
-      <h2 id="module-outputs-heading" class="module-outputs-title">🎯 {{ i18n "module_outputs_title" | default "Generate Session Materials" }}</h2>
-      <p class="module-outputs-subtitle">{{ i18n "module_outputs_subtitle" | default "Based on your selected activities and variations above." }}</p>
-    </div>
-    <div class="module-outputs-total-pill" aria-live="polite">
-      <span>{{ i18n "module_est_total" | default "Estimated Total" }}:</span>
-      <strong id="outputs-est-duration">—</strong>
-    </div>
-  </div>
-
-  <div class="module-selected-plan">
-    <div class="module-selected-plan-label">{{ i18n "module_selected_plan" | default "Your Selected Session Plan" }}</div>
-    <ol id="module-selected-plan-list" class="module-selected-plan-list"></ol>
-  </div>
-
-  <div class="module-outputs-grid">
-    <!-- Output 1: Full Facilitators Agenda -->
-    <div class="module-output-card output-agenda-card">
-      <div class="output-card-head">
-        <span class="output-card-icon" aria-hidden="true">📋</span>
-        <h3>{{ i18n "module_generate_agenda" | default "Full Facilitators Agenda" }}</h3>
-      </div>
-      <p class="output-card-desc">
-        Combines this module, your selected activities, chosen variations, timed steps, and every linked content element in a 2-column facilitator agenda layout (with facilitator notes and sources expanded).
-      </p>
-      <div class="output-card-actions">
-        <button type="button" id="btn-view-facilitator-agenda" class="action-btn primary">
-          📋 {{ i18n "module_view_agenda" | default "View Facilitators Agenda" }}
-        </button>
-        <button type="button" id="btn-print-facilitator-agenda-direct" class="action-btn">
-          🖨️ {{ i18n "module_print_agenda" | default "Print / Save as PDF" }}
-        </button>
-      </div>
-    </div>
-
-    <!-- Output 2: Full Slide Deck -->
-    <div class="module-output-card output-slides-card">
-      <div class="output-card-head">
-        <span class="output-card-icon" aria-hidden="true">📽️</span>
-        <h3>{{ i18n "module_launch_slides" | default "Launch Full Slide Deck" }}</h3>
-      </div>
-      <div class="slide-mode-toggle" role="radiogroup" aria-label="Slide presentation layout">
-        <label class="slide-mode-pill">
-          <input type="radio" name="module-slide-mode" value="linear" checked>
-          <span>{{ i18n "module_slide_mode_linear" | default "Continuous Linear" }}</span>
-        </label>
-        <label class="slide-mode-pill">
-          <input type="radio" name="module-slide-mode" value="2d">
-          <span>{{ i18n "module_slide_mode_2d" | default "2D Deck Grid" }}</span>
-        </label>
-      </div>
-      <ol id="module-slides-list" class="module-slides-ordered-list"></ol>
-      <div class="output-card-actions">
-        <a href="#" id="btn-launch-full-slides" class="action-btn primary" target="_blank" rel="noopener">
-          📽️ {{ i18n "module_launch_slides" | default "Launch Full Slide Deck" }} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Output 3: Printable Worksheets, Card Sets & Files -->
-    <div class="module-output-card output-materials-card">
-      <div class="output-card-head">
-        <span class="output-card-icon" aria-hidden="true">🖨️</span>
-        <h3>{{ i18n "module_worksheets_cards" | default "Worksheets & Cards" }}</h3>
-      </div>
-      <div class="module-materials-columns">
-        <div class="module-resource-group">
-          <h4 class="resource-group-title">📄 {{ i18n "module_worksheets_heading" | default "Printable Worksheets" }}</h4>
-          <ul id="module-worksheets-list" class="module-resource-list"></ul>
-        </div>
-        <div class="module-resource-group">
-          <h4 class="resource-group-title">🎴 {{ i18n "module_cards_heading" | default "Printable Card Sets" }}</h4>
-          <ul id="module-cards-list" class="module-resource-list"></ul>
-        </div>
-        <div class="module-resource-group" id="module-files-group" hidden>
-          <h4 class="resource-group-title">📁 {{ i18n "module_files_heading" | default "Attached Activity Files" }}</h4>
-          <ul id="module-files-list" class="module-resource-list"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-{{ end }}
 </div>
-
-{{ if $hasActivities }}
-<section id="module-facilitator-agenda-view" class="module-facilitator-agenda-view" hidden aria-label="{{ i18n "module_generate_agenda" | default "Full Facilitators Agenda" }}">
-  <div class="fa-toolbar">
-    <div class="fa-toolbar-left">
-      <button type="button" id="btn-fa-back" class="action-btn">
-        {{ i18n "module_back_to_builder" | default "← Back to Module Choices" }}
-      </button>
-    </div>
-    <div class="fa-toolbar-right">
-      <a href="#" id="btn-fa-slides" class="action-btn" target="_blank" rel="noopener">
-        📽️ {{ i18n "module_launch_slides" | default "Launch Full Slide Deck" }} <span aria-hidden="true">↗</span>
-      </a>
-      <button type="button" id="btn-fa-print" class="action-btn primary">
-        🖨️ {{ i18n "module_print_agenda" | default "Print / Save as PDF" }}
-      </button>
-    </div>
-  </div>
-  <div id="module-facilitator-agenda-body" class="fa-document"></div>
-</section>
-
-{{ partial "module-builder-data.html" . }}
-<script src="{{ "js/module-session-builder.js" | relURL }}" defer></script>
-{{ end }}
 {{ end }}
 
 {{ end }}

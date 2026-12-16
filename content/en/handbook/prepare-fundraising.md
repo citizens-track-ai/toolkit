@@ -1,6 +1,6 @@
 ---
 title: "Fundraising Guidance & Principles"
-description: "Ethical fundraising guidelines & financial transparency standards."
+description: "Fundraising guidelines & financial transparency standards."
 weight: 22
 group: guidance
 chapter: "prepare"
@@ -11,7 +11,9 @@ url: "/handbook/prepare/fundraising/"
 draft: false
 ---
 
-Deliberative community assemblies must maintain complete independence and community trust. When sourcing funds or sponsorship to support your event, adhere to the following six principles:
+The costs of hosting a community assembly depend on the context and assembly design. You may find that you need to carry out fundraising to support your assembly. 
+
+It is important for community assemblies to maintain independence and community trust. When sourcing funds or sponsorship for a Community Assembly on AI, please consider the following principles:
 
 ---
 
@@ -29,7 +31,7 @@ You may include an **optional donation** element within your event registration 
 
 - You are fully transparent about which legal entity will receive the funds and how they will be spent;
 - It is made explicitly clear that donations are 100% voluntary and will not affect registration, seating, or participation in any way;
-- You do not give the impression that donations are being made directly to the "Citizens’ Track on AI" unless you have prior written permission.
+- You do not give the impression that donations are being made directly to the "Citizens’ Track on AI" unless you have agreed to provide a share of funds to CTAI and have prior written permission from CTAI.
 
 ---
 

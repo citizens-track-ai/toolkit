@@ -1,19 +1,16 @@
 ---
-title: "Community Assembly Guidance"
-description: "A practical, step-by-step handbook covering preparation, participant recruitment, facilitation principles, and follow-up mechanisms for community assemblies on artificial intelligence."
+title: "Run a Community Assembly on AI"
+description: "Step-by-step guidance on how to organise and run a community assembly focussed on artificial intelligence."
 group: guidance
 stage: "overview"
 weight: 10
 url: "/handbook/"
 ---
 
-Based on the [Assemblis Community Assembly Guide](https://assemblis.org/en/about/guide/).
-
 <div class="handbook-framing-box" style="margin-bottom: 2rem;">
   <p class="handbook-framing-quote">
     “A community assembly is a structured, inclusive space where people come together to discuss issues affecting their communities, learn from one another, and develop practical actions to create positive impact.”
   </p>
-  <span class="handbook-framing-source">— Source: Assemblis Community Assembly Guide</span>
 </div>
 
 ## Handbook Stages & Guides
@@ -111,3 +108,7 @@ Based on the [Assemblis Community Assembly Guide](https://assemblis.org/en/about
     Register Your Assembly &rarr;
   </a>
 </div>
+
+
+
+Based on the [Assemblis Community Assembly Guide](https://assemblis.org/en/about/guide/).

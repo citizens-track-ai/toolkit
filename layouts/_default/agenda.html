@@ -1,0 +1,76 @@
+{{ define "main" }}
+
+<nav class="breadcrumbs">
+  <a href="{{ .Site.Home.RelPermalink }}">{{ i18n "home" | default "Home" }}</a>
+  <span>/</span>
+  <strong>{{ .Title }}</strong>
+</nav>
+
+<section id="agenda-page-view" class="activity-print-agenda-view" aria-label="{{ .Title }}">
+  <div id="agenda-controls-bar" class="pa-controls-bar">
+    <div class="pa-controls-grid">
+      <div class="pa-control-group">
+        <label class="pa-control-label" for="ap-start-time">{{ i18n "pa_start_time" | default "Start Time" }}</label>
+        <div class="pa-control-inline">
+          <input type="time" id="ap-start-time" class="pa-time-input" value="09:30">
+          <button type="button" id="btn-ap-start-zero" class="pa-mini-btn" title="Use 00:00 elapsed time">{{ i18n "pa_reset_zero" | default "00:00" }}</button>
+        </div>
+      </div>
+
+      <div class="pa-control-group pa-length-group" id="ap-length-group">
+        <label class="pa-control-label" for="ap-length-input">
+          {{ i18n "pa_session_length" | default "Session Length" }}
+          <span id="ap-length-range-hint" class="pa-range-hint"></span>
+          <span id="ap-custom-badge" class="pa-custom-badge" hidden>{{ i18n "pa_custom_times" | default "Custom" }}</span>
+        </label>
+        <div class="pa-control-inline">
+          <input type="range" id="ap-length-range" class="pa-length-slider" min="5" max="480" step="5" value="60">
+          <div class="pa-number-wrap">
+            <input type="number" id="ap-length-input" class="pa-length-number" min="1" max="1440" step="1" value="60">
+            <span class="pa-unit-label">{{ i18n "agenda_min_plural" | default "mins" }}</span>
+          </div>
+          <button type="button" id="btn-ap-reset-times" class="pa-mini-btn" hidden>{{ i18n "pa_reset_times" | default "Reset Times" }}</button>
+        </div>
+      </div>
+
+      <div class="pa-control-group pa-breakdown-group">
+        <label class="pa-toggle-label">
+          <input type="checkbox" id="ap-toggle-breakdown">
+          <span>{{ i18n "pa_show_breakdown" | default "Slide/resource breakdown" }}</span>
+        </label>
+      </div>
+
+      <div class="pa-control-actions">
+        <button type="button" id="btn-ap-edit-builder" class="action-btn">
+          🧰 Edit in Builder
+        </button>
+        <button type="button" id="btn-ap-copy-link" class="action-btn">
+          🔗 {{ i18n "pa_copy_permalink" | default "Copy Permalink" }}
+        </button>
+        <span id="ap-copy-status" class="pa-copy-status" role="status" aria-live="polite"></span>
+        <a href="#" id="btn-ap-launch-slides" class="action-btn" target="_blank" rel="noopener">
+          📽️ Timed Slide Deck ↗
+        </a>
+        <button type="button" id="btn-ap-print" class="action-btn primary">
+          🖨️ {{ i18n "pa_print_pdf" | default "Print / Save PDF" }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="agenda-empty-picker" class="agenda-empty-picker" hidden></div>
+  <div id="agenda-document" class="pa-document">
+    <p style="color: var(--color-slate);">Loading timed agenda…</p>
+  </div>
+</section>
+
+<script src="{{ "js/agenda-core.js" | relURL }}?v={{ now.Unix }}" defer></script>
+<script
+  id="agenda-page-script"
+  src="{{ "js/agenda-page.js" | relURL }}?v={{ now.Unix }}"
+  data-catalog-url="{{ "agenda-catalog.json" | relLangURL }}?v={{ now.Unix }}"
+  data-fallback-catalog-url="{{ "agenda-catalog.json" | relURL }}?v={{ now.Unix }}"
+  defer
+></script>
+
+{{ end }}

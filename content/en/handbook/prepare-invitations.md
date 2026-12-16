@@ -88,14 +88,6 @@ Our community's recommendations will feed directly into local decision-makers an
 Registered assemblies are encouraged to use the **Citizens’ Track on AI** name and logo on outreach flyers, event slides, and write-ups, provided the following attribution guidelines are observed:
 
 <div class="guidance-grid-2">
-  <div style="background: rgba(255, 95, 111, 0.08); border: 2px solid var(--ct-color-coral, #FF5F6F); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h4 style="margin: 0 0 0.5rem; color: #7C0018; font-weight: 800; font-size: 1rem;">❌ What NOT to Say</h4>
-    <ul style="margin: 0; padding-inline-start: 1.2rem; font-size: 0.92rem; color: #55141E; line-height: 1.55;">
-      <li><strong>Do not state:</strong> “Organised by the Citizens’ Track on AI.” (Unless CTAI is the direct legal host).</li>
-      <li><strong>Do not suggest:</strong> That CTAI endorses specific political parties, candidates, or commercially branded AI products.</li>
-      <li><strong>Do not imply:</strong> That participant donations are being made directly to CTAI without prior written agreement.</li>
-    </ul>
-  </div>
 
   <div style="background: rgba(0, 216, 180, 0.08); border: 2px solid var(--ct-color-reef-teal, #00D8B4); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
     <h4 style="margin: 0 0 0.5rem; color: #005043; font-weight: 800; font-size: 1rem;">✅ What You CAN Say</h4>
@@ -106,4 +98,14 @@ Registered assemblies are encouraged to use the **Citizens’ Track on AI** name
       <li>Display the official CTAI logo on agendas, cards, and assembly reports.</li>
     </ul>
   </div>
+
+  <div style="background: rgba(255, 95, 111, 0.08); border: 2px solid var(--ct-color-coral, #FF5F6F); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
+    <h4 style="margin: 0 0 0.5rem; color: #7C0018; font-weight: 800; font-size: 1rem;">❌ What NOT to Say</h4>
+    <ul style="margin: 0; padding-inline-start: 1.2rem; font-size: 0.92rem; color: #55141E; line-height: 1.55;">
+      <li><strong>Do not state:</strong> “Organised by the Citizens’ Track on AI.” - Emphasise the local group organising the assembly.</li>
+      <li><strong>Do not suggest:</strong> That CTAI endorses specific political parties, candidates, or commercially branded AI products.</li>
+      <li><strong>Do not imply:</strong> That any participant donations to cover venue and refreshment costs are being made to CTAI.</li>
+    </ul>
+  </div>
+
 </div>

@@ -9,6 +9,39 @@
       {{ block "main" . }}{{ end }}
     </main>
     {{ partial "footer.html" . }}
+    {{- $localesData := site.Data.locales -}}
+    {{- $curLang := site.Language.Lang -}}
+    {{- $curMeta := index $localesData $curLang -}}
+    {{- $baseLang := cond (ne $curMeta nil) (index $curMeta "base_lang" | default "en") "en" -}}
+    {{- $agendaPage := .Site.GetPage "agenda" -}}
+    {{- $presentPage := .Site.GetPage "present" -}}
+    {{- if ne $baseLang $curLang -}}
+      {{- range hugo.Sites -}}
+        {{- if eq .Language.Lang $baseLang -}}
+          {{- if not $agendaPage -}}{{- $agendaPage = .GetPage "agenda" -}}{{- end -}}
+          {{- if not $presentPage -}}{{- $presentPage = .GetPage "present" -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- range hugo.Sites -}}
+      {{- if eq .Language.Lang "en" -}}
+        {{- if not $agendaPage -}}{{- $agendaPage = .GetPage "agenda" -}}{{- end -}}
+        {{- if not $presentPage -}}{{- $presentPage = .GetPage "present" -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $agendaBaseUrl := cond (ne $agendaPage nil) $agendaPage.RelPermalink ("agenda/" | relURL) -}}
+    {{- $presentBaseUrl := cond (ne $presentPage nil) $presentPage.RelPermalink ("present/" | relURL) -}}
+    <div
+      id="agenda-builder-boot"
+      data-catalog-url="{{ "agenda-catalog.json" | relLangURL }}?v={{ now.Unix }}"
+      data-fallback-catalog-url="{{ "agenda-catalog.json" | relURL }}?v={{ now.Unix }}"
+      data-agenda-base-url="{{ $agendaBaseUrl }}"
+      data-present-base-url="{{ $presentBaseUrl }}"
+      data-css-url="{{ "css/agenda-builder.css" | relURL }}?v={{ now.Unix }}"
+      data-core-js-url="{{ "js/agenda-core.js" | relURL }}?v={{ now.Unix }}"
+      data-drawer-js-url="{{ "js/agenda-builder-drawer.js" | relURL }}?v={{ now.Unix }}"
+      hidden
+    ></div>
     <script>
       (function() {
         try {
@@ -17,6 +50,96 @@
             document.querySelectorAll('.regional-variant-badge[data-variant-locale="' + pref + '"]').forEach(function(el) {
               el.classList.add('is-preferred-match');
             });
+          }
+        } catch (e) {}
+
+        var boot = document.getElementById('agenda-builder-boot');
+        if (!boot) return;
+        var loadPromise = null;
+
+        function loadScript(src) {
+          return new Promise(function(resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        }
+
+        function ensureDrawerLoaded() {
+          if (window.CTAgendaDrawer) return Promise.resolve(window.CTAgendaDrawer);
+          if (loadPromise) return loadPromise;
+          loadPromise = new Promise(function(resolve, reject) {
+            if (!document.querySelector('link[data-ct-agenda-css]')) {
+              var l = document.createElement('link');
+              l.rel = 'stylesheet';
+              l.href = boot.dataset.cssUrl;
+              l.setAttribute('data-ct-agenda-css', '1');
+              document.head.appendChild(l);
+            }
+            var corePromise = window.CTAgendaCore
+              ? Promise.resolve()
+              : loadScript(boot.dataset.coreJsUrl);
+            corePromise
+              .then(function() { return loadScript(boot.dataset.drawerJsUrl); })
+              .then(function() { resolve(window.CTAgendaDrawer); })
+              .catch(function(err) { loadPromise = null; reject(err); });
+          });
+          return loadPromise;
+        }
+
+        window.CTAgendaBoot = {
+          openBuilder: function(trigger) {
+            return ensureDrawerLoaded().then(function(d) { return d.open(trigger); });
+          },
+          openWithState: function(state, trigger) {
+            return ensureDrawerLoaded().then(function(d) { return d.loadStateAndOpen(state, trigger); });
+          }
+        };
+
+        document.addEventListener('click', function(e) {
+          var openBtn = e.target.closest('[data-open-agenda-builder]');
+          if (openBtn) {
+            e.preventDefault();
+            ensureDrawerLoaded().then(function(d) { d.open(openBtn); });
+            return;
+          }
+          var modBtn = e.target.closest('[data-agenda-load-module]');
+          if (modBtn) {
+            e.preventDefault();
+            ensureDrawerLoaded().then(function(d) { d.loadModule(modBtn.dataset.agendaLoadModule, modBtn); });
+            return;
+          }
+          var actBtn = e.target.closest('[data-agenda-add-activity]');
+          if (actBtn) {
+            e.preventDefault();
+            ensureDrawerLoaded().then(function(d) {
+              d.addActivity(actBtn.dataset.agendaAddActivity, actBtn.dataset.agendaStage || '', actBtn);
+            });
+            return;
+          }
+          var contentBtn = e.target.closest('[data-agenda-add-content]');
+          if (contentBtn) {
+            e.preventDefault();
+            ensureDrawerLoaded().then(function(d) { d.addContent(contentBtn.dataset.agendaAddContent, contentBtn); });
+          }
+        });
+
+        try {
+          var rawDraft = localStorage.getItem('ct_agenda_builder_draft_v1');
+          if (rawDraft) {
+            var parsed = JSON.parse(rawDraft);
+            var count = parsed && Array.isArray(parsed.it) ? parsed.it.length : 0;
+            if (count > 0 && !document.getElementById('agenda-page-view')) {
+              var pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'ab-floating-pill';
+              pill.setAttribute('data-open-agenda-builder', '1');
+              pill.textContent = '🧰 Agenda Draft (' + count + ')';
+              document.body.appendChild(pill);
+            }
           }
         } catch (e) {}
       })();

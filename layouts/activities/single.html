@@ -8,15 +8,43 @@
   <strong>{{ .Title }}</strong>
 </nav>
 
+{{- $localesData := site.Data.locales -}}
+{{- $curLang := site.Language.Lang -}}
+{{- $curMeta := index $localesData $curLang -}}
+{{- $baseLang := cond (ne $curMeta nil) (index $curMeta "base_lang" | default "en") "en" -}}
+{{- $agendaPage := .Site.GetPage "agenda" -}}
+{{- if and (not $agendaPage) (ne $baseLang $curLang) -}}
+  {{- range hugo.Sites -}}
+    {{- if and (not $agendaPage) (eq .Language.Lang $baseLang) -}}
+      {{- $agendaPage = .GetPage "agenda" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $agendaPage -}}
+  {{- range hugo.Sites -}}
+    {{- if and (not $agendaPage) (eq .Language.Lang "en") -}}
+      {{- $agendaPage = .GetPage "agenda" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $agendaBaseUrl := cond (ne $agendaPage nil) $agendaPage.RelPermalink ("agenda/" | relURL) -}}
+{{- $actSlug := "" -}}
+{{- with .File -}}{{- $actSlug = .TranslationBaseName -}}{{- end -}}
+
 <div class="view-switcher-bar activity-view-switcher">
   <div class="view-tabs" role="tablist">
-    <button type="button" class="view-tab active" id="tab-activity-page" data-activity-view="standard" role="tab" aria-selected="true">
+    <span class="view-tab active" aria-current="page">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
       {{ i18n "activity_view_page" | default "Activity View" }}
-    </button>
-    <button type="button" class="view-tab" id="tab-activity-print-agenda" data-activity-view="agenda" role="tab" aria-selected="false">
+    </span>
+    <a href="{{ $agendaBaseUrl }}?activity={{ $actSlug }}" class="view-tab" style="text-decoration:none;">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
       {{ i18n "activity_print_agenda" | default "Print Agenda" }}
+    </a>
+  </div>
+  <div class="view-actions">
+    <button type="button" class="action-btn" data-agenda-add-activity="{{ $actSlug }}">
+      🧰 Add to Agenda Builder
     </button>
   </div>
 </div>
@@ -229,59 +257,5 @@
 {{ end }}
 
 </div>
-
-<section id="activity-print-agenda-view" class="activity-print-agenda-view" hidden aria-label="{{ i18n "activity_print_agenda" | default "Print Agenda" }}">
-  <div class="pa-controls-bar">
-    <div class="pa-controls-grid">
-      <div class="pa-control-group">
-        <label class="pa-control-label" for="pa-start-time">{{ i18n "pa_start_time" | default "Start Time" }}</label>
-        <div class="pa-control-inline">
-          <input type="time" id="pa-start-time" class="pa-time-input" value="00:00">
-          <button type="button" id="btn-pa-start-zero" class="pa-mini-btn" title="Use 00:00 elapsed time">{{ i18n "pa_reset_zero" | default "00:00" }}</button>
-        </div>
-      </div>
-
-      <div class="pa-control-group pa-length-group">
-        <label class="pa-control-label" for="pa-length-input">
-          {{ i18n "pa_session_length" | default "Session Length" }}
-          <span id="pa-length-range-hint" class="pa-range-hint"></span>
-          <span id="pa-custom-badge" class="pa-custom-badge" hidden>{{ i18n "pa_custom_times" | default "Custom" }}</span>
-        </label>
-        <div class="pa-control-inline">
-          <input type="range" id="pa-length-range" class="pa-length-slider" min="5" max="120" step="5" value="30">
-          <div class="pa-number-wrap">
-            <input type="number" id="pa-length-input" class="pa-length-number" min="1" max="600" step="1" value="30">
-            <span class="pa-unit-label">{{ i18n "agenda_min_plural" | default "mins" }}</span>
-          </div>
-          <button type="button" id="btn-pa-reset-times" class="pa-mini-btn" hidden>{{ i18n "pa_reset_times" | default "Reset Times" }}</button>
-        </div>
-      </div>
-
-      <div class="pa-control-group pa-breakdown-group">
-        <label class="pa-toggle-label">
-          <input type="checkbox" id="pa-toggle-breakdown">
-          <span>{{ i18n "pa_show_breakdown" | default "Slide/resource breakdown" }}</span>
-        </label>
-      </div>
-
-      <div class="pa-control-actions">
-        <button type="button" id="btn-pa-copy-link" class="action-btn">
-          🔗 {{ i18n "pa_copy_permalink" | default "Copy Permalink" }}
-        </button>
-        <span id="pa-copy-status" class="pa-copy-status" role="status" aria-live="polite"></span>
-        <button type="button" id="btn-pa-print" class="action-btn primary">
-          🖨️ {{ i18n "pa_print_pdf" | default "Print / Save PDF" }}
-        </button>
-      </div>
-    </div>
-
-    <div id="pa-choices-bar" class="pa-choices-bar" hidden></div>
-  </div>
-
-  <div id="pa-document" class="pa-document"></div>
-</section>
-
-{{ partial "activity-print-agenda-data.html" . }}
-<script src="{{ "js/activity-print-agenda.js" | relURL }}" defer></script>
 
 {{ end }}

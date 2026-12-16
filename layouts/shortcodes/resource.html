@@ -1,0 +1,56 @@
+{{- $ref := .Get "page" | default (.Get 0) | default "" | strings.TrimPrefix "/" | strings.TrimSuffix "/" -}}
+{{- $localesData := hugo.Data.locales -}}
+{{- $curSite := .Page.Site -}}
+{{- $curLang := $curSite.Language.Lang -}}
+{{- $curMeta := index $localesData $curLang -}}
+{{- $baseLang := cond (ne $curMeta nil) (index $curMeta "base_lang" | default "en") "en" -}}
+
+{{- $target := false -}}
+{{- if $ref -}}
+  {{- with $curSite.GetPage $ref -}}
+    {{- $target = . -}}
+  {{- end -}}
+  {{- if and (not $target) (ne $baseLang $curLang) -}}
+    {{- range hugo.Sites -}}
+      {{- if and (not $target) (eq .Language.Lang $baseLang) -}}
+        {{- with .GetPage $ref -}}
+          {{- $target = . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $target -}}
+    {{- range hugo.Sites -}}
+      {{- if and (not $target) (eq .Language.Lang "en") -}}
+        {{- with .GetPage $ref -}}
+          {{- $target = . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $badge := .Get "badge" | default (i18n "resource_label" | default "Resource") -}}
+{{- $title := .Get "title" | default (cond (ne $target false) $target.Title "") -}}
+{{- $desc := .Get "description" | default (cond (ne $target false) ($target.Params.description | default "") "") -}}
+{{- $cta := .Get "cta" | default (i18n "view_resource" | default "View Resource") -}}
+{{- $href := .Get "url" | default (cond (ne $target false) $target.RelPermalink "") -}}
+
+{{- if and (not $target) (not (.Get "url")) -}}
+  {{- warnf "Shortcode resource: page %q could not be resolved on %s." $ref .Page.File.Path -}}
+{{- end -}}
+
+<div class="subpage-bridge-card">
+  <div class="subpage-bridge-body">
+    <span class="subpage-bridge-badge">{{ $badge }}</span>
+    {{- if $title -}}
+      <h4 class="subpage-bridge-title">{{ $title }}</h4>
+    {{- end -}}
+    {{- if $desc -}}
+      <p class="subpage-bridge-desc">{{ $desc }}</p>
+    {{- end -}}
+  </div>
+  {{- if $href -}}
+    <a href="{{ $href }}" class="view-item-link subpage-bridge-cta">{{ $cta }} &rarr;</a>
+  {{- end -}}
+</div>

@@ -113,6 +113,10 @@ It should be possible to open a module in the agenda builder, and then set the s
 
 Suggest approach, noting anything this could replace in the current site setup
 
+12. The agenda builder looks good - but can we explore a few tweaks.
+
+1. When clicking 'Add to agenda' 
+
 ## NOTES
 
 * When merging this handbook branch to staging and main - make sure the config.yml is updated to edit staging instead of handbook in future.

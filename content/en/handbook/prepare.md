@@ -10,32 +10,97 @@ url: "/handbook/prepare/"
 draft: false
 ---
 
-## Question 1: What Topic(s) Do You Want to Address?
+## Question 1: What topic(s) do you want to address?
 
-This toolkit provides ready-made materials and session plans you can use to explore different issues around AI. 
+<div class="post-it-line" data-c1="yellow" data-c2="blue" data-c3="teal">
 
-You don't need to be an expert on the topics to facilitate a deliberation. The modules provide all the background you will need. 
+* A community dialogue on AI
+* Data Centre Assembly
+* Intergenerational Assembly on AI & Education
 
-Each module can be used to explore an issue in general, or you can focus discussion on a particular question, event or issue that matters to your community.  gi
+</div>
 
-| Module Title | Focus &amp; Deliberative Objective | Status &amp; Availability |
-| :--- | :--- | :--- |
-| **Perspectives on AI** | An introduction to AI; exploring community hopes and fears; understanding who can control and shape AI; developing ideas for action. | <span style="background: #E6F7FF; color: #0050B3; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Draft Published</span> |
-| **AI Safety and Security** | Examining current and future risks of AI systems, and measures needed for public safety and security. | <span style="background: #FFF7E6; color: #D46B08; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Coming Dec 2026</span> |
-| **AI, Data &amp; Data Centres** | Responding to public concerns about data infrastructure, resource use (water/energy), and alternative models. | <span style="background: #FFF7E6; color: #D46B08; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Coming Dec 2026</span> |
-| **AI, Language and Diversity** | Focusing on the impacts of AI on cultural heritage, regional languages, indigenous knowledge, and diversity. | <span style="background: #FFF7E6; color: #D46B08; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Coming Jan 2027</span> |
-| **AI in Education** | Supporting student, teacher, and parent conversations about AI in schools, colleges, and universities. | <span style="background: #F5F5F5; color: #595959; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 700; font-size: 0.85rem;">Planned / TBC</span> |
+There are many different ways to focus an assembly. 
 
-You can also browse our [Voice to Impact Opportunities](/handbook/follow-up/#target-opportunities) to see which active multilateral consultations your assembly can feed into.
+The pre-prepared **perspectives on AI agenda and resources** in this toolkit can be used to hold an stand-alone assembly exploring broad community hopes and fears around AI. Or it can be used to provide the groundwork for a longer assembly that includes sessions or parallel breakouts that look at specific topics in more depth, such as:
 
-> [!IMPORTANT]
-> **Workshop Timing Rule:** Allow **four hours** for an assembly addressing one topic, and at least **two additional hours** for each subsequent topic.
+* Data centres and infrastructure
+* AI, safety and security
+* AI, children and education
+* AI, language and diversity
+* AI and health
+
+You can also run a focussed assembly just on one of the topics above, or you can design an assembly around your own question.
+
+The important thing is that your assembly plan includes four key stages:
+
+<div class="sequence-steps">
+
+* **Welcome**
+  Creating an inclusive environment where everyone can contribute.
+* **Lived-experience & learning**
+  Valuing what every participant brings, and introducing new knowledge and perspectives.
+* **Deliberation**
+  Respectful exploration of different views, exploring areas of agreement and difference.
+* **Identifying actions**
+  Considering local action, and actions to ask power-holders to take.
+
+</div>
+
+Your choice of topic(s) will affect how you describe your assembly, who you invite, the inputs you need for stage 2, and the question you set in stage 3. 
+
+> [!TIMING] Timing tip
+>  Allow at least 4 hours for an assembly addressing a single question. If you cover multiple topics, allow at least two additional hours for each topic. 
+
+### Focus and framing: describing your assembly
+
+Once you have identified your topic(s) consider the framing you will use. The way an assembly is described influences who chooses to register, how participants perceive the purpose of the day, what actions follow, and how local power-holders might react to it. 
+
+Look at the three exampless below:
+
+<div class="card-list-grid cols-3 card-list-accented">
+
+* *Framing Option A*
+
+  #### Exploring Community Attitudes
+
+  > “Join us for a day learning about how AI affects [City/Town] and sharing your views on the future of technology.”
+
+  **Consider:** Who will you present the community’s findings to locally after the assembly?
+
+* *Framing Option B*
+
+  #### Recommending to Decision-Makers
+
+  > “Tech executives and global leaders have been deciding how AI should work. It’s time for everyday people to have our say.”
+
+  **Consider:** Review target opportunities (such as the UN Global Dialogue) that recommendations will feed into.
+
+* *Framing Option C*
+
+  #### In Response to an Event or Issue
+
+  > “AI Data Centres in Focus: Get informed, get engaged, and shape our local response.”
+
+  **Consider:** If the issue you will talk about is highly contested locally make sure you can create space to explore common ground, rather than repeat entrenched positions.
+
+</div>
+
+> [!QUESTION] Consider
+> Which framing would work best for your community and your assembly goals?
 
 ---
 
 ## Question 2: Who are your going to invite and how?
 
 An assembly could involve anything from 5 to 500 people and could last between 4 hours and 2 days. However, most community assemblies invite **15 to 50 participants** to come together for **one or two days**.
+
+There are a range of different recruitment methods you could use, each with their own considerations to address:
+
+1. Run an assembly with an existing group
+2. Send targetted invitations
+3. Run an open call for participants
+4. Use sortition (civic lottery)
 
 Remember: assemblies work best with diverse participation. 
 
@@ -93,14 +158,14 @@ Remember: assemblies work best with diverse participation.
         </td>
         <td style="padding: 1rem; vertical-align: top;">
           <ul style="margin: 0; padding-inline-start: 1.2rem;">
-            <li>Promote via tenant associations, public libraries, sports clubs, community radio, and social media.</li>
+            <li>Promote via tenant associations, public libraries, sports clubs, community radio, or social media.</li>
             <li>Attend existing physical gatherings to let people know directly.</li>
           </ul>
         </td>
         <td style="padding: 1rem; vertical-align: top; color: var(--color-slate, #4a5565);">
           <ul style="margin: 0; padding-inline-start: 1.2rem;">
             <li><strong>Avoid "first-come, first-served":</strong> If capacity is limited, select from applicants to intentionally balance age, background, and perspective.</li>
-            <li>Encourage residents to <em>nominate a neighbour or peer</em> to reach individuals who wouldn’t normally self-select.</li>
+            <li>Encourage residents to <em>nominate a neighbour or peer</em> to reach individuals who wouldn’t normally volunteer themselves.</li>
           </ul>
         </td>
       </tr>
@@ -125,110 +190,73 @@ Remember: assemblies work best with diverse participation.
   </table>
 </div>
 
-> **Recruitment Worksheet Available:** [Page 10 of the Assemblis Community Assembly Guide](https://assemblis.org/en/guide/) contains a dedicated worksheet to help you map your community and plan your outreach strategy.
+{{< resource page="handbook/prepare-invitations" cta="View Invitation Templates" >}}
+
+> [!RESOURCE] Recruitment Worksheet Available
+> [Page 10 of the Assemblis Community Assembly Guide](https://assemblis.org/en/guide/) contains a dedicated worksheet to help you map your community and plan your outreach strategy.
 
 ---
 
-## Question 3: How Will You Focus Your Assembly?
+## Question 3: Who will be on your team?
 
-The way an assembly is described influences who chooses to register, how participants perceive the purpose of the day, and what actions follow.
+Most community assemblies are a team effort. You might need to work with:
 
-<div class="guidance-grid-3">
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem; display: flex; flex-direction: column;">
-    <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-cerulean, #40A9FF); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">Framing Option A</span>
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">Exploring Community Attitudes</h3>
-    <blockquote style="margin: 0 0 0.75rem; padding: 0.75rem 1rem; font-size: 0.9rem; font-style: italic; background: rgba(64,169,255,0.08); border-inline-start: 3px solid var(--ct-color-cerulean);">
-      “Join us for a day learning about how AI affects [City/Town] and sharing your views on the future of technology.”
-    </blockquote>
-    <p style="font-size: 0.88rem; color: var(--color-slate, #4a5565); margin: 0; margin-top: auto;">
-      <strong>Consider:</strong> Who will you present the community’s findings to locally after the assembly?
-    </p>
-  </div>
+<div class="card-list-grid">
 
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem; display: flex; flex-direction: column;">
-    <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-reef-teal, #00D8B4); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">Framing Option B</span>
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">Recommending to Decision-Makers</h3>
-    <blockquote style="margin: 0 0 0.75rem; padding: 0.75rem 1rem; font-size: 0.9rem; font-style: italic; background: rgba(0,216,180,0.08); border-inline-start: 3px solid var(--ct-color-reef-teal);">
-      “Tech executives and global leaders have been deciding how AI should work. It’s time for everyday people to have our say.”
-    </blockquote>
-    <p style="font-size: 0.88rem; color: var(--color-slate, #4a5565); margin: 0; margin-top: auto;">
-      <strong>Consider:</strong> Review target opportunities (such as the UN Global Dialogue) that recommendations will feed into.
-    </p>
-  </div>
+1. **Co-organisers**
+  Who can share the work of planning the assembly, and act as a sounding board for design decisions.
+2. **An administrator**
+  Someone who is great at making sure venues and refreshments are arranged, participants get clear information in advance, and any expenses get paid. 
+3. **Facilitators**
+  A lead fascilitator for the assembly, and facilitators to support any break-out groups.
+4. **Notetakers** 
+  Dedicated individuals to capture discussion nuances, quotes, and consensus points accurately.
+5. **Interpreters** 
+  Helpful if you will be working with a multi-lingual group
+6. **Domain experts** 
+  Who can help review materials in advance, or attend on the day to provide input during learning sessions. 
+7. **Mentors** 
+  Who can help you and your team think about particular challenges, and help you to reflect on skill development to run an assembly. 
+8. **External stakeholders** 
+  Who can attend as observers, or commit to meeting before or after your assembly to engage with participant views. 
 
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem; display: flex; flex-direction: column;">
-    <span style="font-size: 0.8rem; font-weight: 800; color: var(--ct-color-goldenrod, #FFC440); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">Framing Option C</span>
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ct-color-fjord, #00447C);">In Response to an Event or Issue</h3>
-    <blockquote style="margin: 0 0 0.75rem; padding: 0.75rem 1rem; font-size: 0.9rem; font-style: italic; background: rgba(255,196,64,0.12); border-inline-start: 3px solid var(--ct-color-goldenrod);">
-      “AI Data Centres in Focus: Get informed, get engaged, and shape our local community's energy and environmental response.”
-    </blockquote>
-    <p style="font-size: 0.88rem; color: var(--color-slate, #4a5565); margin: 0; margin-top: auto;">
-      <strong>Consider:</strong> If highly contested locally, ensure space to explore common ground rather than duplicating entrenched debate.
-    </p>
-  </div>
 </div>
 
-<div class="subpage-bridge-card" style="background: #FFFFFF; border: 2px solid var(--ct-color-cerulean, #40A9FF); border-radius: var(--radius-md, 12px); padding: 1.5rem 1.75rem; margin: 1.5rem 0 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-  <div>
-    <span style="font-size: 0.82rem; font-weight: 800; color: var(--ct-color-cerulean); text-transform: uppercase;">Sub-Guide Available</span>
-    <h4 style="margin: 0.25rem 0 0.35rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">Invitation &amp; Branding Guidance</h4>
-    <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565);">Access customizable text templates for direct invitations, calls for interest, and official CTAI brand usage rules.</p>
-  </div>
-  <a href="/handbook/prepare/invitations/" class="view-item-link" style="background: var(--ct-color-fjord, #00447C); color: #fff; padding: 0.6rem 1.25rem; border-radius: 8px; font-weight: 700; text-decoration: none;">
-    View Invitation Templates &rarr;
-  </a>
-</div>
+In many cases you may be able to find volunteers to take on these roles. In some cases, you may need to budget for support for particular roles.
+
+> [!QUESTION] Consider
+> Who can you can invite to work with you on making your assembly a success? 
 
 ---
 
 ## Question 4: What Resources Will You Need?
 
-A Community Assembly does not need to be expensive: it can often be delivered by partnering with local organisations and volunteers. Consider the following 10 resource elements:
+A community assembly does not need to be expensive: it can often be delivered by partnering with local organisations and volunteers. Access to the following resources can help to create an inclusive assembly:
 
-<div class="guidance-resources-grid">
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">1. Host Organisation</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Handles micro-grants, event insurance, room bookings, and ongoing community follow-up.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">2. Accessible Venue</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Step-free access, good natural light, near public transport, and flexible table seating.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">3. Refreshments &amp; Food</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Healthy drinks, snacks, and lunch catering to all dietary needs. Creates a caring, relaxed atmosphere.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">4. Printing &amp; Stationery</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Full-colour printed worksheets, cards, flip-charts, post-it notes, and pens (or Miro/Zoom for online).</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">5. Facilitators</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Table facilitators to guide small group deliberations (recommended ratio: 1 facilitator per 6–8 participants).</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">6. Notetakers</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Dedicated individuals to capture discussion nuances, quotes, and consensus points accurately.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">7. Travel Support</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Covering bus, train, or taxi fares so that no participant is excluded by travel cost.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">8. Childcare &amp; Caregiving Support</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Caregiving stipends or on-site childcare to remove participation barriers for parents and carers.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">9. Accessibility Support</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Large-print cards, hearing loops, sign language interpretation, translation, or personal support workers.</p>
-  </div>
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: 10px; padding: 1.25rem;">
-    <h4 style="margin: 0 0 0.35rem; color: var(--ct-color-fjord, #00447C);">10. Participant Stipends</h4>
-    <p style="margin: 0; font-size: 0.9rem; color: var(--color-slate, #4a5565);">Modest honorariums or vouchers recognizing participants' time and ensuring hourly wage-earners can take part.</p>
-  </div>
+<div class="checklist-list">
+
+- [ ] **Host Organisation**
+  Handles finances, event insurance, room bookings, and ongoing community follow-up.
+- [ ] **Accessible Venue**
+  Step-free access, good natural light, near public transport, and flexible table seating.
+- [ ] **Refreshments & Food**
+  Healthy drinks, snacks, and lunch catering to all dietary needs. Creates a caring, relaxed atmosphere.
+- [ ] **Printing & Stationery**
+  Full-colour printed worksheets, cards, flip-charts, post-it notes, and pens (or Miro/Zoom for online).
+- [ ] **Accessibility Support**
+  Large-print cards, hearing loops, sign language interpretation, translation, or personal support workers.
+- [ ] **Travel Support**
+  Covering bus, train, or taxi fares so that no participant is excluded by travel cost.
+- [ ] **Childcare & Caregiving Support**
+  Caregiving stipends or on-site childcare to remove participation barriers for parents and carers.
+- [ ] **Participant Recognition**
+  Modest honorariums or vouchers can recognize the time that participants have given up to join an assembly, and/or remove barriers that might mean participants who would otherwise lose income by attending can take part.
+
 </div>
 
-**ADD FUNDRAISING PRINCIPLES**
+
+
+{{< resource page="handbook/prepare-fundraising" cta="View Fundraising Guidance" >}}
 
 ---
 
@@ -236,25 +264,37 @@ A Community Assembly does not need to be expensive: it can often be delivered by
 
 Deliberation achieves true power when participants see concrete follow-through. Plan for three complementary output pathways:
 
-<div class="guidance-grid-3">
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">1. Community Actions</h3>
-    <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Participants identify individual and collective initiatives. Support working groups to self-organise, hold follow-up meetings, and secure early "quick wins" that build local confidence and ongoing momentum.
-    </p>
-  </div>
 
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">2. PAVE &amp; Global Impact</h3>
-    <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Upload your assembly report and priority statements to Assemblis AI and the PAVE Data Commons. Your community will appear on the global map, and findings will be amplified in international policy forums.
-    </p>
-  </div>
 
-  <div style="background: var(--ct-bg-surface-subtle, #F8F7F2); border: 1px solid var(--ct-border-default, #DCD9CD); border-radius: var(--radius-md, 12px); padding: 1.5rem;">
-    <h3 style="margin: 0 0 0.5rem; font-size: 1.15rem; color: var(--ct-color-fjord, #00447C);">3. Targeted Local Policy</h3>
-    <p style="margin: 0; font-size: 0.92rem; color: var(--color-slate, #4a5565); line-height: 1.55;">
-      Present recommendations directly to local decision-makers: send joint letters to local councillors or MPs, submit evidence to parliamentary committees, or host a town-hall feedback briefing.
-    </p>
-  </div>
+<div class="card-list-grid">
+
+1. **Community Actions**
+   Participants identify individual and collective initiatives. Support working groups to self-organise, hold follow-up meetings, and secure early "quick wins" that build local confidence and ongoing momentum.
+2. **PAVE &amp; Global Impact**
+  Upload your assembly report and priority statements to Assemblis AI and the PAVE Data Commons. Your community will appear on the global map, and findings will be amplified in international policy forums.
+3. **Targeted Local Policy**
+  Present recommendations directly to local decision-makers: send joint letters to local politicians, submit evidence to parliamentary committees, or host a town-hall feedback briefing.
+
 </div>
+
+
+## What next?
+
+Now that you have thought about some of the key design decisions about your assembly, it's time to take a look at the **pre-prepared toolkit agendas and activities**, and then consider the guidance for session facilitation.
+
+<div class="write-in-form">
+
+We will run a community assembly on the topic of:
+
+Target date and location:
+
+We will invite:
+
+We will focus around:
+
+The main resources we need are:
+
+</div>
+
+
+

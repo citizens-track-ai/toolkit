@@ -122,7 +122,7 @@
               {{ if eq .Params.stage "prepare" }}STAGE 1 &middot; PREPARE{{ else if eq .Params.stage "facilitate" }}STAGE 2 &middot; FACILITATE{{ else if eq .Params.stage "follow-up" }}STAGE 3 &middot; FOLLOW-UP{{ else }}FOUNDATIONS &middot; OVERVIEW{{ end }}
             </span>
             {{ if .Params.is_subpage }}
-              <span class="subpage-indicator-pill">Deep-Dive Sub-Guide</span>
+              <span class="subpage-indicator-pill">Resource</span>
             {{ end }}
           </div>
 
@@ -135,31 +135,6 @@
         <div class="page-body markdown-body">
           {{ .Content }}
         </div>
-
-        <!-- If parent chapter with sub-pages: display sub-guide cards deck -->
-        {{ if and .Params.is_parent (not .Params.is_subpage) }}
-          {{ $subpages := where $sortedGuidance ".Params.parent" (.Params.chapter | default .Params.stage) }}
-          {{ if gt (len $subpages) 0 }}
-            <div class="subguides-section">
-              <h3 class="subguides-header">Deep-Dive Sub-Guides in this Stage</h3>
-              <p class="subguides-lead">Explore specialized templates, toolkits, and principles for this stage:</p>
-              <div class="subguides-grid">
-                {{ range $subpages }}
-                  <a href="{{ .RelPermalink }}" class="subguide-card">
-                    <div class="subguide-card-top">
-                      <span class="subguide-badge">Sub-Guide</span>
-                    </div>
-                    <h4 class="subguide-card-title">{{ .Title }}</h4>
-                    {{ with .Params.description }}
-                      <p class="subguide-card-desc">{{ . }}</p>
-                    {{ end }}
-                    <span class="subguide-card-cta">Read Guide &rarr;</span>
-                  </a>
-                {{ end }}
-              </div>
-            </div>
-          {{ end }}
-        {{ end }}
 
         <!-- If Facilitate stage: Bridge to Workshop Modules & Learning Decks -->
         {{ if or (eq .Params.stage "facilitate") (eq .Params.parent "facilitate") }}
